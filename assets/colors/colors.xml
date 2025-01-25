@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<resources>
+<color name = "white">#FFFFFF</color>
+<color name = "black">#000000</color>
+<color name = "primary">#ff6900</color>
+<color name = "secondary">#bc846a</color>
+<color name = "teritiary">#9e933a</color>
+<color name = "error">#ff544a</color>
+<color name = "neutral">#99908b</color>
+<color name = "neutralVariant">#9f8e86</color>
+</resources>

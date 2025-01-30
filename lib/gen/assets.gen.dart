@@ -22,20 +22,106 @@ class $AssetsImagesGen {
   /// File path: assets/images/Logo.svg
   SvgGenImage get logo => const SvgGenImage('assets/images/Logo.svg');
 
+  /// File path: assets/images/apple-fill.svg
+  SvgGenImage get appleFill =>
+      const SvgGenImage('assets/images/apple-fill.svg');
+
   /// File path: assets/images/autistic_child_illustration.svg
   SvgGenImage get autisticChildIllustration =>
       const SvgGenImage('assets/images/autistic_child_illustration.svg');
+
+  /// File path: assets/images/check_circle.svg
+  SvgGenImage get checkCircle =>
+      const SvgGenImage('assets/images/check_circle.svg');
+
+  /// File path: assets/images/check_circle_fill.svg
+  SvgGenImage get checkCircleFill =>
+      const SvgGenImage('assets/images/check_circle_fill.svg');
+
+  /// File path: assets/images/child.svg
+  SvgGenImage get child => const SvgGenImage('assets/images/child.svg');
 
   /// File path: assets/images/earth_icon.svg
   SvgGenImage get earthIcon =>
       const SvgGenImage('assets/images/earth_icon.svg');
 
+  /// File path: assets/images/eye_disabled.svg
+  SvgGenImage get eyeDisabled =>
+      const SvgGenImage('assets/images/eye_disabled.svg');
+
+  /// File path: assets/images/eye_enabled.svg
+  SvgGenImage get eyeEnabled =>
+      const SvgGenImage('assets/images/eye_enabled.svg');
+
+  /// File path: assets/images/female_line.svg
+  SvgGenImage get femaleLine =>
+      const SvgGenImage('assets/images/female_line.svg');
+
+  /// File path: assets/images/google-fill.svg
+  SvgGenImage get googleFill =>
+      const SvgGenImage('assets/images/google-fill.svg');
+
+  /// File path: assets/images/group_line.svg
+  SvgGenImage get groupLine =>
+      const SvgGenImage('assets/images/group_line.svg');
+
+  /// File path: assets/images/home_fill.svg
+  SvgGenImage get homeFill => const SvgGenImage('assets/images/home_fill.svg');
+
+  /// File path: assets/images/mail_fill.svg
+  SvgGenImage get mailFill => const SvgGenImage('assets/images/mail_fill.svg');
+
+  /// File path: assets/images/male_line copy.svg
+  SvgGenImage get maleLineCopy =>
+      const SvgGenImage('assets/images/male_line copy.svg');
+
+  /// File path: assets/images/male_line.svg
+  SvgGenImage get maleLine => const SvgGenImage('assets/images/male_line.svg');
+
+  /// File path: assets/images/notification_line.svg
+  SvgGenImage get notificationLine =>
+      const SvgGenImage('assets/images/notification_line.svg');
+
+  /// File path: assets/images/person_in__gray_circle.svg
+  SvgGenImage get personInGrayCircle =>
+      const SvgGenImage('assets/images/person_in__gray_circle.svg');
+
+  /// File path: assets/images/shield_shape_fill.svg
+  SvgGenImage get shieldShapeFill =>
+      const SvgGenImage('assets/images/shield_shape_fill.svg');
+
   /// File path: assets/images/splash.svg
   SvgGenImage get splash => const SvgGenImage('assets/images/splash.svg');
 
+  /// File path: assets/images/user_follow.svg
+  SvgGenImage get userFollow =>
+      const SvgGenImage('assets/images/user_follow.svg');
+
   /// List of all assets
-  List<SvgGenImage> get values =>
-      [familyIllustration, logo, autisticChildIllustration, earthIcon, splash];
+  List<SvgGenImage> get values => [
+        familyIllustration,
+        logo,
+        appleFill,
+        autisticChildIllustration,
+        checkCircle,
+        checkCircleFill,
+        child,
+        earthIcon,
+        eyeDisabled,
+        eyeEnabled,
+        femaleLine,
+        googleFill,
+        groupLine,
+        homeFill,
+        mailFill,
+        maleLineCopy,
+        maleLine,
+        notificationLine,
+        personInGrayCircle,
+        shieldShapeFill,
+        splash,
+        userFollow
+      ];
 }
 
 class Assets {

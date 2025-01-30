@@ -22,6 +22,9 @@ class $AssetsImagesGen {
   /// File path: assets/images/Logo.svg
   SvgGenImage get logo => const SvgGenImage('assets/images/Logo.svg');
 
+/// File path: assets/images/Logo_orange.svg
+  SvgGenImage get logoOrange => const SvgGenImage('assets/images/Logo_orange.svg');
+
   /// File path: assets/images/apple-fill.svg
   SvgGenImage get appleFill =>
       const SvgGenImage('assets/images/apple-fill.svg');

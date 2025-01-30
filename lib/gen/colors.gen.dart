@@ -22,6 +22,9 @@ class ColorName {
   /// Color: #99908b
   static const Color neutral = Color(0xFF99908B);
 
+  /// Color: #f6efed
+  static const Color gray = Color(0xFFf6efed);
+
   /// Color: #9f8e86
   static const Color neutralVariant = Color(0xFF9F8E86);
 

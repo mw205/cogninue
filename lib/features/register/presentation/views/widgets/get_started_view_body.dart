@@ -16,7 +16,7 @@ class GetStartedViewBody extends StatelessWidget {
           padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 4.h),
           child: Text(
             "Stay closer to your child, starting here.",
-            style: AppTextStyles.kBlack11FontW700,
+            style: AppTextStyles.kBlack32FontW700,
           ),
         ),
         GetStartedSection()

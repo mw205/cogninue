@@ -1,4 +1,4 @@
-import 'package:cogninue/features/home/presentation/views/home_view.dart';
+import 'package:cogninue/features/register/presentation/views/create_an_account_view.dart';
 import 'package:cogninue/features/register/presentation/views/get_started_view.dart';
 import 'package:cogninue/features/register/presentation/views/register_as_parent_view.dart';
 import 'package:cogninue/features/register/presentation/views/register_as_child_view.dart';
@@ -24,8 +24,8 @@ class AppRoutes {
       page: () => const RegisterAsParentView(),
     ),
     GetPage(
-      name: HomeView.id,
-      page: () => const HomeView(),
+      name: CreateAnAccountView.id,
+      page: () => const CreateAnAccountView(),
     ),
   ];
 }

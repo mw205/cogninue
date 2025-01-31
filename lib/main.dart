@@ -1,4 +1,5 @@
 import 'package:cogninue/core/routes/app_routes.dart';
+import 'package:cogninue/core/utils/app_utils.dart';
 import 'package:cogninue/core/utils/constants/constants.dart';
 import 'package:cogninue/core/utils/simple_observer.dart';
 import 'package:cogninue/gen/colors.gen.dart';
@@ -18,7 +19,7 @@ class CogninueApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    ScreenUtil.init(context);
+    AppScreenUtils.initUtils(context);
     return ScreenUtilInit(
       minTextAdapt: true,
       designSize: Size(393, 852),
@@ -28,6 +29,11 @@ class CogninueApp extends StatelessWidget {
         theme: ThemeData(
           fontFamily: FontFamily.sFProRounded,
           scaffoldBackgroundColor: ColorName.white,
+          appBarTheme: AppBarTheme(
+            backgroundColor: ColorName.white,
+            elevation: 0.0,
+            scrolledUnderElevation: 0.0,
+          ),
         ),
         getPages: AppRoutes.routes,
       ),

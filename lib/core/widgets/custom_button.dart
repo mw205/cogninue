@@ -4,14 +4,6 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../../gen/colors.gen.dart';
 
-/*
-edited by : Mohamed Waleed
-edited at : 14/10/2024
-edits :
-- add property titleTextStyle and it will be nullable if the user didn't specify it then use the defualt text style
-
- */
-
 class CustomButton extends StatelessWidget {
   const CustomButton({
     super.key,
@@ -21,7 +13,7 @@ class CustomButton extends StatelessWidget {
     this.width,
     this.height,
     this.image,
-    this.filled = true,
+    this.enabeled = true,
     this.isCircle = false,
     this.boarderRadius,
     this.child,
@@ -36,7 +28,7 @@ class CustomButton extends StatelessWidget {
   final double? height;
   final double? radius;
   final double? boarderRadius;
-  final bool filled;
+  final bool enabeled;
   final bool isCircle;
   final Widget? child;
   final TextStyle? titleTextStyle;
@@ -48,9 +40,8 @@ class CustomButton extends StatelessWidget {
         alignment: Alignment.center,
         decoration: BoxDecoration(
           shape: isCircle ? BoxShape.circle : BoxShape.rectangle,
-          color: filled ? color : Colors.white,
+          color: enabeled ? color : ColorName.neutral80,
           borderRadius: BorderRadius.circular(boarderRadius ?? 0),
-          border: filled ? null : Border.all(color: ColorName.primary),
           image: image == null
               ? null
               : DecorationImage(
@@ -62,13 +53,13 @@ class CustomButton extends StatelessWidget {
         width: radius ?? width,
         child: child ??
             Padding(
-              padding: EdgeInsets.symmetric(vertical: 14.w),
+              padding: EdgeInsets.symmetric(vertical: 18.5.h),
               child: Text(
                 title ?? "",
                 style: titleTextStyle ??
-                    (filled
-                        ? AppTextStyles.kWhite15FontW700
-                        : AppTextStyles.kBlack15FontW700),
+                    (enabeled
+                        ? AppTextStyles.kWhite16FontW500
+                        : AppTextStyles.kNeutrual6016FontW500),
               ),
             ),
       ),

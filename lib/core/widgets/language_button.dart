@@ -17,8 +17,9 @@ class LanguageButton extends StatelessWidget {
           height: 32.h,
           width: 69.w,
           decoration: BoxDecoration(
-              color: ColorName.gray,
-              borderRadius: BorderRadius.circular(100.r)),
+            color: ColorName.containerQuanternary,
+            borderRadius: BorderRadius.circular(100.r),
+          ),
           child: Row(
             children: [
               Padding(

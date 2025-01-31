@@ -1,0 +1,105 @@
+import 'package:cogninue/core/utils/app_utils.dart';
+import 'package:cogninue/core/utils/constants/app_text_styles.dart';
+import 'package:cogninue/core/widgets/custom_button.dart';
+import 'package:cogninue/features/register/presentation/views/register_as_parent_view.dart';
+import 'package:cogninue/features/register/presentation/views/widgets/get_started_choice.dart';
+import 'package:cogninue/gen/assets.gen.dart';
+import 'package:cogninue/gen/colors.gen.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:gap/gap.dart';
+import 'package:get/get.dart';
+
+class GetStartedCard extends StatefulWidget {
+  const GetStartedCard({super.key});
+
+  @override
+  State<GetStartedCard> createState() => _GetStartedCardState();
+}
+
+class _GetStartedCardState extends State<GetStartedCard> {
+  bool isParent = false;
+  bool isChild = false;
+  bool userMakeAChoice = false;
+  void choosingRole({required bool parent, required bool child}) {
+    setState(() {
+      userMakeAChoice = true;
+      if (parent) {
+        isParent = true;
+        isChild = false;
+      } else {
+        isChild = true;
+        isParent = false;
+      }
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: EdgeInsets.all(12.h),
+      child: Container(
+        decoration: BoxDecoration(
+          color: ColorName.containerSecondary,
+          borderRadius: BorderRadius.circular(32.r),
+        ),
+        width: AppScreenUtils.w,
+        child: Padding(
+          padding: EdgeInsets.symmetric(horizontal: 24.w),
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Gap(24.h),
+              Text(
+                "Get started !!",
+                style: AppTextStyles.kBlack24FontW600,
+              ),
+              Text(
+                "Choose Your Role!",
+                style: AppTextStyles.kBlack16FontW500,
+              ),
+              Gap(16.h),
+              RoleOption(
+                isEnabled: isParent,
+                onTap: () {
+                  choosingRole(child: false, parent: true);
+                },
+                title: "I am parent",
+                subtitle: "Monitor, connect, and support your child with ease.",
+                image: Assets.images.userFollow.svg(),
+              ),
+              Gap(12.h),
+              RoleOption(
+                isEnabled: isChild,
+                onTap: () {
+                  choosingRole(child: true, parent: false);
+                },
+                title: "I'm a Child",
+                subtitle: "Learn, play, and thrive with fun, guided support.",
+                image: Assets.images.userFollow.svg(),
+              ),
+              Gap(12.h),
+              Padding(
+                padding: EdgeInsets.only(
+                  bottom: 24.h,
+                  top: 16.h,
+                ),
+                child: CustomButton(
+                  enabeled: userMakeAChoice,
+                  boarderRadius: 21.r,
+                  title: "Get Started",
+                  onTap: () {
+                    if (isParent) {
+                      Get.toNamed(RegisterAsParentView.id);
+                    }
+                  },
+                ),
+              )
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}

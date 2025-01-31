@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import 'custom_step.dart';
 
@@ -17,7 +18,7 @@ class CustomStepper extends StatelessWidget {
           (index) {
             return Expanded(
               child: Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 2),
+                padding: EdgeInsets.symmetric(horizontal: 4.w),
                 child: CustomStep(isActive: index < activeSteps),
               ),
             );

@@ -22,8 +22,9 @@ class $AssetsImagesGen {
   /// File path: assets/images/Logo.svg
   SvgGenImage get logo => const SvgGenImage('assets/images/Logo.svg');
 
-/// File path: assets/images/Logo_orange.svg
-  SvgGenImage get logoOrange => const SvgGenImage('assets/images/Logo_orange.svg');
+  /// File path: assets/images/Logo_orange.svg
+  SvgGenImage get logoOrange =>
+      const SvgGenImage('assets/images/Logo_orange.svg');
 
   /// File path: assets/images/apple-fill.svg
   SvgGenImage get appleFill =>
@@ -71,6 +72,14 @@ class $AssetsImagesGen {
   /// File path: assets/images/home_fill.svg
   SvgGenImage get homeFill => const SvgGenImage('assets/images/home_fill.svg');
 
+  /// File path: assets/images/illustration 1.svg
+  SvgGenImage get illustration1 =>
+      const SvgGenImage('assets/images/illustration 1.svg');
+
+  /// File path: assets/images/illustration 2.svg
+  SvgGenImage get illustration2 =>
+      const SvgGenImage('assets/images/illustration 2.svg');
+
   /// File path: assets/images/mail_fill.svg
   SvgGenImage get mailFill => const SvgGenImage('assets/images/mail_fill.svg');
 
@@ -85,9 +94,9 @@ class $AssetsImagesGen {
   SvgGenImage get notificationLine =>
       const SvgGenImage('assets/images/notification_line.svg');
 
-  /// File path: assets/images/person_in__gray_circle.svg
+  /// File path: assets/images/person_in_gray_circle.svg
   SvgGenImage get personInGrayCircle =>
-      const SvgGenImage('assets/images/person_in__gray_circle.svg');
+      const SvgGenImage('assets/images/person_in_gray_circle.svg');
 
   /// File path: assets/images/shield_shape_fill.svg
   SvgGenImage get shieldShapeFill =>
@@ -104,6 +113,7 @@ class $AssetsImagesGen {
   List<SvgGenImage> get values => [
         familyIllustration,
         logo,
+        logoOrange,
         appleFill,
         autisticChildIllustration,
         checkCircle,
@@ -116,6 +126,8 @@ class $AssetsImagesGen {
         googleFill,
         groupLine,
         homeFill,
+        illustration1,
+        illustration2,
         mailFill,
         maleLineCopy,
         maleLine,

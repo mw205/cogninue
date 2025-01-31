@@ -17,7 +17,7 @@ class SplashViewBody extends StatelessWidget {
       children: [
         // this will make the image can cross the edges of the screen
         Positioned(
-          top: AppScreenUtils.h * 0.5,
+          top: AppScreenUtils.h * 0.05,
           left: -300,
           right: -200,
           bottom: -100,

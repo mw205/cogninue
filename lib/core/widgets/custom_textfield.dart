@@ -4,11 +4,10 @@ import 'package:get/get.dart';
 
 import '../../gen/assets.gen.dart';
 import '../../gen/colors.gen.dart';
-import '../utils/constants/app_text_styles.dart';
 import '../utils/app_utils.dart';
+import '../utils/constants/app_text_styles.dart';
 
 class CustomTextFormField extends StatefulWidget {
-  final String hintText;
   final String label;
   final Widget? icon;
   final Function(String)? onChanged;
@@ -19,7 +18,6 @@ class CustomTextFormField extends StatefulWidget {
   final int? maxLines;
   final Widget? prefixIcon;
   final Widget? suffixIcon;
-  final TextStyle? hintTextStyle;
   final BoxConstraints? prexixIconConstraints;
   final BoxConstraints? suffixIconConstraints;
   final double? top;
@@ -32,7 +30,6 @@ class CustomTextFormField extends StatefulWidget {
   const CustomTextFormField({
     super.key,
     this.onChanged,
-    required this.hintText,
     this.icon,
     this.obscureText = false,
     this.obsecuringCharacter = "*",
@@ -42,7 +39,6 @@ class CustomTextFormField extends StatefulWidget {
     required this.prefixIcon,
     this.suffixIcon,
     required this.label,
-    this.hintTextStyle,
     this.prexixIconConstraints,
     this.suffixIconConstraints,
     this.top,
@@ -91,13 +87,14 @@ class _CustomTextFormFieldState extends State<CustomTextFormField> {
             start: widget.start ?? 11.w,
           ),
           decoration: BoxDecoration(
+            color: ColorName.surfaceContainerPrimary,
             border: Border.all(
               color: _hasValidationError
                   ? ColorName.error
                   : ColorName.neutral.withValues(alpha: 0),
               strokeAlign: 1,
             ),
-            borderRadius: BorderRadius.circular(6),
+            borderRadius: BorderRadius.circular(20.r),
           ),
           child: TextFormField(
             readOnly: widget.isReadOnly ?? false,
@@ -130,7 +127,7 @@ class _CustomTextFormFieldState extends State<CustomTextFormField> {
             obscuringCharacter: "*",
             enableSuggestions: true,
             controller: widget.textEditingController,
-            style: AppTextStyles.kBlack11FontW400,
+            style: AppTextStyles.kBlack16FontW500,
             cursorColor: ColorName.primary,
             keyboardType: widget.keyboardType,
             decoration: InputDecoration(
@@ -144,14 +141,11 @@ class _CustomTextFormFieldState extends State<CustomTextFormField> {
                   ),
               contentPadding:
                   EdgeInsetsDirectional.only(start: 15.w, end: 15.w),
-              labelText: _focusNode.hasFocus ? widget.label : widget.hintText,
+              labelText: widget.label,
               labelStyle: _focusNode.hasFocus
                   ? AppTextStyles.kBlack11FontW400
-                  : AppTextStyles.kGrey11WithOpacity50FontW400,
-              hintText: widget.hintText,
-              prefixIcon: widget.prefixIcon,
-              hintStyle: widget.hintTextStyle ??
-                  AppTextStyles.kGrey11WithOpacity50FontW400,
+                  : AppTextStyles.kTextTeretiary16FontW500,
+              floatingLabelStyle: AppTextStyles.kTextTeretiary12FontW500,
               border: InputBorder.none,
               suffixIconConstraints: widget.suffixIconConstraints ??
                   BoxConstraints(
@@ -186,8 +180,8 @@ class _CustomTextFormFieldState extends State<CustomTextFormField> {
           togglePasswordVisibility();
         },
         child: isObsecured
-            ? Assets.images.eyeDisabled.svg(height: 18.75.h, width: 16.w)
-            : Assets.images.eyeEnabled.svg(height: 18.75.h, width: 16.w),
+            ? Assets.images.eyeEnabled.svg(height: 18.75.h, width: 16.w)
+            : Assets.images.eyeDisabled.svg(height: 18.75.h, width: 16.w),
       );
     } else {
       return null;

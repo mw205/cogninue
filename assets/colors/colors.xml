@@ -1,11 +1,36 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <resources>
-<color name = "white">#FFFFFF</color>
-<color name = "black">#000000</color>
-<color name = "primary">#ff6900</color>
-<color name = "secondary">#bc846a</color>
-<color name = "teritiary">#9e933a</color>
-<color name = "error">#ff544a</color>
-<color name = "neutral">#99908b</color>
-<color name = "neutralVariant">#9f8e86</color>
+    <!-- Primary Colors -->
+    <color name="primary">#ff6900</color>
+    <color name="primary95">#FFEDE6</color>
+    <color name="primaryContainer">#FFB694</color>
+
+    <!-- Secondary Colors -->
+    <color name="secondary">#bc846a</color>
+
+    <!-- Tertiary Colors -->
+    <color name="teritiary">#9e933a</color>
+
+    <!-- Neutral Colors -->
+    <color name="neutral">#99908b</color>
+    <color name="neutral60">#93908F</color>
+    <color name="neutral80">#CAC6C5</color>
+    <color name="neutralVariant">#9f8e86</color>
+
+    <!-- Containers -->
+    <color name="containerSecondary">#FDF8F7</color>
+    <color name="containerQuanternary">#F6EFED</color>
+    <!-- Surface Containers -->
+    <color name="surfaceContainerPrimary">#F4F0EF</color>
+
+    <!-- Error Colors -->
+    <color name="error">#ff544a</color>
+    <color name="errorContainer">#FFB4AB</color>
+
+    <!-- Text Colors -->
+    <color name="textTeretiary">#484646</color>
+
+    <!-- Standard Colors -->
+    <color name="white">#FFFFFF</color>
+    <color name="black">#000000</color>
 </resources>

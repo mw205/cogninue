@@ -1,3 +1,4 @@
+import 'package:cogninue/features/register/presentation/views/widgets/register_as_parent_body.dart';
 import 'package:flutter/material.dart';
 
 class RegisterAsParentView extends StatelessWidget {
@@ -6,6 +7,8 @@ class RegisterAsParentView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold();
+    return Scaffold(
+      body: RegisterAsParentBody(),
+    );
   }
 }

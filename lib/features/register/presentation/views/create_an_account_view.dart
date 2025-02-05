@@ -1,3 +1,4 @@
+import 'package:cogninue/features/register/presentation/views/widgets/create_an_account_body.dart';
 import 'package:flutter/material.dart';
 
 class CreateAnAccountView extends StatelessWidget {
@@ -6,6 +7,8 @@ class CreateAnAccountView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold();
+    return Scaffold(
+      body: CreateAnAccountBody(),
+    );
   }
 }

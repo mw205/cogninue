@@ -63,6 +63,7 @@ class _OtpTextFormFieldState extends State<OtpTextFormField> {
           readOnly: false,
           controller: widget.controller,
           focusNode: widget.focusNode,
+          keyboardType: TextInputType.number,
           onFieldSubmitted: (_) {
             widget.focusNode.unfocus(); // Unfocus the current field
           },

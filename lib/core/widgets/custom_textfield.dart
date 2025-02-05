@@ -36,7 +36,7 @@ class CustomTextFormField extends StatefulWidget {
     this.textEditingController,
     this.keyboardType = TextInputType.text,
     this.maxLines = 1,
-    required this.prefixIcon,
+    this.prefixIcon,
     this.suffixIcon,
     required this.label,
     this.prexixIconConstraints,
@@ -80,6 +80,7 @@ class _CustomTextFormFieldState extends State<CustomTextFormField> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Container(
+          height: 64.h,
           padding: EdgeInsetsDirectional.only(
             top: widget.top ?? (AppScreenUtils.isTablet ? 8.h : 4.h),
             end: widget.end ?? 23.w,
@@ -96,65 +97,66 @@ class _CustomTextFormFieldState extends State<CustomTextFormField> {
             ),
             borderRadius: BorderRadius.circular(20.r),
           ),
-          child: TextFormField(
-            readOnly: widget.isReadOnly ?? false,
-            onTap: () {
-              setState(() {
-                _focusNode.requestFocus();
-              });
-            },
-            focusNode: _focusNode,
-            validator: (value) {
-              //handle custom validation by helmy(11/11/2024)
-              if (widget.customValidation == true) {
-                return widget.validator?.call(value);
-              } else if (value?.isEmpty ?? true) {
+          child: Center(
+            child: TextFormField(
+              readOnly: widget.isReadOnly ?? false,
+              onTap: () {
                 setState(() {
-                  _hasValidationError = true;
-                  _errorMessage = "field_can't_be_empty".tr;
+                  _focusNode.requestFocus();
                 });
-                return "";
-              }
-              final validationResult = widget.validator?.call(value);
-              setState(() {
-                _hasValidationError = validationResult != null;
-                _errorMessage = validationResult;
-              });
-              return validationResult;
-            },
-            maxLines: widget.maxLines,
-            obscureText: isObsecured,
-            obscuringCharacter: "*",
-            enableSuggestions: true,
-            controller: widget.textEditingController,
-            style: AppTextStyles.kBlack16FontW500,
-            cursorColor: ColorName.primary,
-            keyboardType: widget.keyboardType,
-            decoration: InputDecoration(
-              errorStyle: const TextStyle(fontSize: 0),
-              prefixIconConstraints: widget.prexixIconConstraints ??
-                  BoxConstraints(
-                    minWidth: 30.w,
-                    minHeight: 25.h,
-                    maxWidth: 30.w,
-                    maxHeight: 25.h,
-                  ),
-              contentPadding:
-                  EdgeInsetsDirectional.only(start: 15.w, end: 15.w),
-              labelText: widget.label,
-              labelStyle: _focusNode.hasFocus
-                  ? AppTextStyles.kBlack11FontW400
-                  : AppTextStyles.kTextTeretiary16FontW500,
-              floatingLabelStyle: AppTextStyles.kTextTeretiary12FontW500,
-              border: InputBorder.none,
-              suffixIconConstraints: widget.suffixIconConstraints ??
-                  BoxConstraints(
-                    minWidth: AppScreenUtils.isTablet ? 20.w : 20.w,
-                    minHeight: AppScreenUtils.isTablet ? 25.h : 25.h,
-                    maxWidth: AppScreenUtils.isTablet ? 20.w : 20.w,
-                    maxHeight: AppScreenUtils.isTablet ? 25.h : 25.h,
-                  ),
-              suffixIcon: checkAboutSuffixIcon(),
+              },
+              focusNode: _focusNode,
+              validator: (value) {
+                //handle custom validation by helmy(11/11/2024)
+                if (widget.customValidation == true) {
+                  return widget.validator?.call(value);
+                } else if (value?.isEmpty ?? true) {
+                  setState(() {
+                    _hasValidationError = true;
+                    _errorMessage = "field_can't_be_empty".tr;
+                  });
+                  return "";
+                }
+                final validationResult = widget.validator?.call(value);
+                setState(() {
+                  _hasValidationError = validationResult != null;
+                  _errorMessage = validationResult;
+                });
+                return validationResult;
+              },
+              maxLines: widget.maxLines,
+              obscureText: isObsecured,
+              obscuringCharacter: "*",
+              enableSuggestions: true,
+              controller: widget.textEditingController,
+              style: AppTextStyles.kBlack16FontW500,
+              cursorColor: ColorName.primary,
+              keyboardType: widget.keyboardType,
+              decoration: InputDecoration(
+                errorStyle: const TextStyle(fontSize: 0),
+                prefixIconConstraints: widget.prexixIconConstraints ??
+                    BoxConstraints(
+                      minWidth: 30.w,
+                      minHeight: 25.h,
+                      maxWidth: 30.w,
+                      maxHeight: 25.h,
+                    ),
+                contentPadding: EdgeInsetsDirectional.all(15),
+                labelText: widget.label,
+                labelStyle: _focusNode.hasFocus
+                    ? AppTextStyles.kBlack11FontW400
+                    : AppTextStyles.kTextTeretiary16FontW500,
+                floatingLabelStyle: AppTextStyles.kTextTeretiary12FontW500,
+                border: InputBorder.none,
+                suffixIconConstraints: widget.suffixIconConstraints ??
+                    BoxConstraints(
+                      minWidth: AppScreenUtils.isTablet ? 20.w : 20.w,
+                      minHeight: AppScreenUtils.isTablet ? 25.h : 25.h,
+                      maxWidth: AppScreenUtils.isTablet ? 20.w : 20.w,
+                      maxHeight: AppScreenUtils.isTablet ? 25.h : 25.h,
+                    ),
+                suffixIcon: checkAboutSuffixIcon(),
+              ),
             ),
           ),
         ),

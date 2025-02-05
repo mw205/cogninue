@@ -63,10 +63,25 @@ class AppTextStyles {
     fontSize: 14.sp,
     fontWeight: FontWeight.w400,
   );
+  static TextStyle kTeretiaryColor14FontW500 = TextStyle(
+    color: ColorName.textTeretiary,
+    fontSize: 14.sp,
+    fontWeight: FontWeight.w500,
+  );
   static TextStyle kTextTeretiary16FontW500 = TextStyle(
     color: ColorName.textTeretiary,
     fontSize: 16.sp,
     fontWeight: FontWeight.w500,
+  );
+  static TextStyle kTextTeretiary16FontW400 = TextStyle(
+    color: ColorName.textTeretiary,
+    fontSize: 16.sp,
+    fontWeight: FontWeight.w400,
+  );
+  static TextStyle kTextTeretiary12FontW400 = TextStyle(
+    color: ColorName.textTeretiary,
+    fontSize: 12.sp,
+    fontWeight: FontWeight.w400,
   );
 
   // Neutral Colors
@@ -88,5 +103,11 @@ class AppTextStyles {
     color: Colors.grey.withOpacity(0.5), // Fixed syntax error
     fontSize: 11.sp,
     fontWeight: FontWeight.w400,
+  );
+  // primmary Text Style
+  static TextStyle kPrimary14FontW500 = TextStyle(
+    color: ColorName.primary,
+    fontSize: 14.sp,
+    fontWeight: FontWeight.w500,
   );
 }

@@ -2,6 +2,7 @@ import 'package:cogninue/core/utils/app_utils.dart';
 import 'package:cogninue/core/utils/constants/app_text_styles.dart';
 import 'package:cogninue/core/widgets/custom_back_button.dart';
 import 'package:cogninue/core/widgets/custom_button.dart';
+import 'package:cogninue/features/register/presentation/views/log_in_view.dart';
 import 'package:cogninue/features/register/presentation/views/create_an_account_view.dart';
 import 'package:cogninue/gen/assets.gen.dart';
 import 'package:cogninue/gen/colors.gen.dart';
@@ -44,7 +45,7 @@ class RegisterAsParentCard extends StatelessWidget {
               Gap(4.h),
               Text(
                 "Monitor, connect, and support your child with ease.",
-                style: AppTextStyles.kBlack16FontW500,
+                style: AppTextStyles.kTextTeretiary16FontW400,
               ),
               Gap(16.h),
               CustomButton(
@@ -59,7 +60,9 @@ class RegisterAsParentCard extends StatelessWidget {
                   title: "Log in",
                   titleTextStyle: AppTextStyles.kBlack15FontW700,
                   color: ColorName.containerQuanternary,
-                  onTap: () {}),
+                  onTap: () {
+                    Get.toNamed(LogInView.id);
+                  }),
               Gap(16.h),
               CustomButton(
                 height: 56.h,

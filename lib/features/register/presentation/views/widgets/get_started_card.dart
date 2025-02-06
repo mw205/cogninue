@@ -1,14 +1,14 @@
 import 'package:cogninue/core/utils/app_utils.dart';
 import 'package:cogninue/core/utils/constants/app_text_styles.dart';
 import 'package:cogninue/core/widgets/custom_button.dart';
-import 'package:cogninue/features/register/presentation/views/register_as_parent_view.dart';
+import 'package:cogninue/features/register/presentation/view_models/get_started_cubit/get_started_cubit.dart';
 import 'package:cogninue/features/register/presentation/views/widgets/get_started_choice.dart';
 import 'package:cogninue/gen/assets.gen.dart';
 import 'package:cogninue/gen/colors.gen.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:gap/gap.dart';
-import 'package:get/get.dart';
 
 class GetStartedCard extends StatefulWidget {
   const GetStartedCard({super.key});
@@ -91,7 +91,7 @@ class _GetStartedCardState extends State<GetStartedCard> {
                   title: "Get Started",
                   onTap: () {
                     if (isParent) {
-                      Get.toNamed(RegisterAsParentView.id);
+                      BlocProvider.of<GetStartedCubit>(context).parentChosen();
                     }
                   },
                 ),

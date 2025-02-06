@@ -1,6 +1,9 @@
+import 'package:cogninue/features/register/presentation/view_models/get_started_cubit/get_started_cubit.dart';
 import 'package:cogninue/features/register/presentation/views/widgets/get_started_card.dart';
+import 'package:cogninue/features/register/presentation/views/widgets/register_as_parent_card.dart';
 import 'package:cogninue/gen/assets.gen.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class GetStartedSection extends StatelessWidget {
@@ -32,7 +35,22 @@ class GetStartedSection extends StatelessWidget {
           Column(
             mainAxisAlignment: MainAxisAlignment.end,
             children: [
-              GetStartedCard(),
+              BlocBuilder<GetStartedCubit, GetStartedState>(
+                builder: (context, state) {
+                  return AnimatedSwitcher(
+                    duration: Duration(milliseconds: 500), // Animation duration
+                    transitionBuilder: (child, animation) {
+                      return FadeTransition(
+                        opacity: animation,
+                        child: child,
+                      );
+                    },
+                    child: state is ParentChosenState
+                        ? RegisterAsParentCard()
+                        : GetStartedCard(),
+                  );
+                },
+              ),
             ],
           )
         ],

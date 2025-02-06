@@ -1,25 +1,22 @@
 import 'package:cogninue/core/utils/constants/app_text_styles.dart';
 import 'package:cogninue/core/widgets/custom_button.dart';
 import 'package:cogninue/core/widgets/custom_textfield.dart';
-import 'package:cogninue/features/register/presentation/views/step_4_view.dart';
 import 'package:cogninue/features/register/presentation/views/widgets/custom_row.dart';
-import 'package:cogninue/features/register/presentation/views/widgets/shared_widget_in_steps.dart';
+import 'package:cogninue/features/register/presentation/views/widgets/step_title.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:gap/gap.dart';
-import 'package:get/get.dart';
 
-class Step3Body extends StatelessWidget {
-  const Step3Body({super.key});
+class EnterPasswordStep extends StatelessWidget {
+  const EnterPasswordStep({super.key});
 
   @override
   Widget build(BuildContext context) {
     return SingleChildScrollView(
       child: Column(
         children: [
-          SharedWidgetInSteps(
+          StepTitle(
             title: "Set your Password",
-            
           ),
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 16),
@@ -60,9 +57,7 @@ class Step3Body extends StatelessWidget {
                 CustomButton(
                   boarderRadius: 21.r,
                   title: "Continue",
-                  onTap: () {
-                    Get.toNamed(Step4View.id);
-                  },
+                  onTap: () {},
                 ),
               ],
             ),

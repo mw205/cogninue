@@ -1,6 +1,6 @@
 import 'package:cogninue/core/widgets/custom_app_bar_with_logo.dart';
 import 'package:cogninue/features/register/presentation/views/widgets/get_started_section.dart';
-import 'package:cogninue/features/register/presentation/views/widgets/title1.dart';
+import 'package:cogninue/features/register/presentation/views/widgets/get_started_title.dart';
 import 'package:flutter/material.dart';
 
 class GetStartedViewBody extends StatelessWidget {
@@ -9,7 +9,11 @@ class GetStartedViewBody extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Column(
-      children: [CustomAppBarWithLogo(), Title1(), GetStartedSection()],
+      children: [
+        CustomAppBarWithLogo(),
+        GetStartedTitle(),
+        GetStartedSection()
+      ],
     );
   }
 }

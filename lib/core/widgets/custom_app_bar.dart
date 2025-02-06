@@ -2,6 +2,7 @@ import 'package:cogninue/core/widgets/custom_back_button.dart';
 import 'package:cogninue/core/widgets/language_button.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:gap/gap.dart';
 
 class CustomAppBar extends StatelessWidget {
   const CustomAppBar({super.key});
@@ -10,13 +11,11 @@ class CustomAppBar extends StatelessWidget {
   Widget build(BuildContext context) {
     return Column(
       children: [
-        SizedBox(
-          height: 54.h,
-        ),
+        Gap(52.h),
         Row(
           children: [
             Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 16),
+              padding: EdgeInsets.symmetric(horizontal: 16.w),
               child: CustomBackButton(),
             ),
             Spacer(),

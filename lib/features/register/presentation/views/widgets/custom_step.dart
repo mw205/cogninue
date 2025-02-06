@@ -14,7 +14,9 @@ class CustomStep extends StatelessWidget {
     return Container(
       height: 4.h,
       decoration: BoxDecoration(
-        color: isActive ? ColorName.primary : ColorName.primaryContainer,
+        color: isActive
+            ? ColorName.primary
+            : ColorName.primary.withValues(alpha: 0.3),
         borderRadius: BorderRadius.circular(100.r),
       ),
     );

@@ -1,8 +1,8 @@
 import 'package:cogninue/core/utils/constants/app_text_styles.dart';
 import 'package:cogninue/core/widgets/custom_app_bar.dart';
 import 'package:cogninue/core/widgets/custom_button.dart';
-import 'package:cogninue/features/register/presentation/views/step_1_view.dart';
-import 'package:cogninue/features/register/presentation/views/widgets/custom_circle_avatar.dart';
+import 'package:cogninue/features/register/presentation/views/create_account_steps_view.dart';
+import 'package:cogninue/features/register/presentation/views/widgets/icon_avatar.dart';
 import 'package:cogninue/features/register/presentation/views/widgets/otp_form.dart';
 import 'package:cogninue/gen/assets.gen.dart';
 import 'package:cogninue/gen/colors.gen.dart';
@@ -10,18 +10,34 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:gap/gap.dart';
 import 'package:get/get.dart';
-import 'package:get/get_core/src/get_main.dart';
 
 class ConfirmationCodeBody extends StatefulWidget {
   const ConfirmationCodeBody({super.key});
 
   @override
-  _ConfirmationCodeBodyState createState() => _ConfirmationCodeBodyState();
+  ConfirmationCodeBodyState createState() => ConfirmationCodeBodyState();
 }
 
-class _ConfirmationCodeBodyState extends State<ConfirmationCodeBody> {
+class ConfirmationCodeBodyState extends State<ConfirmationCodeBody> {
   final int otpLength = 6;
   bool isOtpFilled = false;
+  bool? activateResendCode;
+  @override
+  void initState() {
+    super.initState();
+    setTimerToActivateResendCode();
+  }
+
+  void setTimerToActivateResendCode() {
+    setState(() {
+      activateResendCode = false;
+    });
+    Future.delayed(Duration(seconds: 60), () {
+      setState(() {
+        activateResendCode = true;
+      });
+    });
+  }
 
   void _checkOtpFields(List<TextEditingController> controllers) {
     setState(() {
@@ -31,65 +47,80 @@ class _ConfirmationCodeBodyState extends State<ConfirmationCodeBody> {
   }
 
   @override
+  void dispose() {
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
-    return SingleChildScrollView(
-      child: Column(
-        children: [
-          CustomAppBar(),
-          Gap(24.h),
-          CustomCircleAvatar(
-            child: Assets.images.shieldShapeFill.svg(),
-          ),
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 16),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                Gap(16.h),
-                Text(
-                  'Confirmation Code',
-                  style: AppTextStyles.kBlack28FontW600,
-                ),
-                Text(
-                  "We've sent a code to your email address. Please enter it below.",
-                  style: AppTextStyles.kTextTeretiary16FontW400,
-                ),
-                Gap(24.h),
-                OtpForm(
-                  onGenerateFields: (controllers, focusNodes) {
-                    for (var controller in controllers) {
-                      controller
-                          .addListener(() => _checkOtpFields(controllers));
+    return Column(
+      children: [
+        CustomAppBar(),
+        Gap(24.h),
+        Expanded(
+          child: ListView(
+            padding: EdgeInsets.symmetric(horizontal: 16.w),
+            children: [
+              Row(
+                children: [
+                  IconAvatar(
+                    child: Assets.images.shieldShapeFill.svg(),
+                  ),
+                ],
+              ),
+              Gap(16.h),
+              Text(
+                'Confirmation Code',
+                style: AppTextStyles.kBlack28FontW600,
+              ),
+              Text(
+                "We've sent a code to your email address. Please enter it below.",
+                style: AppTextStyles.kTextTeretiary16FontW400,
+              ),
+              Gap(24.h),
+              OtpForm(
+                onGenerateFields: (controllers, focusNodes) {
+                  for (var controller in controllers) {
+                    controller.addListener(() => _checkOtpFields(controllers));
+                  }
+                },
+              ),
+              Gap(16.h),
+              Center(
+                child: TextButton(
+                  style: ButtonStyle(
+                    overlayColor: WidgetStatePropertyAll(Colors.transparent),
+                  ),
+                  onPressed: () {
+                    if (activateResendCode == true) {
+                      setTimerToActivateResendCode();
                     }
                   },
-                ),
-                Gap(16.h),
-                Center(
-                  child: GestureDetector(
-                    onTap: () {},
-                    child: Text(
-                      'Resend code!',
-                      style: AppTextStyles.kNeutrual6016FontW500.copyWith(
-                        color: isOtpFilled
-                            ? ColorName.primary
-                            : ColorName.neutral60,
-                      ),
+                  child: Text(
+                    'Resend code!',
+                    style: AppTextStyles.kNeutrual6016FontW500.copyWith(
+                      color: activateResendCode!
+                          ? ColorName.primary
+                          : ColorName.neutral60,
                     ),
                   ),
                 ),
-                Gap(365.h),
-                CustomButton(
-                  boarderRadius: 21.r,
-                  title: "Continue",
-                  onTap: () {
-                    Get.toNamed(Step1View.id);
-                  },
-                ),
-              ],
-            ),
+              ),
+            ],
           ),
-        ],
-      ),
+        ),
+        Padding(
+          padding: EdgeInsets.all(16.w),
+          child: CustomButton(
+            enabeled: isOtpFilled,
+            boarderRadius: 21.r,
+            title: "Continue",
+            onTap: () {
+              Get.toNamed(CreateAccountStepsView.id);
+            },
+          ),
+        ),
+      ],
     );
   }
 }

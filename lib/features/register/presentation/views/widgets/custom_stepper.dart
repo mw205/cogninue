@@ -11,7 +11,8 @@ class CustomStepper extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return SizedBox(
-      height: 10,
+      width: 220.w,
+      height: 10.h,
       child: Row(
         children: List.generate(
           steps,
@@ -23,7 +24,7 @@ class CustomStepper extends StatelessWidget {
               ),
             );
           },
-        ).reversed.toList(),
+        ).toList(),
       ),
     );
   }

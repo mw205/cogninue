@@ -16,8 +16,8 @@ class ColorName {
   /// Color: #000000
   static const Color black = Color(0xFF000000);
 
-  /// Color: #F6EFED
-  static const Color containerQuanternary = Color(0xFFF6EFED);
+  /// Color: #EAF2F3
+  static const Color containerQuanternary = Color(0xFFEAF2F3);
 
   /// Color: #FDF8F7
   static const Color containerSecondary = Color(0xFFFDF8F7);
@@ -34,17 +34,17 @@ class ColorName {
   /// Color: #93908F
   static const Color neutral60 = Color(0xFF93908F);
 
-  /// Color: #CAC6C5
-  static const Color neutral80 = Color(0xFFCAC6C5);
+  /// Color: #C5C7C7
+  static const Color neutral80 = Color(0xFFC5C7C7);
 
   /// Color: #9f8e86
   static const Color neutralVariant = Color(0xFF9F8E86);
 
-  /// Color: #ff6900
-  static const Color primary = Color(0xFFFF6900);
+  /// Color: #37B7C3
+  static const Color primary = Color(0xFF37B7C3);
 
-  /// Color: #FFEDE6
-  static const Color primary95 = Color(0xFFFFEDE6);
+  /// Color: #CBF9FF
+  static const Color primary95 = Color(0xFFCBF9FF);
 
   /// Color: #FFB694
   static const Color primaryContainer = Color(0xFFFFB694);
@@ -52,8 +52,8 @@ class ColorName {
   /// Color: #bc846a
   static const Color secondary = Color(0xFFBC846A);
 
-  /// Color: #F4F0EF
-  static const Color surfaceContainerPrimary = Color(0xFFF4F0EF);
+  /// Color: #EFF1F1
+  static const Color surfaceContainerPrimary = Color(0xFFEFF1F1);
 
   /// Color: #9e933a
   static const Color teritiary = Color(0xFF9E933A);

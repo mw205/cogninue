@@ -1,21 +1,19 @@
 import 'package:cogninue/core/widgets/custom_button.dart';
 import 'package:cogninue/core/widgets/custom_textfield.dart';
-import 'package:cogninue/features/register/presentation/views/step_3_view.dart';
-import 'package:cogninue/features/register/presentation/views/widgets/shared_widget_in_steps.dart';
+import 'package:cogninue/features/register/presentation/views/widgets/step_title.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:gap/gap.dart';
-import 'package:get/get.dart';
-import 'package:flutter/cupertino.dart';
 
-class Step2Body extends StatefulWidget {
-  const Step2Body({super.key});
+class EnterAgeStep extends StatefulWidget {
+  const EnterAgeStep({super.key});
 
   @override
-  _Step2BodyState createState() => _Step2BodyState();
+  EnterAgeStepState createState() => EnterAgeStepState();
 }
 
-class _Step2BodyState extends State<Step2Body> {
+class EnterAgeStepState extends State<EnterAgeStep> {
   DateTime? selectedDate;
 
   void _showDatePicker(BuildContext context) {
@@ -53,7 +51,7 @@ class _Step2BodyState extends State<Step2Body> {
     return SingleChildScrollView(
       child: Column(
         children: [
-          SharedWidgetInSteps(
+          StepTitle(
             title: "What’s Your Age?",
           ),
           Padding(
@@ -74,9 +72,7 @@ class _Step2BodyState extends State<Step2Body> {
                 CustomButton(
                   boarderRadius: 21.r,
                   title: "Continue",
-                  onTap: () {
-                    Get.toNamed(Step3View.id);
-                  },
+                  onTap: () {},
                 )
               ],
             ),

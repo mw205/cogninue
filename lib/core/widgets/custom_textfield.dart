@@ -200,6 +200,7 @@ class _CustomTextFormFieldState extends State<CustomTextFormField> {
   ///
   /// The returned [OutlineInputBorder] has a [BorderRadius.circular] of 10
   /// and a [BorderSide] with the given [color].
+  // ignore: unused_element
   OutlineInputBorder _buildBorder({required Color color}) {
     return OutlineInputBorder(
       borderRadius: BorderRadius.circular(10.r),

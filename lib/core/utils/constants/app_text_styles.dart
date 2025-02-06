@@ -21,6 +21,11 @@ class AppTextStyles {
     fontSize: 11.sp,
     fontWeight: FontWeight.w400,
   );
+  static TextStyle kBlack32FontW700 = TextStyle(
+    color: Colors.black,
+    fontSize: 32.sp,
+    fontWeight: FontWeight.w700,
+  );
   static TextStyle kBlack11FontW700 = TextStyle(
     color: Colors.black,
     fontSize: 32.sp,

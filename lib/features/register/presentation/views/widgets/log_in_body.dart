@@ -2,7 +2,7 @@ import 'package:cogninue/core/utils/constants/app_text_styles.dart';
 import 'package:cogninue/core/widgets/custom_app_bar.dart';
 import 'package:cogninue/core/widgets/custom_button.dart';
 import 'package:cogninue/core/widgets/custom_textfield.dart';
-import 'package:cogninue/features/register/presentation/views/widgets/custom_circle_avatar.dart';
+import 'package:cogninue/features/register/presentation/views/widgets/icon_avatar.dart';
 import 'package:cogninue/gen/assets.gen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -18,7 +18,7 @@ class LogInBody extends StatelessWidget {
         children: [
           CustomAppBar(),
           Gap(24.h),
-          CustomCircleAvatar(
+          IconAvatar(
             child: Assets.images.userFollow.svg(),
           ),
           Padding(

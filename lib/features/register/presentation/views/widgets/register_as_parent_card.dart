@@ -2,15 +2,16 @@ import 'package:cogninue/core/utils/app_utils.dart';
 import 'package:cogninue/core/utils/constants/app_text_styles.dart';
 import 'package:cogninue/core/widgets/custom_back_button.dart';
 import 'package:cogninue/core/widgets/custom_button.dart';
-import 'package:cogninue/features/register/presentation/views/log_in_view.dart';
+import 'package:cogninue/features/register/presentation/view_models/get_started_cubit/get_started_cubit.dart';
 import 'package:cogninue/features/register/presentation/views/create_an_account_view.dart';
+import 'package:cogninue/features/register/presentation/views/log_in_view.dart';
 import 'package:cogninue/gen/assets.gen.dart';
 import 'package:cogninue/gen/colors.gen.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:gap/gap.dart';
 import 'package:get/get.dart';
-import 'package:get/get_core/src/get_main.dart';
 
 class RegisterAsParentCard extends StatelessWidget {
   const RegisterAsParentCard({super.key});
@@ -34,7 +35,11 @@ class RegisterAsParentCard extends StatelessWidget {
               Gap(24.h),
               Row(
                 children: [
-                  CustomBackButton(),
+                  CustomBackButton(
+                    onPressed: () {
+                      BlocProvider.of<GetStartedCubit>(context).choiceRemoved();
+                    },
+                  ),
                 ],
               ),
               Gap(16.h),
@@ -45,7 +50,7 @@ class RegisterAsParentCard extends StatelessWidget {
               Gap(4.h),
               Text(
                 "Monitor, connect, and support your child with ease.",
-                style: AppTextStyles.kTextTeretiary16FontW400,
+                style: AppTextStyles.kTextTeretiary16FontW500,
               ),
               Gap(16.h),
               CustomButton(
@@ -70,7 +75,17 @@ class RegisterAsParentCard extends StatelessWidget {
                 titleTextStyle: AppTextStyles.kBlack15FontW700,
                 color: ColorName.containerQuanternary,
                 onTap: () {},
-                child: Assets.images.googleFill.svg(),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Assets.images.googleFill.svg(),
+                    Gap(8.w),
+                    Text(
+                      "Continue with Google",
+                      style: AppTextStyles.kBlack15FontW700,
+                    ),
+                  ],
+                ),
               ),
               Gap(24.h)
             ],

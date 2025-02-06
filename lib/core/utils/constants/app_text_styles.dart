@@ -21,8 +21,7 @@ class AppTextStyles {
     fontSize: 11.sp,
     fontWeight: FontWeight.w400,
   );
-  //renamed by waleed at (1/2/2024)
-  static TextStyle kBlack32FontW700 = TextStyle(
+  static TextStyle kBlack11FontW700 = TextStyle(
     color: Colors.black,
     fontSize: 32.sp,
     fontWeight: FontWeight.w700,
@@ -111,7 +110,7 @@ class AppTextStyles {
 
   // Grey with Opacity
   static TextStyle kGrey11WithOpacity50FontW400 = TextStyle(
-    color: Colors.grey.withOpacity(0.5), // Fixed syntax error
+    color: Colors.grey.withValues(alpha: 0.5), // Fixed syntax error
     fontSize: 11.sp,
     fontWeight: FontWeight.w400,
   );

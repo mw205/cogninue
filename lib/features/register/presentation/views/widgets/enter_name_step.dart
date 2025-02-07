@@ -6,7 +6,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:gap/gap.dart';
-import 'package:get/get.dart';
 
 class EnterNameStep extends StatefulWidget {
   const EnterNameStep({super.key});
@@ -70,10 +69,7 @@ class _EnterNameStepState extends State<EnterNameStep> {
             boarderRadius: 21.r,
             title: "Continue",
             onTap: () {
-              createAccountStepsCubit.pageController.nextPage(
-                duration: 500.milliseconds,
-                curve: Curves.easeIn,
-              );
+              createAccountStepsCubit.increaseStep();
             },
           ),
         )

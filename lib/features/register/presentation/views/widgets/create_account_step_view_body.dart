@@ -9,6 +9,7 @@ import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:gap/gap.dart';
+import 'package:get/get.dart';
 
 class CreateAccountStepViewBody extends StatefulWidget {
   const CreateAccountStepViewBody({
@@ -38,11 +39,25 @@ class _CreateAccountStepViewBodyState extends State<CreateAccountStepViewBody> {
           padding: EdgeInsetsDirectional.only(start: 16.w),
           child: Row(
             children: [
-              CustomBackButton(),
+              CustomBackButton(
+                onPressed: () {
+                  if (createAccountStepsCubit.steps > 1) {
+                    createAccountStepsCubit.decreaseStep();
+                  } else {
+                    Get.back();
+                  }
+                },
+              ),
               Spacer(),
-              CustomStepper(
-                activeSteps: createAccountStepsCubit.steps,
-                steps: 5,
+              BlocBuilder<CreateAccountStepsCubit, CreateAccountStepsState>(
+                builder: (context, state) {
+                  return CustomStepper(
+                    activeSteps: state is StepChanged
+                        ? state.activeStep
+                        : createAccountStepsCubit.steps,
+                    steps: 5,
+                  );
+                },
               ),
               Spacer(),
             ],
@@ -53,7 +68,10 @@ class _CreateAccountStepViewBodyState extends State<CreateAccountStepViewBody> {
             controller: createAccountStepsCubit.pageController,
             physics: const NeverScrollableScrollPhysics(),
             children: [
-              EnterNameStep(),
+              EnterNameStep().animate().fadeIn(
+                    duration: Duration(milliseconds: 500),
+                    curve: Curves.easeIn,
+                  ),
               EnterAgeStep().animate().fadeIn(
                     duration: Duration(milliseconds: 500),
                     curve: Curves.easeIn,

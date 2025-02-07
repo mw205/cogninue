@@ -4,17 +4,21 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:gap/gap.dart';
 
-class CustomRow extends StatelessWidget {
-  const CustomRow({
+class PasswordRequirement extends StatelessWidget {
+  const PasswordRequirement({
     super.key,
     required this.title,
+    required this.isSatisfied,
   });
   final String title;
+  final bool isSatisfied;
   @override
   Widget build(BuildContext context) {
     return Row(
       children: [
-        Assets.images.checkCircle.svg(),
+        isSatisfied
+            ? Assets.images.checkCircleFill.svg()
+            : Assets.images.checkCircle.svg(),
         Gap(6.w),
         Text(
           title,

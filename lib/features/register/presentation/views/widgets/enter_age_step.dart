@@ -1,8 +1,10 @@
 import 'package:cogninue/core/widgets/custom_button.dart';
 import 'package:cogninue/core/widgets/custom_textfield.dart';
+import 'package:cogninue/features/register/presentation/view_models/cubit/create_account_steps_cubit.dart';
 import 'package:cogninue/features/register/presentation/views/widgets/step_title.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:gap/gap.dart';
 
@@ -15,6 +17,13 @@ class EnterAgeStep extends StatefulWidget {
 
 class EnterAgeStepState extends State<EnterAgeStep> {
   DateTime? selectedDate;
+  late CreateAccountStepsCubit createAccountStepsCubit;
+
+  @override
+  void initState() {
+    super.initState();
+    createAccountStepsCubit = BlocProvider.of<CreateAccountStepsCubit>(context);
+  }
 
   void _showDatePicker(BuildContext context) {
     showDialog(
@@ -70,9 +79,12 @@ class EnterAgeStepState extends State<EnterAgeStep> {
                 ),
                 Gap(446.h),
                 CustomButton(
+                  enabeled: selectedDate != null,
                   boarderRadius: 21.r,
                   title: "Continue",
-                  onTap: () {},
+                  onTap: () {
+                    createAccountStepsCubit.increaseStep();
+                  },
                 )
               ],
             ),

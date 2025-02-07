@@ -10,6 +10,24 @@ class CreateAccountStepsCubit extends Cubit<CreateAccountStepsState> {
   int steps = 1;
   TextEditingController firstNameController = TextEditingController();
   TextEditingController lastNameController = TextEditingController();
+  TextEditingController passwordController = TextEditingController();
   PageController pageController = PageController();
-  
+
+  void increaseStep() {
+    pageController.nextPage(
+      duration: Duration(milliseconds: 500),
+      curve: Curves.easeIn,
+    );
+    emit(StepChanged(activeStep: ++steps));
+  }
+
+  void decreaseStep() {
+    if (steps > 1) {
+      pageController.previousPage(
+        duration: Duration(milliseconds: 500),
+        curve: Curves.easeIn,
+      );
+      emit(StepChanged(activeStep: --steps));
+    }
+  }
 }

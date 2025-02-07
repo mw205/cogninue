@@ -19,32 +19,38 @@ mixin _$CreateAccountStepsState {
   @optionalTypeArgs
   TResult when<TResult extends Object?>({
     required TResult Function() initial,
+    required TResult Function(int activeStep) stepChanged,
   }) =>
       throw _privateConstructorUsedError;
   @optionalTypeArgs
   TResult? whenOrNull<TResult extends Object?>({
     TResult? Function()? initial,
+    TResult? Function(int activeStep)? stepChanged,
   }) =>
       throw _privateConstructorUsedError;
   @optionalTypeArgs
   TResult maybeWhen<TResult extends Object?>({
     TResult Function()? initial,
+    TResult Function(int activeStep)? stepChanged,
     required TResult orElse(),
   }) =>
       throw _privateConstructorUsedError;
   @optionalTypeArgs
   TResult map<TResult extends Object?>({
     required TResult Function(_Initial value) initial,
+    required TResult Function(StepChanged value) stepChanged,
   }) =>
       throw _privateConstructorUsedError;
   @optionalTypeArgs
   TResult? mapOrNull<TResult extends Object?>({
     TResult? Function(_Initial value)? initial,
+    TResult? Function(StepChanged value)? stepChanged,
   }) =>
       throw _privateConstructorUsedError;
   @optionalTypeArgs
   TResult maybeMap<TResult extends Object?>({
     TResult Function(_Initial value)? initial,
+    TResult Function(StepChanged value)? stepChanged,
     required TResult orElse(),
   }) =>
       throw _privateConstructorUsedError;
@@ -114,6 +120,7 @@ class _$InitialImpl implements _Initial {
   @optionalTypeArgs
   TResult when<TResult extends Object?>({
     required TResult Function() initial,
+    required TResult Function(int activeStep) stepChanged,
   }) {
     return initial();
   }
@@ -122,6 +129,7 @@ class _$InitialImpl implements _Initial {
   @optionalTypeArgs
   TResult? whenOrNull<TResult extends Object?>({
     TResult? Function()? initial,
+    TResult? Function(int activeStep)? stepChanged,
   }) {
     return initial?.call();
   }
@@ -130,6 +138,7 @@ class _$InitialImpl implements _Initial {
   @optionalTypeArgs
   TResult maybeWhen<TResult extends Object?>({
     TResult Function()? initial,
+    TResult Function(int activeStep)? stepChanged,
     required TResult orElse(),
   }) {
     if (initial != null) {
@@ -142,6 +151,7 @@ class _$InitialImpl implements _Initial {
   @optionalTypeArgs
   TResult map<TResult extends Object?>({
     required TResult Function(_Initial value) initial,
+    required TResult Function(StepChanged value) stepChanged,
   }) {
     return initial(this);
   }
@@ -150,6 +160,7 @@ class _$InitialImpl implements _Initial {
   @optionalTypeArgs
   TResult? mapOrNull<TResult extends Object?>({
     TResult? Function(_Initial value)? initial,
+    TResult? Function(StepChanged value)? stepChanged,
   }) {
     return initial?.call(this);
   }
@@ -158,6 +169,7 @@ class _$InitialImpl implements _Initial {
   @optionalTypeArgs
   TResult maybeMap<TResult extends Object?>({
     TResult Function(_Initial value)? initial,
+    TResult Function(StepChanged value)? stepChanged,
     required TResult orElse(),
   }) {
     if (initial != null) {
@@ -169,4 +181,146 @@ class _$InitialImpl implements _Initial {
 
 abstract class _Initial implements CreateAccountStepsState {
   const factory _Initial() = _$InitialImpl;
+}
+
+/// @nodoc
+abstract class _$$StepChangedImplCopyWith<$Res> {
+  factory _$$StepChangedImplCopyWith(
+          _$StepChangedImpl value, $Res Function(_$StepChangedImpl) then) =
+      __$$StepChangedImplCopyWithImpl<$Res>;
+  @useResult
+  $Res call({int activeStep});
+}
+
+/// @nodoc
+class __$$StepChangedImplCopyWithImpl<$Res>
+    extends _$CreateAccountStepsStateCopyWithImpl<$Res, _$StepChangedImpl>
+    implements _$$StepChangedImplCopyWith<$Res> {
+  __$$StepChangedImplCopyWithImpl(
+      _$StepChangedImpl _value, $Res Function(_$StepChangedImpl) _then)
+      : super(_value, _then);
+
+  /// Create a copy of CreateAccountStepsState
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? activeStep = null,
+  }) {
+    return _then(_$StepChangedImpl(
+      activeStep: null == activeStep
+          ? _value.activeStep
+          : activeStep // ignore: cast_nullable_to_non_nullable
+              as int,
+    ));
+  }
+}
+
+/// @nodoc
+
+class _$StepChangedImpl implements StepChanged {
+  const _$StepChangedImpl({required this.activeStep});
+
+  @override
+  final int activeStep;
+
+  @override
+  String toString() {
+    return 'CreateAccountStepsState.stepChanged(activeStep: $activeStep)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$StepChangedImpl &&
+            (identical(other.activeStep, activeStep) ||
+                other.activeStep == activeStep));
+  }
+
+  @override
+  int get hashCode => Object.hash(runtimeType, activeStep);
+
+  /// Create a copy of CreateAccountStepsState
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$StepChangedImplCopyWith<_$StepChangedImpl> get copyWith =>
+      __$$StepChangedImplCopyWithImpl<_$StepChangedImpl>(this, _$identity);
+
+  @override
+  @optionalTypeArgs
+  TResult when<TResult extends Object?>({
+    required TResult Function() initial,
+    required TResult Function(int activeStep) stepChanged,
+  }) {
+    return stepChanged(activeStep);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? whenOrNull<TResult extends Object?>({
+    TResult? Function()? initial,
+    TResult? Function(int activeStep)? stepChanged,
+  }) {
+    return stepChanged?.call(activeStep);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeWhen<TResult extends Object?>({
+    TResult Function()? initial,
+    TResult Function(int activeStep)? stepChanged,
+    required TResult orElse(),
+  }) {
+    if (stepChanged != null) {
+      return stepChanged(activeStep);
+    }
+    return orElse();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult map<TResult extends Object?>({
+    required TResult Function(_Initial value) initial,
+    required TResult Function(StepChanged value) stepChanged,
+  }) {
+    return stepChanged(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? mapOrNull<TResult extends Object?>({
+    TResult? Function(_Initial value)? initial,
+    TResult? Function(StepChanged value)? stepChanged,
+  }) {
+    return stepChanged?.call(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeMap<TResult extends Object?>({
+    TResult Function(_Initial value)? initial,
+    TResult Function(StepChanged value)? stepChanged,
+    required TResult orElse(),
+  }) {
+    if (stepChanged != null) {
+      return stepChanged(this);
+    }
+    return orElse();
+  }
+}
+
+abstract class StepChanged implements CreateAccountStepsState {
+  const factory StepChanged({required final int activeStep}) =
+      _$StepChangedImpl;
+
+  int get activeStep;
+
+  /// Create a copy of CreateAccountStepsState
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$StepChangedImplCopyWith<_$StepChangedImpl> get copyWith =>
+      throw _privateConstructorUsedError;
 }

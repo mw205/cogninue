@@ -45,6 +45,10 @@ class $AssetsImagesGen {
   /// File path: assets/images/child.svg
   SvgGenImage get child => const SvgGenImage('assets/images/child.svg');
 
+  /// File path: assets/images/child_mockup.jpg
+  AssetGenImage get childMockup =>
+      const AssetGenImage('assets/images/child_mockup.jpg');
+
   /// File path: assets/images/earth_icon.svg
   SvgGenImage get earthIcon =>
       const SvgGenImage('assets/images/earth_icon.svg');
@@ -65,9 +69,16 @@ class $AssetsImagesGen {
   SvgGenImage get googleFill =>
       const SvgGenImage('assets/images/google-fill.svg');
 
+  /// File path: assets/images/group_fill.svg
+  SvgGenImage get groupFill =>
+      const SvgGenImage('assets/images/group_fill.svg');
+
   /// File path: assets/images/group_line.svg
   SvgGenImage get groupLine =>
       const SvgGenImage('assets/images/group_line.svg');
+
+  /// File path: assets/images/home.svg
+  SvgGenImage get home => const SvgGenImage('assets/images/home.svg');
 
   /// File path: assets/images/home_fill.svg
   SvgGenImage get homeFill => const SvgGenImage('assets/images/home_fill.svg');
@@ -90,6 +101,10 @@ class $AssetsImagesGen {
   /// File path: assets/images/male_line.svg
   SvgGenImage get maleLine => const SvgGenImage('assets/images/male_line.svg');
 
+  /// File path: assets/images/notification_fill.svg
+  SvgGenImage get notificationFill =>
+      const SvgGenImage('assets/images/notification_fill.svg');
+
   /// File path: assets/images/notification_line.svg
   SvgGenImage get notificationLine =>
       const SvgGenImage('assets/images/notification_line.svg');
@@ -100,6 +115,10 @@ class $AssetsImagesGen {
   /// File path: assets/images/person_in_gray_circle.svg
   SvgGenImage get personInGrayCircle =>
       const SvgGenImage('assets/images/person_in_gray_circle.svg');
+
+  /// File path: assets/images/qr_scanner.svg
+  SvgGenImage get qrScanner =>
+      const SvgGenImage('assets/images/qr_scanner.svg');
 
   /// File path: assets/images/shield_shape_fill.svg
   SvgGenImage get shieldShapeFill =>
@@ -112,6 +131,10 @@ class $AssetsImagesGen {
   SvgGenImage get userFollow =>
       const SvgGenImage('assets/images/user_follow.svg');
 
+  /// File path: assets/images/user_heart.svg
+  SvgGenImage get userHeart =>
+      const SvgGenImage('assets/images/user_heart.svg');
+
   /// List of all assets
   List<dynamic> get values => [
         familyIllustration,
@@ -122,24 +145,30 @@ class $AssetsImagesGen {
         checkCircle,
         checkCircleFill,
         child,
+        childMockup,
         earthIcon,
         eyeDisabled,
         eyeEnabled,
         femaleLine,
         googleFill,
+        groupFill,
         groupLine,
+        home,
         homeFill,
         illustration1,
         illustration2,
         mailFill,
         maleLineCopy,
         maleLine,
+        notificationFill,
         notificationLine,
         person,
         personInGrayCircle,
+        qrScanner,
         shieldShapeFill,
         splash,
-        userFollow
+        userFollow,
+        userHeart
       ];
 }
 

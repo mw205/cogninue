@@ -22,6 +22,8 @@
     <color name="containerQuanternary">#EAF2F3</color>
     <!-- Surface Containers -->
     <color name="surfaceContainerPrimary">#EFF1F1</color>
+    <color name="surfaceContainerSecondary">#F8FAFA</color>
+    <color name="surfaceContainerQuanternary">#EAF2F3</color>
 
     <!-- Error Colors -->
     <color name="error">#ff544a</color>

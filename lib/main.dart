@@ -27,6 +27,9 @@ class CogninueApp extends StatelessWidget {
         defaultTransition: kTransition,
         debugShowCheckedModeBanner: false,
         theme: ThemeData(
+          colorScheme: ColorScheme.light(
+            primary: ColorName.primary,
+          ),
           fontFamily: FontFamily.sFProRounded,
           scaffoldBackgroundColor: ColorName.white,
           appBarTheme: AppBarTheme(

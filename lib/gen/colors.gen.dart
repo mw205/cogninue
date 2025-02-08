@@ -55,6 +55,12 @@ class ColorName {
   /// Color: #EFF1F1
   static const Color surfaceContainerPrimary = Color(0xFFEFF1F1);
 
+  /// Color: #EAF2F3
+  static const Color surfaceContainerQuanternary = Color(0xFFEAF2F3);
+
+  /// Color: #F8FAFA
+  static const Color surfaceContainerSecondary = Color(0xFFF8FAFA);
+
   /// Color: #9e933a
   static const Color teritiary = Color(0xFF9E933A);
 

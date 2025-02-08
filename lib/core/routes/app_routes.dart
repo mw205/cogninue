@@ -1,12 +1,16 @@
-import 'package:cogninue/features/register/presentation/view_models/create_an_account_cubit/create_an_account_cubit.dart';
-import 'package:cogninue/features/register/presentation/view_models/cubit/create_account_steps_cubit.dart';
-import 'package:cogninue/features/register/presentation/view_models/get_started_cubit/get_started_cubit.dart';
-import 'package:cogninue/features/register/presentation/views/confirmation_code_view.dart';
-import 'package:cogninue/features/register/presentation/views/create_account_steps_view.dart';
-import 'package:cogninue/features/register/presentation/views/create_an_account_view.dart';
-import 'package:cogninue/features/register/presentation/views/get_started_view.dart';
-import 'package:cogninue/features/register/presentation/views/log_in_view.dart';
-import 'package:cogninue/features/register/presentation/views/register_as_child_view.dart';
+import 'package:cogninue/features/authentication/presentation/views/scanner_view.dart';
+import 'package:cogninue/features/home/presentation/views/home_view.dart';
+import 'package:cogninue/features/layout/presentation/views/layout_view.dart';
+import 'package:cogninue/features/authentication/presentation/view_models/create_account_steps_cubit/create_account_steps_cubit.dart';
+import 'package:cogninue/features/authentication/presentation/view_models/create_an_account_cubit/create_an_account_cubit.dart';
+import 'package:cogninue/features/authentication/presentation/view_models/get_started_cubit/get_started_cubit.dart';
+import 'package:cogninue/features/authentication/presentation/view_models/login_cubit/login_cubit.dart';
+import 'package:cogninue/features/authentication/presentation/views/confirmation_code_view.dart';
+import 'package:cogninue/features/authentication/presentation/views/create_account_steps_view.dart';
+import 'package:cogninue/features/authentication/presentation/views/create_an_account_view.dart';
+import 'package:cogninue/features/authentication/presentation/views/get_started_view.dart';
+import 'package:cogninue/features/authentication/presentation/views/log_in_view.dart';
+import 'package:cogninue/features/authentication/presentation/views/register_as_child_view.dart';
 import 'package:cogninue/features/splash/presentation/views/splash_view.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:get/get.dart';
@@ -41,7 +45,10 @@ class AppRoutes {
     ),
     GetPage(
       name: LogInView.id,
-      page: () => const LogInView(),
+      page: () => BlocProvider(
+        create: (context) => LoginCubit(),
+        child: const LogInView(),
+      ),
     ),
     GetPage(
       name: CreateAccountStepsView.id,
@@ -49,6 +56,18 @@ class AppRoutes {
         create: (context) => CreateAccountStepsCubit(),
         child: const CreateAccountStepsView(),
       ),
+    ),
+    GetPage(
+      name: LayoutView.id,
+      page: () => const LayoutView(),
+    ),
+    GetPage(
+      name: HomeView.id,
+      page: () => const HomeView(),
+    ),
+    GetPage(
+      name: ScannerView.id,
+      page: () => const ScannerView(),
     ),
   ];
 }

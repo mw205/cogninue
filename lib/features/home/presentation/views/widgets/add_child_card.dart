@@ -4,6 +4,7 @@ import 'package:cogninue/gen/assets.gen.dart';
 import 'package:cogninue/gen/colors.gen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:gap/gap.dart';
 
 class AddChildCard extends StatelessWidget {
   const AddChildCard({super.key, this.isChildAdded = false});
@@ -11,6 +12,7 @@ class AddChildCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
+      margin: EdgeInsets.all(16.w),
       padding: EdgeInsets.all(20.h),
       decoration: BoxDecoration(
         color: ColorName.primary95,
@@ -20,27 +22,38 @@ class AddChildCard extends StatelessWidget {
         children: [
           Row(
             children: [
-              Assets.images.child.svg(),
-              Text(
-                "To begin your journey, add your first child and start connecting with them today!",
-                style: AppTextStyles.kBlack16FontW600,
+              Assets.images.child.svg(width: 52.w),
+              Expanded(
+                child: Padding(
+                  padding: EdgeInsetsDirectional.only(start: 8.w),
+                  child: Text(
+                    "To begin your journey, add your first child and start connecting with them today!",
+                    style: AppTextStyles.kBlack16FontW600,
+                    textAlign: TextAlign.start,
+                  ),
+                ),
               )
             ],
           ),
+          Gap(16.h),
           CustomButton(
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                Icon(
-                  Icons.add_outlined,
-                  color: Colors.white,
-                  size: 18.sp,
-                ),
-                Text(
-                  "Add your first child",
-                  style: AppTextStyles.kWhite16FontW500,
-                )
-              ],
+            borderRadius: 21.r,
+            child: Padding(
+              padding: EdgeInsets.symmetric(vertical: 14.h),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Icon(
+                    Icons.add_outlined,
+                    color: Colors.white,
+                    size: 18.sp,
+                  ),
+                  Text(
+                    "Add your first child",
+                    style: AppTextStyles.kWhite16FontW500,
+                  )
+                ],
+              ),
             ),
             onTap: () {},
           )

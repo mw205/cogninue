@@ -56,6 +56,11 @@ class AppTextStyles {
     fontSize: 20.sp,
     fontWeight: FontWeight.w600,
   );
+  static TextStyle kBlack22FontW600 = TextStyle(
+    color: Colors.black,
+    fontSize: 22.sp,
+    fontWeight: FontWeight.w600,
+  );
   static TextStyle kBlack24FontW600 = TextStyle(
     color: Colors.black,
     fontSize: 24.sp,
@@ -123,6 +128,16 @@ class AppTextStyles {
   static TextStyle kPrimary14FontW500 = TextStyle(
     color: ColorName.primary,
     fontSize: 14.sp,
+    fontWeight: FontWeight.w500,
+  );
+  static TextStyle kPrimary12FontW500 = TextStyle(
+    color: ColorName.primary,
+    fontSize: 12.sp,
+    fontWeight: FontWeight.w500,
+  );
+  static TextStyle kPrimary16FontW500 = TextStyle(
+    color: ColorName.primary,
+    fontSize: 16.sp,
     fontWeight: FontWeight.w500,
   );
 }

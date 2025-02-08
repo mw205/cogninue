@@ -15,7 +15,7 @@ class CustomButton extends StatelessWidget {
     this.image,
     this.enabeled = true,
     this.isCircle = false,
-    this.boarderRadius,
+    this.borderRadius,
     this.child,
     this.radius,
     this.titleTextStyle,
@@ -27,7 +27,7 @@ class CustomButton extends StatelessWidget {
   final double? width;
   final double? height;
   final double? radius;
-  final double? boarderRadius;
+  final double? borderRadius;
   final bool enabeled;
   final bool isCircle;
   final Widget? child;
@@ -41,7 +41,7 @@ class CustomButton extends StatelessWidget {
         decoration: BoxDecoration(
           shape: isCircle ? BoxShape.circle : BoxShape.rectangle,
           color: enabeled ? color : ColorName.neutral80,
-          borderRadius: BorderRadius.circular(boarderRadius ?? 0),
+          borderRadius: BorderRadius.circular(borderRadius ?? 0),
           image: image == null
               ? null
               : DecorationImage(

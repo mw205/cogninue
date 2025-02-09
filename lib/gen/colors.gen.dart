@@ -28,6 +28,9 @@ class ColorName {
   /// Color: #FFB4AB
   static const Color errorContainer = Color(0xFFFFB4AB);
 
+  /// Color: #3C3C43
+  static const Color labelsTeretiary = Color(0xFF3C3C43);
+
   /// Color: #99908b
   static const Color neutral = Color(0xFF99908B);
 

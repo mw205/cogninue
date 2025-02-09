@@ -69,7 +69,9 @@ class _EnterNameStepState extends State<EnterNameStep> {
             borderRadius: 21.r,
             title: "Continue",
             onTap: () {
-              createAccountStepsCubit.increaseStep();
+              if (isButtonEnabled) {
+                createAccountStepsCubit.increaseStep();
+              }
             },
           ),
         )

@@ -6,7 +6,6 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:gap/gap.dart';
 
 class EnterAgeStep extends StatefulWidget {
   const EnterAgeStep({super.key});
@@ -57,15 +56,16 @@ class EnterAgeStepState extends State<EnterAgeStep> {
 
   @override
   Widget build(BuildContext context) {
-    return SingleChildScrollView(
-      child: Column(
-        children: [
-          StepTitle(
-            title: "What’s Your Age?",
-          ),
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 16),
-            child: Column(
+    return Column(
+      children: [
+        StepTitle(
+          title: "What’s Your Age?",
+        ),
+        Expanded(
+          child: Padding(
+            padding: EdgeInsets.symmetric(horizontal: 16.w),
+            child: ListView(
+              physics: NeverScrollableScrollPhysics(),
               children: [
                 GestureDetector(
                   onTap: () => _showDatePicker(context),
@@ -77,20 +77,24 @@ class EnterAgeStepState extends State<EnterAgeStep> {
                     ),
                   ),
                 ),
-                Gap(446.h),
-                CustomButton(
-                  enabeled: selectedDate != null,
-                  borderRadius: 21.r,
-                  title: "Continue",
-                  onTap: () {
-                    createAccountStepsCubit.increaseStep();
-                  },
-                )
               ],
             ),
           ),
-        ],
-      ),
+        ),
+        Padding(
+          padding: EdgeInsets.all(16.w),
+          child: CustomButton(
+            enabeled: selectedDate != null,
+            borderRadius: 21.r,
+            title: "Continue",
+            onTap: () {
+              if (selectedDate != null) {
+                createAccountStepsCubit.increaseStep();
+              }
+            },
+          ),
+        )
+      ],
     );
   }
 }

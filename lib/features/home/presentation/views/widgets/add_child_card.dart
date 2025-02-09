@@ -5,6 +5,7 @@ import 'package:cogninue/gen/colors.gen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:gap/gap.dart';
+
 import 'add_child_bottom_sheet.dart';
 
 class AddChildCard extends StatelessWidget {
@@ -13,11 +14,10 @@ class AddChildCard extends StatelessWidget {
 
   void showAddChildBottomSheet(BuildContext context) {
     showModalBottomSheet(
+      showDragHandle: true,
+      useSafeArea: true,
       context: context,
       isScrollControlled: true,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(20.r)),
-      ),
       builder: (context) => const AddChildBottomSheet(),
     );
   }

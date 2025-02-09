@@ -72,13 +72,17 @@ class _GenderSelectionStepState extends State<GenderSelectionStep> {
         });
       },
       title: text,
-      width: 356.w,
-      height: 64.h,
       borderRadius: 20.r,
-      color: isSelected ? ColorName.primary : ColorName.containerQuanternary,
-      enabeled: true,
-      child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 20),
+      color: Colors.transparent,
+      child: AnimatedContainer(
+        duration: const Duration(milliseconds: 200),
+        curve: Curves.easeInOut,
+        decoration: BoxDecoration(
+          color:
+              isSelected ? ColorName.primary : ColorName.containerQuanternary,
+          borderRadius: BorderRadius.circular(20.r),
+        ),
+        padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 18.5.h),
         child: Row(
           children: [
             Icon(
@@ -89,8 +93,8 @@ class _GenderSelectionStepState extends State<GenderSelectionStep> {
             Text(
               text,
               style: isSelected
-                  ? AppTextStyles.kWhite16FontW500.copyWith(fontSize: 18.sp)
-                  : AppTextStyles.kBlack16FontW500.copyWith(fontSize: 18.sp),
+                  ? AppTextStyles.kWhite18FontW500
+                  : AppTextStyles.kBlack18FontW500,
             ),
           ],
         ),

@@ -32,6 +32,9 @@
     <!-- Text Colors -->
     <color name="textTeretiary">#484646</color>
 
+    <!-- labels Colors -->
+    <color name="labelsTeretiary">#3C3C43</color>
+
     <!-- Standard Colors -->
     <color name="white">#FFFFFF</color>
     <color name="black">#000000</color>

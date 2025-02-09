@@ -20,18 +20,21 @@ mixin _$CreateAccountStepsState {
   TResult when<TResult extends Object?>({
     required TResult Function() initial,
     required TResult Function(int activeStep) stepChanged,
+    required TResult Function(File photo) photoCaptured,
   }) =>
       throw _privateConstructorUsedError;
   @optionalTypeArgs
   TResult? whenOrNull<TResult extends Object?>({
     TResult? Function()? initial,
     TResult? Function(int activeStep)? stepChanged,
+    TResult? Function(File photo)? photoCaptured,
   }) =>
       throw _privateConstructorUsedError;
   @optionalTypeArgs
   TResult maybeWhen<TResult extends Object?>({
     TResult Function()? initial,
     TResult Function(int activeStep)? stepChanged,
+    TResult Function(File photo)? photoCaptured,
     required TResult orElse(),
   }) =>
       throw _privateConstructorUsedError;
@@ -39,18 +42,21 @@ mixin _$CreateAccountStepsState {
   TResult map<TResult extends Object?>({
     required TResult Function(_Initial value) initial,
     required TResult Function(StepChanged value) stepChanged,
+    required TResult Function(PhotoCaptured value) photoCaptured,
   }) =>
       throw _privateConstructorUsedError;
   @optionalTypeArgs
   TResult? mapOrNull<TResult extends Object?>({
     TResult? Function(_Initial value)? initial,
     TResult? Function(StepChanged value)? stepChanged,
+    TResult? Function(PhotoCaptured value)? photoCaptured,
   }) =>
       throw _privateConstructorUsedError;
   @optionalTypeArgs
   TResult maybeMap<TResult extends Object?>({
     TResult Function(_Initial value)? initial,
     TResult Function(StepChanged value)? stepChanged,
+    TResult Function(PhotoCaptured value)? photoCaptured,
     required TResult orElse(),
   }) =>
       throw _privateConstructorUsedError;
@@ -121,6 +127,7 @@ class _$InitialImpl implements _Initial {
   TResult when<TResult extends Object?>({
     required TResult Function() initial,
     required TResult Function(int activeStep) stepChanged,
+    required TResult Function(File photo) photoCaptured,
   }) {
     return initial();
   }
@@ -130,6 +137,7 @@ class _$InitialImpl implements _Initial {
   TResult? whenOrNull<TResult extends Object?>({
     TResult? Function()? initial,
     TResult? Function(int activeStep)? stepChanged,
+    TResult? Function(File photo)? photoCaptured,
   }) {
     return initial?.call();
   }
@@ -139,6 +147,7 @@ class _$InitialImpl implements _Initial {
   TResult maybeWhen<TResult extends Object?>({
     TResult Function()? initial,
     TResult Function(int activeStep)? stepChanged,
+    TResult Function(File photo)? photoCaptured,
     required TResult orElse(),
   }) {
     if (initial != null) {
@@ -152,6 +161,7 @@ class _$InitialImpl implements _Initial {
   TResult map<TResult extends Object?>({
     required TResult Function(_Initial value) initial,
     required TResult Function(StepChanged value) stepChanged,
+    required TResult Function(PhotoCaptured value) photoCaptured,
   }) {
     return initial(this);
   }
@@ -161,6 +171,7 @@ class _$InitialImpl implements _Initial {
   TResult? mapOrNull<TResult extends Object?>({
     TResult? Function(_Initial value)? initial,
     TResult? Function(StepChanged value)? stepChanged,
+    TResult? Function(PhotoCaptured value)? photoCaptured,
   }) {
     return initial?.call(this);
   }
@@ -170,6 +181,7 @@ class _$InitialImpl implements _Initial {
   TResult maybeMap<TResult extends Object?>({
     TResult Function(_Initial value)? initial,
     TResult Function(StepChanged value)? stepChanged,
+    TResult Function(PhotoCaptured value)? photoCaptured,
     required TResult orElse(),
   }) {
     if (initial != null) {
@@ -254,6 +266,7 @@ class _$StepChangedImpl implements StepChanged {
   TResult when<TResult extends Object?>({
     required TResult Function() initial,
     required TResult Function(int activeStep) stepChanged,
+    required TResult Function(File photo) photoCaptured,
   }) {
     return stepChanged(activeStep);
   }
@@ -263,6 +276,7 @@ class _$StepChangedImpl implements StepChanged {
   TResult? whenOrNull<TResult extends Object?>({
     TResult? Function()? initial,
     TResult? Function(int activeStep)? stepChanged,
+    TResult? Function(File photo)? photoCaptured,
   }) {
     return stepChanged?.call(activeStep);
   }
@@ -272,6 +286,7 @@ class _$StepChangedImpl implements StepChanged {
   TResult maybeWhen<TResult extends Object?>({
     TResult Function()? initial,
     TResult Function(int activeStep)? stepChanged,
+    TResult Function(File photo)? photoCaptured,
     required TResult orElse(),
   }) {
     if (stepChanged != null) {
@@ -285,6 +300,7 @@ class _$StepChangedImpl implements StepChanged {
   TResult map<TResult extends Object?>({
     required TResult Function(_Initial value) initial,
     required TResult Function(StepChanged value) stepChanged,
+    required TResult Function(PhotoCaptured value) photoCaptured,
   }) {
     return stepChanged(this);
   }
@@ -294,6 +310,7 @@ class _$StepChangedImpl implements StepChanged {
   TResult? mapOrNull<TResult extends Object?>({
     TResult? Function(_Initial value)? initial,
     TResult? Function(StepChanged value)? stepChanged,
+    TResult? Function(PhotoCaptured value)? photoCaptured,
   }) {
     return stepChanged?.call(this);
   }
@@ -303,6 +320,7 @@ class _$StepChangedImpl implements StepChanged {
   TResult maybeMap<TResult extends Object?>({
     TResult Function(_Initial value)? initial,
     TResult Function(StepChanged value)? stepChanged,
+    TResult Function(PhotoCaptured value)? photoCaptured,
     required TResult orElse(),
   }) {
     if (stepChanged != null) {
@@ -322,5 +340,152 @@ abstract class StepChanged implements CreateAccountStepsState {
   /// with the given fields replaced by the non-null parameter values.
   @JsonKey(includeFromJson: false, includeToJson: false)
   _$$StepChangedImplCopyWith<_$StepChangedImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class _$$PhotoCapturedImplCopyWith<$Res> {
+  factory _$$PhotoCapturedImplCopyWith(
+          _$PhotoCapturedImpl value, $Res Function(_$PhotoCapturedImpl) then) =
+      __$$PhotoCapturedImplCopyWithImpl<$Res>;
+  @useResult
+  $Res call({File photo});
+}
+
+/// @nodoc
+class __$$PhotoCapturedImplCopyWithImpl<$Res>
+    extends _$CreateAccountStepsStateCopyWithImpl<$Res, _$PhotoCapturedImpl>
+    implements _$$PhotoCapturedImplCopyWith<$Res> {
+  __$$PhotoCapturedImplCopyWithImpl(
+      _$PhotoCapturedImpl _value, $Res Function(_$PhotoCapturedImpl) _then)
+      : super(_value, _then);
+
+  /// Create a copy of CreateAccountStepsState
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? photo = null,
+  }) {
+    return _then(_$PhotoCapturedImpl(
+      photo: null == photo
+          ? _value.photo
+          : photo // ignore: cast_nullable_to_non_nullable
+              as File,
+    ));
+  }
+}
+
+/// @nodoc
+
+class _$PhotoCapturedImpl implements PhotoCaptured {
+  const _$PhotoCapturedImpl({required this.photo});
+
+  @override
+  final File photo;
+
+  @override
+  String toString() {
+    return 'CreateAccountStepsState.photoCaptured(photo: $photo)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$PhotoCapturedImpl &&
+            (identical(other.photo, photo) || other.photo == photo));
+  }
+
+  @override
+  int get hashCode => Object.hash(runtimeType, photo);
+
+  /// Create a copy of CreateAccountStepsState
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$PhotoCapturedImplCopyWith<_$PhotoCapturedImpl> get copyWith =>
+      __$$PhotoCapturedImplCopyWithImpl<_$PhotoCapturedImpl>(this, _$identity);
+
+  @override
+  @optionalTypeArgs
+  TResult when<TResult extends Object?>({
+    required TResult Function() initial,
+    required TResult Function(int activeStep) stepChanged,
+    required TResult Function(File photo) photoCaptured,
+  }) {
+    return photoCaptured(photo);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? whenOrNull<TResult extends Object?>({
+    TResult? Function()? initial,
+    TResult? Function(int activeStep)? stepChanged,
+    TResult? Function(File photo)? photoCaptured,
+  }) {
+    return photoCaptured?.call(photo);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeWhen<TResult extends Object?>({
+    TResult Function()? initial,
+    TResult Function(int activeStep)? stepChanged,
+    TResult Function(File photo)? photoCaptured,
+    required TResult orElse(),
+  }) {
+    if (photoCaptured != null) {
+      return photoCaptured(photo);
+    }
+    return orElse();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult map<TResult extends Object?>({
+    required TResult Function(_Initial value) initial,
+    required TResult Function(StepChanged value) stepChanged,
+    required TResult Function(PhotoCaptured value) photoCaptured,
+  }) {
+    return photoCaptured(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? mapOrNull<TResult extends Object?>({
+    TResult? Function(_Initial value)? initial,
+    TResult? Function(StepChanged value)? stepChanged,
+    TResult? Function(PhotoCaptured value)? photoCaptured,
+  }) {
+    return photoCaptured?.call(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeMap<TResult extends Object?>({
+    TResult Function(_Initial value)? initial,
+    TResult Function(StepChanged value)? stepChanged,
+    TResult Function(PhotoCaptured value)? photoCaptured,
+    required TResult orElse(),
+  }) {
+    if (photoCaptured != null) {
+      return photoCaptured(this);
+    }
+    return orElse();
+  }
+}
+
+abstract class PhotoCaptured implements CreateAccountStepsState {
+  const factory PhotoCaptured({required final File photo}) =
+      _$PhotoCapturedImpl;
+
+  File get photo;
+
+  /// Create a copy of CreateAccountStepsState
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$PhotoCapturedImplCopyWith<_$PhotoCapturedImpl> get copyWith =>
       throw _privateConstructorUsedError;
 }

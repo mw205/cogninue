@@ -1,4 +1,3 @@
-import 'package:cogninue/core/utils/app_utils.dart';
 import 'package:cogninue/core/utils/constants/app_text_styles.dart';
 import 'package:cogninue/core/widgets/custom_button.dart';
 import 'package:cogninue/core/widgets/custom_textfield.dart';

@@ -5,10 +5,23 @@ import 'package:cogninue/gen/colors.gen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:gap/gap.dart';
+import 'add_child_bottom_sheet.dart';
 
 class AddChildCard extends StatelessWidget {
   const AddChildCard({super.key, this.isChildAdded = false});
   final bool isChildAdded;
+
+  void showAddChildBottomSheet(BuildContext context) {
+    showModalBottomSheet(
+      context: context,
+      isScrollControlled: true,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(20.r)),
+      ),
+      builder: (context) => const AddChildBottomSheet(),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return Container(
@@ -43,19 +56,16 @@ class AddChildCard extends StatelessWidget {
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  Icon(
-                    Icons.add_outlined,
-                    color: Colors.white,
-                    size: 18.sp,
-                  ),
-                  Text(
-                    "Add your first child",
-                    style: AppTextStyles.kWhite16FontW500,
-                  )
+                  Icon(Icons.add_outlined, color: Colors.white, size: 18.sp),
+                  SizedBox(width: 8.w),
+                  Text("Add your first child",
+                      style: AppTextStyles.kWhite16FontW500),
                 ],
               ),
             ),
-            onTap: () {},
+            onTap: () {
+              showAddChildBottomSheet(context);
+            },
           )
         ],
       ),

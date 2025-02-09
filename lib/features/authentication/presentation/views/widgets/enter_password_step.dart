@@ -99,17 +99,18 @@ class _EnterPasswordStepState extends State<EnterPasswordStep> {
                       isSatisfied: req.satisfied, title: req.message),
                 ),
               ),
-              Gap(AppScreenUtils.h * 0.3),
-              Padding(
-                padding: EdgeInsets.all(16.w),
-                child: CustomButton(
-                  enabeled: isButtonEnabled,
-                  borderRadius: 21.r,
-                  title: "Continue",
-                  onTap: () {},
-                ),
-              ),
             ],
+          ),
+        ),
+        Padding(
+          padding: EdgeInsets.all(16.w),
+          child: CustomButton(
+            enabeled: isButtonEnabled,
+            borderRadius: 21.r,
+            title: "Continue",
+            onTap: () {
+              createAccountStepsCubit.increaseStep();
+            },
           ),
         ),
       ],

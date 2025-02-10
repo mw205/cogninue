@@ -26,12 +26,11 @@ class RegisterAsChildViewBody extends StatelessWidget {
             children: [
               HeaderWithDescription(
                 icon: Assets.images.userFollow.svg(),
-                title: "Join as Child",
-                description:
-                    "Learn, play, and thrive with fun, guided support.",
+                title: "join_as_child".tr,
+                description: "child_description".tr,
               ),
               Gap(28.h),
-              CustomTextFormField(label: "Child ID"),
+              CustomTextFormField(label: "child_id".tr),
             ],
           ),
         ),
@@ -40,7 +39,7 @@ class RegisterAsChildViewBody extends StatelessWidget {
           child: CustomButton(
             borderRadius: 21.r,
             // enabeled: ,
-            onTap: () {}, title: "Login",
+            onTap: () {}, title: "login".tr,
           ),
         ),
         Padding(
@@ -63,7 +62,7 @@ class RegisterAsChildViewBody extends StatelessWidget {
                   Assets.images.qrScanner.svg(),
                   Gap(8.w),
                   Text(
-                    "Scan QR code",
+                    "scan_qr_code".tr,
                     style: AppTextStyles.kBlack16FontW600,
                   ),
                 ],

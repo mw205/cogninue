@@ -5,6 +5,7 @@ import 'package:cogninue/gen/colors.gen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:gap/gap.dart';
+import 'package:get/get.dart';
 
 class ChildCard extends StatelessWidget {
   const ChildCard({
@@ -43,7 +44,7 @@ class ChildCard extends StatelessWidget {
                 style: AppTextStyles.kBlack24FontW600,
               ),
               Text(
-                "${child.age} Years",
+                "${child.age} ${"years".tr}",
                 style: AppTextStyles.kTextTeretiary16FontW500,
               ),
             ],
@@ -54,7 +55,7 @@ class ChildCard extends StatelessWidget {
               Row(
                 children: [
                   Text(
-                    "Current Status",
+                    "current_status".tr,
                     style: AppTextStyles.kTextTeretiary16FontW500,
                   ),
                   Gap(23.w),
@@ -67,7 +68,7 @@ class ChildCard extends StatelessWidget {
               Row(
                 children: [
                   Text(
-                    'Mood',
+                    'mood'.tr,
                     style: AppTextStyles.kTextTeretiary16FontW500,
                   ),
                   Gap(23.w),

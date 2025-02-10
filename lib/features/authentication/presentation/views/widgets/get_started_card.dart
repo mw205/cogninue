@@ -54,11 +54,11 @@ class _GetStartedCardState extends State<GetStartedCard> {
             children: [
               Gap(24.h),
               Text(
-                "Get started !!",
+                "${"get_started".tr} !!",
                 style: AppTextStyles.kBlack24FontW600,
               ),
               Text(
-                "Choose Your Role!",
+                "${"choose_role".tr}!",
                 style: AppTextStyles.kBlack16FontW500,
               ),
               Gap(16.h),
@@ -67,8 +67,8 @@ class _GetStartedCardState extends State<GetStartedCard> {
                 onTap: () {
                   choosingRole(child: false, parent: true);
                 },
-                title: "I am parent",
-                subtitle: "Monitor, connect, and support your child with ease.",
+                title: "parent_role".tr,
+                subtitle: "parent_description".tr,
                 image: Assets.images.userFollow.svg(),
               ),
               Gap(12.h),
@@ -77,8 +77,8 @@ class _GetStartedCardState extends State<GetStartedCard> {
                 onTap: () {
                   choosingRole(child: true, parent: false);
                 },
-                title: "I'm a Child",
-                subtitle: "Learn, play, and thrive with fun, guided support.",
+                title: "child_role".tr,
+                subtitle: "child_description".tr,
                 image: Assets.images.userFollow.svg(),
               ),
               Gap(12.h),
@@ -90,7 +90,7 @@ class _GetStartedCardState extends State<GetStartedCard> {
                 child: CustomButton(
                   enabeled: userMakeAChoice,
                   borderRadius: 21.r,
-                  title: "Get Started",
+                  title: "get_started".tr,
                   onTap: () {
                     if (isParent) {
                       BlocProvider.of<GetStartedCubit>(context).parentChosen();

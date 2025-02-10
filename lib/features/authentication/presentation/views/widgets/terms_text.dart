@@ -1,5 +1,6 @@
 import 'package:cogninue/core/utils/constants/app_text_styles.dart';
 import 'package:flutter/widgets.dart';
+import 'package:get/get.dart';
 
 class TermsText extends StatelessWidget {
   const TermsText({super.key});
@@ -14,16 +15,17 @@ class TermsText extends StatelessWidget {
           style: AppTextStyles.kTeretiaryColor14FontW500,
           children: [
             TextSpan(
-                text: "By continuing, you agree to soar \n",
+                text: "${"agree_to_cogninue".tr} \n",
                 style: AppTextStyles.kTeretiaryColor14FontW500),
             TextSpan(
-              text: "Terms of Service",
+              text: "terms_of_service".tr,
               style: AppTextStyles.kPrimary14FontW500,
             ),
             TextSpan(
-                text: " and ", style: AppTextStyles.kTeretiaryColor14FontW500),
+                text: " ${"and".tr} ",
+                style: AppTextStyles.kTeretiaryColor14FontW500),
             TextSpan(
-              text: "Privacy Policy",
+              text: "privacy_policy".tr,
               style: AppTextStyles.kPrimary14FontW500,
             ),
           ],

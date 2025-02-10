@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:gap/gap.dart';
+import 'package:get/get.dart';
 
 import '../../../../../../core/widgets/custom_button.dart';
 
@@ -33,14 +34,14 @@ class _GenderSelectionStepState extends State<GenderSelectionStep> {
   Widget build(BuildContext context) {
     return Column(
       children: [
-        StepTitle(title: "Select your gender"),
+        StepTitle(title: "select_your_gender".tr),
         Expanded(
           child: ListView(
             padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 16.h),
             children: [
-              genderButton(Gender.male, "Male", Icons.male),
+              genderButton(Gender.male, "male".tr, Icons.male),
               Gap(16.h),
-              genderButton(Gender.female, "Female", Icons.female),
+              genderButton(Gender.female, "female".tr, Icons.female),
             ],
           ),
         ),
@@ -49,7 +50,7 @@ class _GenderSelectionStepState extends State<GenderSelectionStep> {
           child: CustomButton(
             enabeled: isButtonEnabled,
             borderRadius: 21.r,
-            title: "Continue",
+            title: "continue".tr,
             color: isButtonEnabled ? ColorName.primary : ColorName.neutral80,
             onTap: isButtonEnabled
                 ? () {

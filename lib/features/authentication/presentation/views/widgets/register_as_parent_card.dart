@@ -44,25 +44,25 @@ class RegisterAsParentCard extends StatelessWidget {
               ),
               Gap(16.h),
               Text(
-                "I'm a Parent",
+                "parent_role".tr,
                 style: AppTextStyles.kBlack24FontW600,
               ),
               Gap(4.h),
               Text(
-                "Monitor, connect, and support your child with ease.",
+                "parent_description".tr,
                 style: AppTextStyles.kTextTeretiary16FontW500,
               ),
               Gap(16.h),
               CustomButton(
                   borderRadius: 21.r,
-                  title: "Create an account",
+                  title: "create_an_account".tr,
                   onTap: () {
                     Get.toNamed(CreateAnAccountView.id);
                   }),
               Gap(16.h),
               CustomButton(
                   borderRadius: 21.r,
-                  title: "Log in",
+                  title: "login".tr,
                   titleTextStyle: AppTextStyles.kBlack15FontW700,
                   color: ColorName.containerQuanternary,
                   onTap: () {
@@ -81,7 +81,7 @@ class RegisterAsParentCard extends StatelessWidget {
                     Assets.images.googleFill.svg(),
                     Gap(8.w),
                     Text(
-                      "Continue with Google",
+                      "continue_with_google".tr,
                       style: AppTextStyles.kBlack15FontW700,
                     ),
                   ],

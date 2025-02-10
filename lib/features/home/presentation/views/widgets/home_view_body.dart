@@ -4,6 +4,7 @@ import 'package:cogninue/features/home/presentation/views/widgets/children_secti
 import 'package:cogninue/gen/assets.gen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:get/get.dart';
 
 class HomeViewBody extends StatelessWidget {
   const HomeViewBody({
@@ -19,7 +20,7 @@ class HomeViewBody extends StatelessWidget {
           padding: EdgeInsets.only(top: 12.h),
           sliver: SliverAppBar(
             title: Text(
-              "Hi , John Doe",
+              "${"hi".tr} , John Doe",
               style: AppTextStyles.kBlack32FontW600,
             ),
             actions: [

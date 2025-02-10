@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:gap/gap.dart';
+import 'package:get/get.dart';
 
 class EnterNameStep extends StatefulWidget {
   const EnterNameStep({super.key});
@@ -43,19 +44,19 @@ class _EnterNameStepState extends State<EnterNameStep> {
   Widget build(BuildContext context) {
     return Column(
       children: [
-        StepTitle(title: "What’s your name?"),
+        StepTitle(title: "whats_your_name".tr),
         Expanded(
           child: ListView(
             padding: EdgeInsets.symmetric(horizontal: 16.w),
             children: [
               CustomTextFormField(
-                label: "First name",
+                label: "first_name".tr,
                 textEditingController:
                     createAccountStepsCubit.firstNameController,
               ),
               Gap(8.h),
               CustomTextFormField(
-                label: "Last name",
+                label: "last_name".tr,
                 textEditingController:
                     createAccountStepsCubit.lastNameController,
               ),
@@ -67,7 +68,7 @@ class _EnterNameStepState extends State<EnterNameStep> {
           child: CustomButton(
             enabeled: isButtonEnabled,
             borderRadius: 21.r,
-            title: "Continue",
+            title: "continue".tr,
             onTap: () {
               if (isButtonEnabled) {
                 createAccountStepsCubit.increaseStep();

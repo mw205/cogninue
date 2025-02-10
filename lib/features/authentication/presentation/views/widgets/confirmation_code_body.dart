@@ -70,11 +70,11 @@ class ConfirmationCodeBodyState extends State<ConfirmationCodeBody> {
               ),
               Gap(16.h),
               Text(
-                'Confirmation Code',
+                'confirmation_code'.tr,
                 style: AppTextStyles.kBlack28FontW600,
               ),
               Text(
-                "We've sent a code to your email address. Please enter it below.",
+                "verification_code_sent".tr,
                 style: AppTextStyles.kTextTeretiary16FontW400,
               ),
               Gap(24.h),
@@ -97,7 +97,7 @@ class ConfirmationCodeBodyState extends State<ConfirmationCodeBody> {
                     }
                   },
                   child: Text(
-                    'Resend code!',
+                    '${"resend_code".tr} !!',
                     style: AppTextStyles.kNeutrual6016FontW500.copyWith(
                       color: activateResendCode!
                           ? ColorName.primary
@@ -114,7 +114,7 @@ class ConfirmationCodeBodyState extends State<ConfirmationCodeBody> {
           child: CustomButton(
             enabeled: isOtpFilled,
             borderRadius: 21.r,
-            title: "Continue",
+            title: "continue".tr,
             onTap: () {
               Get.toNamed(CreateAccountStepsView.id);
             },

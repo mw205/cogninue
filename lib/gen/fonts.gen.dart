@@ -13,6 +13,12 @@ class FontFamily {
   /// Font family: Rubik
   static const String rubik = 'Rubik';
 
+  /// Font family: SFArabic
+  static const String sFArabic = 'SFArabic';
+
+  /// Font family: SFArabicRounded
+  static const String sFArabicRounded = 'SFArabicRounded';
+
   /// Font family: SFProRounded
   static const String sFProRounded = 'SFProRounded';
 }

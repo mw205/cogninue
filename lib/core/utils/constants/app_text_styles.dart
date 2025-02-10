@@ -10,9 +10,8 @@ class AppTextStyles {
   /// If the current locale is Arabic, returns [FontFamily.rubik].
   /// Otherwise, returns [FontFamily.sFProRounded].
   static String getFontFamily() {
-    print(Get.locale!.languageCode);
     return Get.locale!.languageCode == 'ar'
-        ? FontFamily.rubik
+        ? FontFamily.sFArabicRounded
         : FontFamily.sFProRounded;
   }
 

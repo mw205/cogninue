@@ -79,7 +79,7 @@ class _GetStartedCardState extends State<GetStartedCard> {
                 },
                 title: "child_role".tr,
                 subtitle: "child_description".tr,
-                image: Assets.images.userFollow.svg(),
+                image: Assets.images.userHeart.svg(),
               ),
               Gap(12.h),
               Padding(

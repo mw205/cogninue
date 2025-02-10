@@ -9,6 +9,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:gap/gap.dart';
+import 'package:get/get.dart';
 
 class LogInBody extends StatefulWidget {
   const LogInBody({super.key});
@@ -63,23 +64,23 @@ class _LogInBodyState extends State<LogInBody> {
             padding: EdgeInsets.symmetric(horizontal: 16.w),
             children: [
               Text(
-                'Join as Parent',
+                'join_as_parent'.tr,
                 style: AppTextStyles.kBlack28FontW600,
               ),
               Text(
-                'Monitor, connect, and support your child with ease.',
+                'parent_description'.tr,
                 style: AppTextStyles.kTextTeretiary16FontW400,
               ),
               Gap(
                 24.h,
               ),
               CustomTextFormField(
-                label: 'Email',
+                label: 'email'.tr,
                 textEditingController: loginCubit.emailController,
               ),
               Gap(16.h),
               CustomTextFormField(
-                label: 'Password',
+                label: 'password'.tr,
                 obscureText: true,
                 textEditingController: loginCubit.passwordController,
               ),
@@ -90,7 +91,7 @@ class _LogInBodyState extends State<LogInBody> {
                   GestureDetector(
                     onTap: () {},
                     child: Text(
-                      'Forget password?',
+                      'forgot_password'.tr,
                       style: AppTextStyles.kPrimary14FontW500
                           .copyWith(fontSize: 16.sp),
                     ),
@@ -104,7 +105,7 @@ class _LogInBodyState extends State<LogInBody> {
           padding: EdgeInsets.all(16.w),
           child: CustomButton(
             enabeled: isButtonEnabled,
-            title: "Sign in",
+            title: "sign_in".tr,
             onTap: () {},
             borderRadius: 21.r,
           ),

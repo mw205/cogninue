@@ -9,6 +9,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:gap/gap.dart';
+import 'package:get/get.dart';
 
 class EnterPasswordStep extends StatefulWidget {
   const EnterPasswordStep({super.key});
@@ -46,23 +47,23 @@ class _EnterPasswordStepState extends State<EnterPasswordStep> {
   List<PasswordMinRequirement> passwordRequirements = [
     PasswordMinRequirement(
       satisfied: false,
-      message: 'Between 10 and 70 characters',
+      message: 'password_length',
     ),
     PasswordMinRequirement(
       satisfied: false,
-      message: 'An uppercase character',
+      message: 'password_uppercase',
     ),
     PasswordMinRequirement(
       satisfied: false,
-      message: 'A lowercase character',
+      message: 'password_lowercase',
     ),
     PasswordMinRequirement(
       satisfied: false,
-      message: 'A number',
+      message: 'password_number',
     ),
     PasswordMinRequirement(
       satisfied: false,
-      message: 'A special character',
+      message: "password_special_character",
     ),
   ];
 
@@ -70,13 +71,13 @@ class _EnterPasswordStepState extends State<EnterPasswordStep> {
   Widget build(BuildContext context) {
     return Column(
       children: [
-        StepTitle(title: "Set your Password"),
+        StepTitle(title: "set_your_password".tr),
         Expanded(
           child: ListView(
             padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 16.h),
             children: [
               CustomTextFormField(
-                label: "Create password",
+                label: "create_password".tr,
                 obscureText: true,
                 textEditingController:
                     createAccountStepsCubit.passwordController,
@@ -85,7 +86,7 @@ class _EnterPasswordStepState extends State<EnterPasswordStep> {
               Row(
                 children: [
                   Text(
-                    'Minimum requirement',
+                    "minimum_requirement".tr,
                     style: AppTextStyles.kBlack16FontW500,
                   ),
                 ],
@@ -95,7 +96,7 @@ class _EnterPasswordStepState extends State<EnterPasswordStep> {
                 (req) => Padding(
                   padding: EdgeInsets.only(bottom: 5.h),
                   child: PasswordRequirement(
-                      isSatisfied: req.satisfied, title: req.message),
+                      isSatisfied: req.satisfied, title: req.message.tr),
                 ),
               ),
             ],
@@ -106,7 +107,7 @@ class _EnterPasswordStepState extends State<EnterPasswordStep> {
           child: CustomButton(
             enabeled: isButtonEnabled,
             borderRadius: 21.r,
-            title: "Continue",
+            title: "continue".tr,
             onTap: () {
               createAccountStepsCubit.increaseStep();
             },

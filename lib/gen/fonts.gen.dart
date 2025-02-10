@@ -10,6 +10,9 @@
 class FontFamily {
   FontFamily._();
 
+  /// Font family: Rubik
+  static const String rubik = 'Rubik';
+
   /// Font family: SFProRounded
   static const String sFProRounded = 'SFProRounded';
 }

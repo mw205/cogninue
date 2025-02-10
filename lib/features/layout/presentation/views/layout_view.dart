@@ -4,6 +4,7 @@ import 'package:cogninue/gen/assets.gen.dart';
 import 'package:cogninue/gen/colors.gen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:get/get.dart';
 
 class LayoutView extends StatefulWidget {
   static String id = "/layout";
@@ -48,17 +49,17 @@ class _LayoutViewState extends State<LayoutView> {
             BottomNavigationBarItem(
               icon: Assets.images.home.svg(width: 24.w),
               activeIcon: Assets.images.homeFill.svg(width: 24.w),
-              label: "Home",
+              label: "home".tr,
             ),
             BottomNavigationBarItem(
               icon: Assets.images.groupLine.svg(width: 24.w),
               activeIcon: Assets.images.groupFill.svg(width: 24.w),
-              label: "Children",
+              label: "children".tr,
             ),
             BottomNavigationBarItem(
               icon: Assets.images.notificationLine.svg(width: 24.w),
               activeIcon: Assets.images.notificationFill.svg(width: 24.w),
-              label: "Notifications",
+              label: "notifications".tr,
             ),
           ],
         ),

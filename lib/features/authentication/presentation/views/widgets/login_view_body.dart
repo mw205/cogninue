@@ -5,6 +5,7 @@ import 'package:cogninue/core/widgets/custom_textfield.dart';
 import 'package:cogninue/features/authentication/presentation/view_models/login_cubit/login_cubit.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:get/get.dart';
 
 class LoginViewBody extends StatefulWidget {
   const LoginViewBody({super.key});
@@ -44,10 +45,10 @@ class _LoginViewBodyState extends State<LoginViewBody> {
           child: ListView(
             children: [
               CustomTextFormField(
-                label: "Email",
+                label: "email".tr,
               ),
               CustomTextFormField(
-                label: "Password",
+                label: "password",
                 obscureText: true,
               ),
               Row(
@@ -56,7 +57,7 @@ class _LoginViewBodyState extends State<LoginViewBody> {
                   TextButton(
                     onPressed: () {},
                     child: Text(
-                      "Forget password?",
+                      "forgot_password".tr,
                       style: AppTextStyles.kPrimary16FontW500,
                     ),
                   )
@@ -68,7 +69,7 @@ class _LoginViewBodyState extends State<LoginViewBody> {
         CustomButton(
           enabeled: isButtonEnabled,
           onTap: () {},
-          title: "Login",
+          title: "login".tr,
         ),
       ],
     );

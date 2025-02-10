@@ -45,12 +45,12 @@ class AddChildBottomSheet extends StatelessWidget {
           CustomTextFormField(label: "User Name"),
           Gap(20.h),
           CustomTextFormField(
-            label: "Password",
+            label: "password".tr,
             obscureText: true,
           ),
           Gap(20.h),
           CustomTextFormField(
-            label: "Coniform Password",
+            label: "Confirm Password",
             obscureText: true,
           ),
           Gap(90.h),
@@ -60,7 +60,8 @@ class AddChildBottomSheet extends StatelessWidget {
               borderRadius: 21.r,
               child: Padding(
                 padding: EdgeInsets.symmetric(vertical: 16.h),
-                child: Text("Continue", style: AppTextStyles.kWhite16FontW500),
+                child:
+                    Text("continue".tr, style: AppTextStyles.kWhite16FontW500),
               ),
               onTap: () {
                 Get.back();

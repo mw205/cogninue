@@ -31,7 +31,7 @@ class _AddPhotoStepState extends State<AddPhotoStep> {
         var isButtonEnabled = state is PhotoCaptured;
         return Column(
           children: [
-            StepTitle(title: "Add Your Photo"),
+            StepTitle(title: "add_your_photo".tr),
             Expanded(child: AddPhotoButton(
               onAddPhotoTap: () async {
                 await createAccountStepsCubit.pickImage();
@@ -42,12 +42,12 @@ class _AddPhotoStepState extends State<AddPhotoStep> {
               child: CustomButton(
                 enabeled: isButtonEnabled,
                 borderRadius: 21.r,
-                title: "Finish Setup",
+                title: "finish_setup".tr,
                 color:
                     isButtonEnabled ? ColorName.primary : ColorName.neutral80,
                 onTap: isButtonEnabled
                     ? () {
-                        Get.toNamed(LayoutView.id);
+                        Get.offNamed(LayoutView.id);
                       }
                     : null,
               ),

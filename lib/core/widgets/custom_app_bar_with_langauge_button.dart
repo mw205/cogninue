@@ -15,7 +15,7 @@ class CustomAppBarWithLanguageButton extends StatelessWidget {
         Row(
           children: [
             Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 16),
+              padding:  EdgeInsets.symmetric(horizontal: 16),
               child: CustomBackButton(),
             ),
             Spacer(),

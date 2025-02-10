@@ -6,6 +6,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:get/get.dart';
 
 class EnterAgeStep extends StatefulWidget {
   const EnterAgeStep({super.key});
@@ -59,7 +60,7 @@ class EnterAgeStepState extends State<EnterAgeStep> {
     return Column(
       children: [
         StepTitle(
-          title: "What’s Your Age?",
+          title: "whats_your_age".tr,
         ),
         Expanded(
           child: Padding(
@@ -72,7 +73,7 @@ class EnterAgeStepState extends State<EnterAgeStep> {
                   child: AbsorbPointer(
                     child: CustomTextFormField(
                       label: selectedDate == null
-                          ? "Date of Birth"
+                          ? "date_of_birth".tr
                           : "${selectedDate!.month}/${selectedDate!.day}/${selectedDate!.year}",
                     ),
                   ),
@@ -86,7 +87,7 @@ class EnterAgeStepState extends State<EnterAgeStep> {
           child: CustomButton(
             enabeled: selectedDate != null,
             borderRadius: 21.r,
-            title: "Continue",
+            title: "continue".tr,
             onTap: () {
               if (selectedDate != null) {
                 createAccountStepsCubit.increaseStep();

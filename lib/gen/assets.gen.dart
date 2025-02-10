@@ -30,6 +30,10 @@ class $AssetsImagesGen {
   SvgGenImage get appleFill =>
       const SvgGenImage('assets/images/apple-fill.svg');
 
+  /// File path: assets/images/arabicLogo.png
+  AssetGenImage get arabicLogo =>
+      const AssetGenImage('assets/images/arabicLogo.png');
+
   /// File path: assets/images/autistic_child_illustration.svg
   SvgGenImage get autisticChildIllustration =>
       const SvgGenImage('assets/images/autistic_child_illustration.svg');
@@ -52,6 +56,10 @@ class $AssetsImagesGen {
   /// File path: assets/images/earth_icon.svg
   SvgGenImage get earthIcon =>
       const SvgGenImage('assets/images/earth_icon.svg');
+
+  /// File path: assets/images/englishLogo.png
+  AssetGenImage get englishLogo =>
+      const AssetGenImage('assets/images/englishLogo.png');
 
   /// File path: assets/images/eye_disabled.svg
   SvgGenImage get eyeDisabled =>
@@ -141,12 +149,14 @@ class $AssetsImagesGen {
         logo,
         logoOrange,
         appleFill,
+        arabicLogo,
         autisticChildIllustration,
         checkCircle,
         checkCircleFill,
         child,
         childMockup,
         earthIcon,
+        englishLogo,
         eyeDisabled,
         eyeEnabled,
         femaleLine,

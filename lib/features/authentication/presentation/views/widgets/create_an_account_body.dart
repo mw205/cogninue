@@ -29,20 +29,19 @@ class CreateAnAccountBody extends StatelessWidget {
             children: [
               HeaderWithDescription(
                 icon: Assets.images.mailFill.svg(),
-                title: 'Create an account',
-                description:
-                    'We need it to verify your account and for that only: it will never appear on your profile.',
+                title: 'create_an_account'.tr,
+                description: 'account_verification_info'.tr,
               ),
               Gap(24.h),
               CustomTextFormField(
-                label: 'Email',
+                label: 'email'.tr,
                 textEditingController:
                     BlocProvider.of<CreateAnAccountCubit>(context)
                         .emailController,
               ),
               Gap(8.h),
               Text(
-                'Hinge will send you a text with a verification code.',
+                'phone_verification_info'.tr,
                 style: AppTextStyles.kTextTeretiary12FontW400,
               ),
             ],
@@ -59,7 +58,7 @@ class CreateAnAccountBody extends StatelessWidget {
               return CustomButton(
                 enabeled: state is UserEnteredDataCorrectly,
                 borderRadius: 21.r,
-                title: "Continue",
+                title: "continue".tr,
                 onTap: () {
                   if (state is UserEnteredDataCorrectly) {
                     Get.toNamed(ConfirmationCodeView.id);

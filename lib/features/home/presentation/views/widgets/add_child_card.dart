@@ -5,6 +5,7 @@ import 'package:cogninue/gen/colors.gen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:gap/gap.dart';
+import 'package:get/get.dart';
 
 import 'add_child_bottom_sheet.dart';
 
@@ -40,7 +41,7 @@ class AddChildCard extends StatelessWidget {
                 child: Padding(
                   padding: EdgeInsetsDirectional.only(start: 8.w),
                   child: Text(
-                    "To begin your journey, add your first child and start connecting with them today!",
+                    "to_begin_journey".tr,
                     style: AppTextStyles.kBlack16FontW600,
                     textAlign: TextAlign.start,
                   ),
@@ -58,7 +59,7 @@ class AddChildCard extends StatelessWidget {
                 children: [
                   Icon(Icons.add_outlined, color: Colors.white, size: 18.sp),
                   SizedBox(width: 8.w),
-                  Text("Add your first child",
+                  Text("add_first_child".tr,
                       style: AppTextStyles.kWhite16FontW500),
                 ],
               ),

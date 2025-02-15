@@ -10,9 +10,8 @@ class AppTextStyles {
   /// If the current locale is Arabic, returns [FontFamily.rubik].
   /// Otherwise, returns [FontFamily.sFProRounded].
   static String getFontFamily() {
-    print(Get.locale!.languageCode);
     return Get.locale!.languageCode == 'ar'
-        ? FontFamily.rubik
+        ? FontFamily.sFArabicRounded
         : FontFamily.sFProRounded;
   }
 
@@ -180,6 +179,12 @@ class AppTextStyles {
   static TextStyle kPrimary16FontW500 = TextStyle(
     color: ColorName.primary,
     fontSize: 16.sp,
+    fontWeight: FontWeight.w500,
+    fontFamily: getFontFamily(),
+  );
+  static TextStyle kPrimary18FontW500 = TextStyle(
+    color: ColorName.primary,
+    fontSize: 18.sp,
     fontWeight: FontWeight.w500,
     fontFamily: getFontFamily(),
   );

@@ -1,4 +1,5 @@
 import 'package:cogninue/features/authentication/presentation/views/scanner_view.dart';
+import 'package:cogninue/features/authentication/presentation/views/select_language_view.dart';
 import 'package:cogninue/features/home/presentation/views/home_view.dart';
 import 'package:cogninue/features/layout/presentation/views/layout_view.dart';
 import 'package:cogninue/features/authentication/presentation/view_models/create_account_steps_cubit/create_account_steps_cubit.dart';
@@ -20,6 +21,10 @@ class AppRoutes {
     GetPage(
       name: SplashView.id,
       page: () => const SplashView(),
+    ),
+    GetPage(
+      name: SelectLanguageView.id,
+      page: () => const SelectLanguageView(),
     ),
     GetPage(
       name: GetStartedView.id,

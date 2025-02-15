@@ -143,6 +143,14 @@ class $AssetsImagesGen {
   SvgGenImage get userHeart =>
       const SvgGenImage('assets/images/user_heart.svg');
 
+  /// File path: assets/images/radiobox_fill.svg
+  SvgGenImage get radioBoxFill =>
+      const SvgGenImage('assets/images/radiobox_fill.svg');
+
+  /// File path: assets/images/radiobox_line.svg
+  SvgGenImage get radioBoxLine =>
+      const SvgGenImage('assets/images/radiobox_line.svg');
+
   /// List of all assets
   List<dynamic> get values => [
         familyIllustration,
@@ -178,7 +186,9 @@ class $AssetsImagesGen {
         shieldShapeFill,
         splash,
         userFollow,
-        userHeart
+        userHeart,
+        radioBoxFill,
+        radioBoxLine
       ];
 }
 

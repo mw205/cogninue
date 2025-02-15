@@ -39,7 +39,7 @@ class AddChildBottomSheet extends StatelessWidget {
           Gap(20.h),
           CustomTextFormField(
             label: "Birth Date",
-            keyboardType: TextInputType.datetime,
+            
           ),
           Gap(20.h),
           CustomTextFormField(label: "User Name"),

@@ -1,6 +1,7 @@
 import 'package:bloc/bloc.dart';
 import 'package:cogninue/core/models/locale_options.dart';
 import 'package:cogninue/core/utils/constants/app_strings.dart';
+import 'package:cogninue/features/authentication/presentation/views/widgets/select_language_card.dart';
 import 'package:cogninue/gen/assets.gen.dart';
 import 'package:flutter/material.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
@@ -46,4 +47,12 @@ class LocalizationCubit extends Cubit<LocalizationState> {
     Get.updateLocale(option.locale);
     box.put(AppStrings.kLanguageKey, option.locale.languageCode);
   }
+
+  void setLanguage(Language language) {
+  LocaleOption selectedOption = localeOptions.firstWhere(
+    (option) => option.locale.languageCode == (language == Language.english ? 'en' : 'ar'),
+  );
+  changeLocale(selectedOption);
+}
+
 }

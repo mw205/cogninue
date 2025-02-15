@@ -5,6 +5,7 @@ class AppLocalization extends Translations {
   Map<String, Map<String, String>> get keys => {
         'ar': {
           'stay_closer': 'كن أقرب لطفلك، ابدأ من هنا.',
+          'choose_language': 'اختر اللغة',
           'get_started': 'ابدأ الآن',
           'choose_role': 'اختر دورك!',
           'parent_role': 'أنا ولي أمر',
@@ -82,6 +83,7 @@ class AppLocalization extends Translations {
         },
         "en": {
           'stay_closer': 'Stay closer to your child, starting here.',
+          'choose_language': 'Choose Language',
           'get_started': 'Get Started',
           'choose_role': 'Choose Your Role!',
           'parent_role': "I'm a Parent",

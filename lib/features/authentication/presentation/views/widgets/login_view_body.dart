@@ -1,5 +1,5 @@
 import 'package:cogninue/core/utils/constants/app_text_styles.dart';
-import 'package:cogninue/core/widgets/custom_app_bar_with_langauge_button.dart';
+import 'package:cogninue/core/widgets/custom_app_bar.dart';
 import 'package:cogninue/core/widgets/custom_button.dart';
 import 'package:cogninue/core/widgets/custom_textfield.dart';
 import 'package:cogninue/features/authentication/presentation/view_models/login_cubit/login_cubit.dart';
@@ -40,7 +40,7 @@ class _LoginViewBodyState extends State<LoginViewBody> {
   Widget build(BuildContext context) {
     return Column(
       children: [
-        CustomAppBarWithLanguageButton(),
+        CustomAppBar(),
         Expanded(
           child: ListView(
             children: [

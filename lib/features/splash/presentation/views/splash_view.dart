@@ -1,4 +1,5 @@
 import 'package:cogninue/features/authentication/presentation/views/get_started_view.dart';
+import 'package:cogninue/features/authentication/presentation/views/select_language_view.dart';
 import 'package:cogninue/features/splash/presentation/views/widgets/splash_view_body.dart';
 import 'package:cogninue/gen/colors.gen.dart';
 import 'package:flutter/material.dart';
@@ -19,7 +20,7 @@ class _SplashViewState extends State<SplashView> {
     Future.delayed(
       const Duration(seconds: 2),
       () {
-        Get.offNamed(GetStartedView.id);
+        Get.offNamed(SelectLanguageView.id);
       },
     );
   }

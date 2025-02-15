@@ -1,5 +1,4 @@
 import 'package:cogninue/core/widgets/custom_back_button.dart';
-import 'package:cogninue/core/widgets/language_button.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:gap/gap.dart';
@@ -19,7 +18,6 @@ class CustomAppBar extends StatelessWidget {
               child: CustomBackButton(),
             ),
             Spacer(),
-            LanguageButton(),
           ],
         ),
       ],

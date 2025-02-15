@@ -1,4 +1,3 @@
-import 'package:cogninue/core/widgets/language_button.dart';
 import 'package:cogninue/core/widgets/logo.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -17,7 +16,6 @@ class CustomAppBarWithLogo extends StatelessWidget {
           children: [
             Logo(),
             Spacer(),
-            LanguageButton(),
           ],
         ),
       ],

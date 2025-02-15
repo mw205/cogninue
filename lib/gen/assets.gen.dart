@@ -128,6 +128,14 @@ class $AssetsImagesGen {
   SvgGenImage get qrScanner =>
       const SvgGenImage('assets/images/qr_scanner.svg');
 
+  /// File path: assets/images/radiobox_fill.svg
+  SvgGenImage get radioboxFill =>
+      const SvgGenImage('assets/images/radiobox_fill.svg');
+
+  /// File path: assets/images/radiobox_line.svg
+  SvgGenImage get radioboxLine =>
+      const SvgGenImage('assets/images/radiobox_line.svg');
+
   /// File path: assets/images/shield_shape_fill.svg
   SvgGenImage get shieldShapeFill =>
       const SvgGenImage('assets/images/shield_shape_fill.svg');
@@ -142,14 +150,6 @@ class $AssetsImagesGen {
   /// File path: assets/images/user_heart.svg
   SvgGenImage get userHeart =>
       const SvgGenImage('assets/images/user_heart.svg');
-
-  /// File path: assets/images/radiobox_fill.svg
-  SvgGenImage get radioBoxFill =>
-      const SvgGenImage('assets/images/radiobox_fill.svg');
-
-  /// File path: assets/images/radiobox_line.svg
-  SvgGenImage get radioBoxLine =>
-      const SvgGenImage('assets/images/radiobox_line.svg');
 
   /// List of all assets
   List<dynamic> get values => [
@@ -183,12 +183,12 @@ class $AssetsImagesGen {
         person,
         personInGrayCircle,
         qrScanner,
+        radioboxFill,
+        radioboxLine,
         shieldShapeFill,
         splash,
         userFollow,
-        userHeart,
-        radioBoxFill,
-        radioBoxLine
+        userHeart
       ];
 }
 

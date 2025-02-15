@@ -10,12 +10,6 @@
 class FontFamily {
   FontFamily._();
 
-  /// Font family: Rubik
-  static const String rubik = 'Rubik';
-
-  /// Font family: SFArabic
-  static const String sFArabic = 'SFArabic';
-
   /// Font family: SFArabicRounded
   static const String sFArabicRounded = 'SFArabicRounded';
 

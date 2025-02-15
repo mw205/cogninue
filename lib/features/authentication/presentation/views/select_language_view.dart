@@ -3,13 +3,11 @@ import 'package:flutter/material.dart';
 
 class SelectLanguageView extends StatelessWidget {
   const SelectLanguageView({super.key});
-   static const String id = '/select_language';
-
+  static const String id = '/select_language';
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body : 
-      SelectLanguageViewBody()
+      body :SelectLanguageViewBody(),
     );
   }
 }

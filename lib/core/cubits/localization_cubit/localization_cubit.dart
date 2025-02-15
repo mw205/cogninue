@@ -49,8 +49,9 @@ class LocalizationCubit extends Cubit<LocalizationState> {
   }
 
   void setLanguage(Language language) {
+   String languageCode = language == Language.english ? 'en' : 'ar';
   LocaleOption selectedOption = localeOptions.firstWhere(
-    (option) => option.locale.languageCode == (language == Language.english ? 'en' : 'ar'),
+    (option) => option.locale.languageCode == languageCode,
   );
   changeLocale(selectedOption);
 }

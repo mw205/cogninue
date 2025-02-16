@@ -1,4 +1,6 @@
 import 'package:cogninue/core/utils/constants/app_text_styles.dart';
+import 'package:cogninue/core/utils/helpers/helpers.dart';
+import 'package:cogninue/features/child/presentation/views/child_details_view.dart';
 import 'package:cogninue/features/home/data/models/child.dart';
 import 'package:cogninue/features/home/presentation/views/widgets/custom_line_chart.dart';
 import 'package:cogninue/gen/colors.gen.dart';
@@ -15,81 +17,98 @@ class ChildCard extends StatelessWidget {
   final Child child;
   @override
   Widget build(BuildContext context) {
-    return Container(
-      margin: EdgeInsets.only(left: 16.w, top: 16.h, right: 16.w),
-      padding: EdgeInsets.all(16.w),
-      decoration: BoxDecoration(
-        color: ColorName.surfaceContainerSecondary,
-        borderRadius: BorderRadius.circular(16.r),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Container(
-            width: double.infinity,
-            height: 180.h,
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(16.r),
-              image: DecorationImage(
-                fit: BoxFit.cover,
-                image: AssetImage(child.imageUrl),
+    return GestureDetector(
+      onTap: () {
+        Get.toNamed(
+          ChildDetailsView.id,
+          arguments: {
+            'child': child,
+          },
+        );
+      },
+      child: Container(
+        margin: EdgeInsets.only(left: 16.w, top: 16.h, right: 16.w),
+        padding: EdgeInsets.all(16.w),
+        decoration: BoxDecoration(
+          color: ColorName.surfaceContainerSecondary,
+          borderRadius: BorderRadius.circular(16.r),
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Hero(
+              tag: child.imageUrl,
+              child: Container(
+                width: double.infinity,
+                height: 180.h,
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(16.r),
+                  image: DecorationImage(
+                    fit: BoxFit.cover,
+                    image: AssetImage(child.imageUrl),
+                  ),
+                ),
               ),
             ),
-          ),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Text(
-                child.name,
-                style: AppTextStyles.kBlack24FontW600,
-              ),
-              Text(
-                "${child.age} ${"years".tr}",
-                style: AppTextStyles.kTextTeretiary16FontW500,
-              ),
-            ],
-          ),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Row(
-                children: [
-                  Text(
-                    "current_status".tr,
-                    style: AppTextStyles.kTextTeretiary16FontW500,
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Text(
+                  child.name,
+                  style: AppTextStyles.kBlack24FontW600.copyWith(
+                    fontFamily: Helpers.textIsArabic(text: child.name)
+                        ? AppTextStyles.arabicFontFamily
+                        : AppTextStyles.englishFontFamily,
                   ),
-                  Gap(23.w),
-                  Text(
-                    child.status,
-                    style: AppTextStyles.kBlack16FontW600,
-                  ),
-                ],
-              ),
-              Row(
-                children: [
-                  Text(
-                    'mood'.tr,
-                    style: AppTextStyles.kTextTeretiary16FontW500,
-                  ),
-                  Gap(23.w),
-                  Text(
-                    child.mood,
-                    style: AppTextStyles.kBlack16FontW600,
-                  ),
-                ],
-              ),
-            ],
-          ),
-          Gap(20.h),
-          //chart
-          SizedBox(
-            width: double.infinity,
-            height: 60.h,
-            child: CustomLineChart(
-              data: child.moodHistory,
+                ),
+                Text(
+                  "${child.age} ${"years".tr}",
+                  style: AppTextStyles.kTextTeretiary16FontW500,
+                ),
+              ],
             ),
-          )
-        ],
+            Gap(9.h),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Row(
+                  children: [
+                    Text(
+                      "current_status".tr,
+                      style: AppTextStyles.kTextTeretiary16FontW500,
+                    ),
+                    Gap(23.w),
+                    Text(
+                      child.status,
+                      style: AppTextStyles.kBlack16FontW600,
+                    ),
+                  ],
+                ),
+                Row(
+                  children: [
+                    Text(
+                      'mood'.tr,
+                      style: AppTextStyles.kTextTeretiary16FontW500,
+                    ),
+                    Gap(23.w),
+                    Text(
+                      child.mood,
+                      style: AppTextStyles.kBlack16FontW600,
+                    ),
+                  ],
+                ),
+              ],
+            ),
+            Gap(20.h),
+            SizedBox(
+              width: double.infinity,
+              height: 60.h,
+              child: CustomLineChart(
+                data: child.moodHistory,
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }

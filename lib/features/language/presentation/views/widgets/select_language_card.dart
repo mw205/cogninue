@@ -106,8 +106,8 @@ class _SelectLanguageCardState extends State<SelectLanguageCard> {
         child: Row(
           children: [
             isSelected
-                ? Assets.images.radioBoxFill.svg()
-                : Assets.images.radioBoxLine.svg(),
+                ? Assets.images.radioboxFill.svg()
+                : Assets.images.radioboxLine.svg(),
             Gap(10.w),
             Text(
               text,

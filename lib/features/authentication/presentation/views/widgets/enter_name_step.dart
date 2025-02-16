@@ -72,6 +72,7 @@ class _EnterNameStepState extends State<EnterNameStep> {
             onTap: () {
               if (isButtonEnabled) {
                 createAccountStepsCubit.increaseStep();
+
               }
             },
           ),

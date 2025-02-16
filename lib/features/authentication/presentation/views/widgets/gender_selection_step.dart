@@ -94,8 +94,12 @@ class _GenderSelectionStepState extends State<GenderSelectionStep> {
             Text(
               text,
               style: isSelected
-                  ? AppTextStyles.kWhite18FontW500
-                  : AppTextStyles.kBlack18FontW500,
+                  ? AppTextStyles.kWhite18FontW500.copyWith(
+                      fontFamily: AppTextStyles.getFontFamily(),
+                    )
+                  : AppTextStyles.kBlack18FontW500.copyWith(
+                      fontFamily: AppTextStyles.getFontFamily(),
+                    ),
             ),
           ],
         ),

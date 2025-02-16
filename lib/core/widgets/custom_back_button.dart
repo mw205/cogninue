@@ -11,6 +11,8 @@ class CustomBackButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
+      width: 32.w,
+      height: 32.w,
       decoration: BoxDecoration(
         color: ColorName.containerQuanternary,
         shape: BoxShape.circle,

@@ -4,8 +4,8 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:gap/gap.dart';
 
 class CustomAppBar extends StatelessWidget {
-  const CustomAppBar({super.key});
-
+  const CustomAppBar({super.key, this.actions});
+  final List<Widget>? actions;
   @override
   Widget build(BuildContext context) {
     return Column(
@@ -18,6 +18,7 @@ class CustomAppBar extends StatelessWidget {
               child: CustomBackButton(),
             ),
             Spacer(),
+            ...actions ?? [],
           ],
         ),
       ],

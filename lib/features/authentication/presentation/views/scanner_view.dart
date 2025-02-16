@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:flutter/material.dart';
 import 'package:mobile_scanner/mobile_scanner.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -15,7 +17,7 @@ class ScannerView extends StatelessWidget {
         onDetect: (barcodes) {
           final List<Barcode> barcodesList = barcodes.barcodes;
           for (var barcode in barcodesList) {
-            print("BarCode found : ${barcode.rawValue}");
+            log("BarCode found : ${barcode.rawValue}");
             _launchUrl(Uri.parse(barcode.rawValue!));
           }
         },

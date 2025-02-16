@@ -1,4 +1,5 @@
 import 'package:cogninue/core/utils/constants/app_text_styles.dart';
+import 'package:cogninue/core/utils/helpers/helpers.dart';
 import 'package:cogninue/features/home/presentation/views/widgets/add_child_card.dart';
 import 'package:cogninue/features/home/presentation/views/widgets/children_section.dart';
 import 'package:cogninue/gen/assets.gen.dart';
@@ -19,9 +20,23 @@ class HomeViewBody extends StatelessWidget {
         SliverPadding(
           padding: EdgeInsets.only(top: 12.h),
           sliver: SliverAppBar(
-            title: Text(
-              "${"hi".tr} , John Doe",
-              style: AppTextStyles.kBlack32FontW600,
+            title: RichText(
+              text: TextSpan(
+                children: [
+                  TextSpan(
+                    text: "${"hi".tr} ,",
+                    style: AppTextStyles.kBlack32FontW600,
+                  ),
+                  TextSpan(
+                    text: "John Doe",
+                    style: AppTextStyles.kBlack32FontW600.copyWith(
+                      fontFamily: Helpers.textIsArabic(text: "John Doe")
+                          ? AppTextStyles.arabicFontFamily
+                          : AppTextStyles.englishFontFamily,
+                    ),
+                  ),
+                ],
+              ),
             ),
             actions: [
               Padding(

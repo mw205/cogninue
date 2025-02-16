@@ -5,6 +5,8 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 
 class AppTextStyles {
+  AppTextStyles._();
+
   /// Returns the font family based on the current locale.
   ///
   /// If the current locale is Arabic, returns [FontFamily.rubik].
@@ -14,6 +16,9 @@ class AppTextStyles {
         ? FontFamily.sFArabicRounded
         : FontFamily.sFProRounded;
   }
+
+  static String get arabicFontFamily => FontFamily.sFArabicRounded;
+  static String get englishFontFamily => FontFamily.sFProRounded;
 
   // White Text Styles
   static TextStyle kWhite15FontW700 = TextStyle(
@@ -39,6 +44,12 @@ class AppTextStyles {
   static TextStyle kBlack11FontW400 = TextStyle(
     color: Colors.black,
     fontSize: 11.sp,
+    fontWeight: FontWeight.w400,
+    fontFamily: getFontFamily(),
+  );
+  static TextStyle kBlack13FontW400 = TextStyle(
+    color: Colors.black,
+    fontSize: 13.sp,
     fontWeight: FontWeight.w400,
     fontFamily: getFontFamily(),
   );
@@ -156,14 +167,26 @@ class AppTextStyles {
   );
 
   // Error Text Style
-  static TextStyle kRed11FontW400 = TextStyle(
+  static TextStyle kRed12FontW400 = TextStyle(
     color: ColorName.error,
-    fontSize: 11.sp,
+    fontSize: 12.sp,
+    fontWeight: FontWeight.w400,
+    fontFamily: getFontFamily(),
+  );
+  static TextStyle kRed14FontW400 = TextStyle(
+    color: ColorName.error,
+    fontSize: 14.sp,
     fontWeight: FontWeight.w400,
     fontFamily: getFontFamily(),
   );
 
   // Primary Text Styles
+  static TextStyle kPrimary11FontW400 = TextStyle(
+    color: ColorName.primary,
+    fontSize: 11.sp,
+    fontWeight: FontWeight.w400,
+    fontFamily: getFontFamily(),
+  );
   static TextStyle kPrimary14FontW500 = TextStyle(
     color: ColorName.primary,
     fontSize: 14.sp,
@@ -185,6 +208,13 @@ class AppTextStyles {
   static TextStyle kPrimary18FontW500 = TextStyle(
     color: ColorName.primary,
     fontSize: 18.sp,
+    fontWeight: FontWeight.w500,
+    fontFamily: getFontFamily(),
+  );
+  //text secondary colors
+  static TextStyle kTextSecondary16FontW500 = TextStyle(
+    color: ColorName.textSecondary,
+    fontSize: 16.sp,
     fontWeight: FontWeight.w500,
     fontFamily: getFontFamily(),
   );

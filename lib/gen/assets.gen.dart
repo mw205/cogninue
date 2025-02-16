@@ -53,6 +53,10 @@ class $AssetsImagesGen {
   AssetGenImage get childMockup =>
       const AssetGenImage('assets/images/child_mockup.jpg');
 
+  /// File path: assets/images/delete_fill.svg
+  SvgGenImage get deleteFill =>
+      const SvgGenImage('assets/images/delete_fill.svg');
+
   /// File path: assets/images/earth_icon.svg
   SvgGenImage get earthIcon =>
       const SvgGenImage('assets/images/earth_icon.svg');
@@ -128,6 +132,10 @@ class $AssetsImagesGen {
   SvgGenImage get qrScanner =>
       const SvgGenImage('assets/images/qr_scanner.svg');
 
+  /// File path: assets/images/qrcode_fill.svg
+  SvgGenImage get qrcodeFill =>
+      const SvgGenImage('assets/images/qrcode_fill.svg');
+
   /// File path: assets/images/radiobox_fill.svg
   SvgGenImage get radioboxFill =>
       const SvgGenImage('assets/images/radiobox_fill.svg');
@@ -163,6 +171,7 @@ class $AssetsImagesGen {
         checkCircleFill,
         child,
         childMockup,
+        deleteFill,
         earthIcon,
         englishLogo,
         eyeDisabled,
@@ -183,6 +192,7 @@ class $AssetsImagesGen {
         person,
         personInGrayCircle,
         qrScanner,
+        qrcodeFill,
         radioboxFill,
         radioboxLine,
         shieldShapeFill,

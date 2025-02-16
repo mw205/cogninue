@@ -58,8 +58,12 @@ class CustomButton extends StatelessWidget {
                 title ?? "",
                 style: titleTextStyle ??
                     (enabeled
-                        ? AppTextStyles.kWhite16FontW500
-                        : AppTextStyles.kNeutrual6016FontW500),
+                        ? AppTextStyles.kWhite16FontW500.copyWith(
+                            fontFamily: AppTextStyles.getFontFamily(),
+                          )
+                        : AppTextStyles.kNeutrual6016FontW500.copyWith(
+                            fontFamily: AppTextStyles.getFontFamily(),
+                          )),
               ),
             ),
       ),

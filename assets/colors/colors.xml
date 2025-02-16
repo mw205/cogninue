@@ -15,6 +15,7 @@
     <color name="neutral">#99908b</color>
     <color name="neutral60">#93908F</color>
     <color name="neutral80">#C5C7C7</color>
+    <color name="neutral95">#EFF1F1</color>
     <color name="neutralVariant">#9f8e86</color>
 
     <!-- Containers -->
@@ -30,6 +31,7 @@
     <color name="errorContainer">#FFB4AB</color>
 
     <!-- Text Colors -->
+    <color name="textSecondary">#2E3131</color>
     <color name="textTeretiary">#484646</color>
 
     <!-- labels Colors -->

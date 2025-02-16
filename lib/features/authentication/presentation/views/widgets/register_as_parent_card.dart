@@ -45,7 +45,9 @@ class RegisterAsParentCard extends StatelessWidget {
               Gap(16.h),
               Text(
                 "parent_role".tr,
-                style: AppTextStyles.kBlack24FontW600,
+                style: AppTextStyles.kBlack24FontW600.copyWith(
+                  fontFamily: AppTextStyles.getFontFamily(),
+                ),
               ),
               Gap(4.h),
               Text(
@@ -54,11 +56,15 @@ class RegisterAsParentCard extends StatelessWidget {
               ),
               Gap(16.h),
               CustomButton(
-                  borderRadius: 21.r,
-                  title: "create_an_account".tr,
-                  onTap: () {
-                    Get.toNamed(CreateAnAccountView.id);
-                  }),
+                titleTextStyle: AppTextStyles.kWhite15FontW700.copyWith(
+                  fontFamily: AppTextStyles.getFontFamily(),
+                ),
+                borderRadius: 21.r,
+                title: "create_an_account".tr,
+                onTap: () {
+                  Get.toNamed(CreateAnAccountView.id);
+                },
+              ),
               Gap(16.h),
               CustomButton(
                   borderRadius: 21.r,

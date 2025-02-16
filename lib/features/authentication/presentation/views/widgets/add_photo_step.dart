@@ -17,6 +17,8 @@ class AddPhotoStep extends StatefulWidget {
 }
 
 class _AddPhotoStepState extends State<AddPhotoStep> {
+  GlobalKey cropperKey = GlobalKey();
+
   late CreateAccountStepsCubit createAccountStepsCubit;
   @override
   void initState() {
@@ -32,11 +34,13 @@ class _AddPhotoStepState extends State<AddPhotoStep> {
         return Column(
           children: [
             StepTitle(title: "add_your_photo".tr),
-            Expanded(child: AddPhotoButton(
-              onAddPhotoTap: () async {
-                await createAccountStepsCubit.pickImage();
-              },
-            )),
+            Expanded(
+              child: AddPhotoButton(
+                onAddPhotoTap: () async {
+                  await createAccountStepsCubit.pickImage();
+                },
+              ),
+            ),
             Padding(
               padding: EdgeInsets.all(16.h),
               child: CustomButton(

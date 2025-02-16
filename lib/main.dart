@@ -6,7 +6,6 @@ import 'package:cogninue/core/utils/constants/app_strings.dart';
 import 'package:cogninue/core/utils/constants/constants.dart';
 import 'package:cogninue/core/utils/simple_observer.dart';
 import 'package:cogninue/gen/colors.gen.dart';
-import 'package:cogninue/gen/fonts.gen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -48,7 +47,6 @@ class CogninueApp extends StatelessWidget {
               colorScheme: ColorScheme.light(
                 primary: ColorName.primary,
               ),
-              fontFamily: FontFamily.sFProRounded,
               scaffoldBackgroundColor: ColorName.white,
               appBarTheme: AppBarTheme(
                 backgroundColor: ColorName.white,

@@ -102,6 +102,7 @@ class ConfirmationCodeBodyState extends State<ConfirmationCodeBody> {
                       color: activateResendCode!
                           ? ColorName.primary
                           : ColorName.neutral60,
+                      fontFamily: AppTextStyles.getFontFamily(),
                     ),
                   ),
                 ),

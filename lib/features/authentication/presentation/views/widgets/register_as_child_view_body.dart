@@ -38,8 +38,8 @@ class RegisterAsChildViewBody extends StatelessWidget {
           padding: EdgeInsets.all(16.h),
           child: CustomButton(
             borderRadius: 21.r,
-            // enabeled: ,
-            onTap: () {}, title: "login".tr,
+            onTap: () {},
+            title: "login".tr,
           ),
         ),
         Padding(

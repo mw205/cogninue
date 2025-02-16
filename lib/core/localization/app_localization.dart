@@ -80,6 +80,11 @@ class AppLocalization extends Translations {
           "mood": "المزاج",
           "child_id": "ID الطفل",
           "scan_qr_code": "امسح رمز ال QR",
+          "cancel": "إلغاء",
+          "set": "تطبيق",
+          "crop_your_photo": "قم بقص صورتك",
+          "child_bio": "سيرة الطفل",
+          "progress": "التقدم",
         },
         "en": {
           'stay_closer': 'Stay closer to your child, starting here.',
@@ -162,6 +167,11 @@ class AppLocalization extends Translations {
           "mood": "Mood",
           "child_id": "Child ID",
           "scan_qr_code": "Scan QR code",
+          "cancel": "Cancel",
+          "set": "Set",
+          "crop_your_photo": "Crop your photo",
+          "child_bio": " Child Bio",
+          "progress": "Progress",
         },
       };
 }

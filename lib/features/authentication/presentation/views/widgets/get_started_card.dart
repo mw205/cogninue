@@ -55,7 +55,9 @@ class _GetStartedCardState extends State<GetStartedCard> {
               Gap(24.h),
               Text(
                 "${"get_started".tr} !!",
-                style: AppTextStyles.kBlack24FontW600,
+                style: AppTextStyles.kBlack24FontW600.copyWith(
+                  fontFamily: AppTextStyles.getFontFamily(),
+                ),
               ),
               Text(
                 "${"choose_role".tr}!",

@@ -1,4 +1,4 @@
-import 'package:cogninue/features/authentication/presentation/views/widgets/select_language_view_body.dart';
+import 'package:cogninue/features/language/presentation/views/widgets/select_language_view_body.dart';
 import 'package:flutter/material.dart';
 
 class SelectLanguageView extends StatelessWidget {

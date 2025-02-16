@@ -1,13 +1,12 @@
 import 'package:cogninue/core/utils/constants/app_text_styles.dart';
 import 'package:cogninue/core/widgets/custom_button.dart';
+import 'package:cogninue/features/child/presentation/views/add_chlid_steps_view.dart';
 import 'package:cogninue/gen/assets.gen.dart';
 import 'package:cogninue/gen/colors.gen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:gap/gap.dart';
 import 'package:get/get.dart';
-
-import 'add_child_bottom_sheet.dart';
 
 class AddChildCard extends StatelessWidget {
   const AddChildCard({super.key, this.isChildAdded = false});
@@ -19,7 +18,7 @@ class AddChildCard extends StatelessWidget {
       useSafeArea: true,
       context: context,
       isScrollControlled: true,
-      builder: (context) => const AddChildBottomSheet(),
+      builder: (context) => const AddChlidStepsView(),
     );
   }
 

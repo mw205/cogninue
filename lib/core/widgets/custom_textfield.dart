@@ -165,7 +165,7 @@ class _CustomTextFormFieldState extends State<CustomTextFormField> {
             padding: EdgeInsets.only(top: 4.h),
             child: Text(
               _errorMessage!,
-              style: AppTextStyles.kRed11FontW400,
+              style: AppTextStyles.kRed12FontW400,
             ),
           ),
       ],

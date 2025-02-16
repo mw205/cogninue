@@ -40,6 +40,9 @@ class ColorName {
   /// Color: #C5C7C7
   static const Color neutral80 = Color(0xFFC5C7C7);
 
+  /// Color: #EFF1F1
+  static const Color neutral95 = Color(0xFFEFF1F1);
+
   /// Color: #9f8e86
   static const Color neutralVariant = Color(0xFF9F8E86);
 
@@ -66,6 +69,9 @@ class ColorName {
 
   /// Color: #9e933a
   static const Color teritiary = Color(0xFF9E933A);
+
+  /// Color: #2E3131
+  static const Color textSecondary = Color(0xFF2E3131);
 
   /// Color: #484646
   static const Color textTeretiary = Color(0xFF484646);

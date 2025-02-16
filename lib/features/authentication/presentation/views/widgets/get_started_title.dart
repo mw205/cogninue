@@ -14,7 +14,9 @@ class GetStartedTitle extends StatelessWidget {
       padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 4.h),
       child: Text(
         "stay_closer".tr,
-        style: AppTextStyles.kBlack32FontW700,
+        style: AppTextStyles.kBlack32FontW700.copyWith(
+          fontFamily: AppTextStyles.getFontFamily(),
+        ),
       ),
     );
   }

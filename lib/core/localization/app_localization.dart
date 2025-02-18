@@ -4,6 +4,8 @@ class AppLocalization extends Translations {
   @override
   Map<String, Map<String, String>> get keys => {
         'ar': {
+          'no_internet_connection':  'لا يوجد اتصال بالانترنت',
+          'check_your_connection': 'يرجى التحقق من اتصالك بالانترنت واعادة المحاولة.',
           'stay_closer': 'كن أقرب لطفلك، ابدأ من هنا.',
           'choose_language': 'اختر اللغة',
           'get_started': 'ابدأ الآن',
@@ -87,6 +89,8 @@ class AppLocalization extends Translations {
           "progress": "التقدم",
         },
         "en": {
+          'no_internet_connection': 'No internet connection',
+          'check_your_connection': 'Please check your internet connection and try again.',
           'stay_closer': 'Stay closer to your child, starting here.',
           'choose_language': 'Choose Language',
           'get_started': 'Get Started',

@@ -85,6 +85,7 @@ class AppLocalization extends Translations {
           "crop_your_photo": "قم بقص صورتك",
           "child_bio": "سيرة الطفل",
           "progress": "التقدم",
+          "serial_number": "الرقم التسلسلي",
         },
         "en": {
           'stay_closer': 'Stay closer to your child, starting here.',
@@ -172,6 +173,7 @@ class AppLocalization extends Translations {
           "crop_your_photo": "Crop your photo",
           "child_bio": " Child Bio",
           "progress": "Progress",
+          "serial_number": "Serial Number",
         },
       };
 }

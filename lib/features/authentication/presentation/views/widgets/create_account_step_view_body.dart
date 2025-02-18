@@ -1,7 +1,7 @@
 import 'package:cogninue/core/widgets/custom_back_button.dart';
 import 'package:cogninue/features/authentication/presentation/view_models/create_account_steps_cubit/create_account_steps_cubit.dart';
 import 'package:cogninue/features/authentication/presentation/views/widgets/add_photo_step.dart';
-import 'package:cogninue/features/authentication/presentation/views/widgets/custom_stepper.dart';
+import 'package:cogninue/core/widgets/custom_stepper.dart';
 import 'package:cogninue/features/authentication/presentation/views/widgets/enter_name_step.dart';
 import 'package:cogninue/features/authentication/presentation/views/widgets/enter_age_step.dart';
 import 'package:cogninue/features/authentication/presentation/views/widgets/enter_password_step.dart';

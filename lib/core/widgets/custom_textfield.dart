@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 
@@ -27,6 +28,7 @@ class CustomTextFormField extends StatefulWidget {
   final String? Function(String?)? validator;
   final bool? isReadOnly;
   final bool? customValidation;
+  final List<TextInputFormatter>? formatters;
   const CustomTextFormField({
     super.key,
     this.onChanged,
@@ -49,6 +51,7 @@ class CustomTextFormField extends StatefulWidget {
     this.isReadOnly,
     //added customValidation to custom textFormFeild to be true and return the validation message if carColor is null in the textFormFeild for Choose Car color at date(11/11/2024) by helmy
     this.customValidation = false,
+    this.formatters,
   });
   @override
   State<CustomTextFormField> createState() => _CustomTextFormFieldState();
@@ -105,6 +108,7 @@ class _CustomTextFormFieldState extends State<CustomTextFormField> {
                   _focusNode.requestFocus();
                 });
               },
+              inputFormatters: [],
               focusNode: _focusNode,
               validator: (value) {
                 //handle custom validation by helmy(11/11/2024)

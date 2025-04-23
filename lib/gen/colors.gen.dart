@@ -22,6 +22,9 @@ class ColorName {
   /// Color: #FDF8F7
   static const Color containerSecondary = Color(0xFFFDF8F7);
 
+  /// Color: #E4E4E4
+  static const Color dividerLight = Color(0xFFE4E4E4);
+
   /// Color: #ff544a
   static const Color error = Color(0xFFFF544A);
 

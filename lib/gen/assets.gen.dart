@@ -113,6 +113,10 @@ class $AssetsImagesGen {
   /// File path: assets/images/male_line.svg
   SvgGenImage get maleLine => const SvgGenImage('assets/images/male_line.svg');
 
+  /// File path: assets/images/mastercard.svg
+  SvgGenImage get mastercard =>
+      const SvgGenImage('assets/images/mastercard.svg');
+
   /// File path: assets/images/notification_fill.svg
   SvgGenImage get notificationFill =>
       const SvgGenImage('assets/images/notification_fill.svg');
@@ -120,6 +124,9 @@ class $AssetsImagesGen {
   /// File path: assets/images/notification_line.svg
   SvgGenImage get notificationLine =>
       const SvgGenImage('assets/images/notification_line.svg');
+
+  /// File path: assets/images/paypal.svg
+  SvgGenImage get paypal => const SvgGenImage('assets/images/paypal.svg');
 
   /// File path: assets/images/person.jpg
   AssetGenImage get person => const AssetGenImage('assets/images/person.jpg');
@@ -159,6 +166,9 @@ class $AssetsImagesGen {
   SvgGenImage get userHeart =>
       const SvgGenImage('assets/images/user_heart.svg');
 
+  /// File path: assets/images/visa.svg
+  SvgGenImage get visa => const SvgGenImage('assets/images/visa.svg');
+
   /// List of all assets
   List<dynamic> get values => [
         familyIllustration,
@@ -187,8 +197,10 @@ class $AssetsImagesGen {
         mailFill,
         maleLineCopy,
         maleLine,
+        mastercard,
         notificationFill,
         notificationLine,
+        paypal,
         person,
         personInGrayCircle,
         qrScanner,
@@ -198,7 +210,8 @@ class $AssetsImagesGen {
         shieldShapeFill,
         splash,
         userFollow,
-        userHeart
+        userHeart,
+        visa
       ];
 }
 

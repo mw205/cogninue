@@ -101,6 +101,12 @@ class AppTextStyles {
     fontWeight: FontWeight.w600,
     fontFamily: getFontFamily(),
   );
+  static TextStyle kBlack20FontW200 = TextStyle(
+    color: Colors.black,
+    fontSize: 20.sp,
+    fontWeight: FontWeight.w200,
+    fontFamily: getFontFamily(),
+  );
   static TextStyle kBlack22FontW600 = TextStyle(
     color: Colors.black,
     fontSize: 22.sp,
@@ -177,6 +183,12 @@ class AppTextStyles {
     color: ColorName.error,
     fontSize: 14.sp,
     fontWeight: FontWeight.w400,
+    fontFamily: getFontFamily(),
+  );
+  static TextStyle kRed16FontW600 = TextStyle(
+    color: ColorName.error,
+    fontSize: 16.sp,
+    fontWeight: FontWeight.w600,
     fontFamily: getFontFamily(),
   );
 

@@ -13,16 +13,19 @@ import 'package:cogninue/features/child/presentation/views/child_details_view.da
 import 'package:cogninue/features/home/presentation/views/home_view.dart';
 import 'package:cogninue/features/language/presentation/views/select_language_view.dart';
 import 'package:cogninue/features/layout/presentation/views/layout_view.dart';
-import 'package:cogninue/features/splash/presentation/views/splash_view.dart';
+import 'package:cogninue/features/payment/presentation/views/add_address_view.dart';
+import 'package:cogninue/features/payment/presentation/views/choose_payment_method.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:get/get.dart';
 
+import '../../features/payment/presentation/views/purchasing_view.dart';
+
 class AppRoutes {
   static List<GetPage> routes = [
-    GetPage(
-      name: SplashView.id,
-      page: () => const SplashView(),
-    ),
+    // GetPage(
+    //   name: SplashView.id,
+    //   page: () => const SplashView(),
+    // ),
     GetPage(
       name: SelectLanguageView.id,
       page: () => const SelectLanguageView(),
@@ -81,6 +84,18 @@ class AppRoutes {
     GetPage(
       name: ScannerView.id,
       page: () => const ScannerView(),
+    ),
+    GetPage(
+      name: AddPaymentAddressView.id,
+      page: () => const AddPaymentAddressView(),
+    ),
+    GetPage(
+      name: ChoosePaymentMethodView.id,
+      page: () => const ChoosePaymentMethodView(),
+    ),
+    GetPage(
+      name: PurchasingView.id,
+      page: () => const PurchasingView(),
     ),
   ];
 }

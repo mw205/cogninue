@@ -40,4 +40,7 @@
     <!-- Standard Colors -->
     <color name="white">#FFFFFF</color>
     <color name="black">#000000</color>
+
+    <!-- divider colors-->
+    <color name="dividerLight">#E4E4E4</color>
 </resources>

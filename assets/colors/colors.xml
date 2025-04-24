@@ -43,4 +43,7 @@
 
     <!-- divider colors-->
     <color name="dividerLight">#E4E4E4</color>
+    <color name="mintCream">#ECFFF2</color>
+
+    <color name="darkGrey">#6F7478</color>
 </resources>

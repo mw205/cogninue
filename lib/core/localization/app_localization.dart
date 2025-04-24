@@ -100,9 +100,13 @@ class AppLocalization extends Translations {
           "card_number": "رقم البطاقة",
           "month": "الشهر",
           "year": "السنه",
-          "purchase": "دفع"
+          "purchase": "دفع",
+          'last_use': 'آخر استخدام',
+          'duration_of_use': 'مدة الاستخدام',
+          'levels_passed': 'المستويات المكتملة',
+          'levels_failed': 'المستويات الغير مكتملة',
         },
-        "en": {
+        'en': {
           'stay_closer': 'Stay closer to your child, starting here.',
           'choose_language': 'Choose Language',
           'get_started': 'Get Started',
@@ -203,7 +207,11 @@ class AppLocalization extends Translations {
           "card_number": "Card number",
           "month": "Month",
           "year": "Year",
-          "purchase": "Purchase"
+          "purchase": "Purchase",
+          'last_use': 'Last Use',
+          'duration_of_use': 'Duration of Use',
+          'levels_passed': 'Levels Passed',
+          'levels_failed': 'Levels Failed',
         },
       };
 }

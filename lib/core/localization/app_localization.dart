@@ -25,15 +25,20 @@ class AppLocalization extends Translations {
           'create_an_account': 'إنشاء حساب جديد',
           'account_verification_info':
               'نحتاجه للتحقق من حسابك ولهذا فقط: لن يظهر أبدًا في ملفك الشخصي.',
-          'email': 'البريد الإلكتروني',
           'verification_code_sent':
               'لقد أرسلنا رمزًا إلى بريدك الإلكتروني. يرجى إدخاله أدناه.',
           'resend_code': 'إعادة إرسال الرمز',
           'continue': 'متابعة',
           'whats_your_name': 'ما اسمك؟',
           'first_name': 'الاسم الأول',
-          'last_name': 'اسم العائلة',
-          'phone_verification_info': 'سيتم إرسال رمز تحقق عبر رسالة نصية.',
+          'nickname': 'اسم مستعار',
+          'email': 'البريد الإلكتروني',
+          'phone_number': 'رقم الهاتف',
+          'country': 'البلد',
+          'gender': 'الجنس',
+          'address': 'العنوان',
+          'edit_profile': 'تعديل الملف الشخصي',
+          'save': 'حفظ',
           'whats_your_age': 'كم عمرك؟',
           'date_of_birth': 'تاريخ الميلاد',
           'set_your_password': 'قم بتعيين كلمة المرور',
@@ -93,7 +98,6 @@ class AppLocalization extends Translations {
           'state': "المحافظه/الولاية",
           "city": "المدينه",
           "postal_code": "الكود البريدي",
-          "save": "حفظ",
           "payment_methods": "وسائل الدفع",
           "is_required": "لا يمكن أن يكون فارغ",
           "required": "مطلوب",
@@ -107,6 +111,8 @@ class AppLocalization extends Translations {
           'duration_of_use': 'مدة الاستخدام',
           'levels_passed': 'المستويات المكتملة',
           'levels_failed': 'المستويات الغير مكتملة',
+          "submit": "إكمال",
+          'remove': "حذف"
         },
         "en": {
           'no_internet_connection': 'No internet connection',
@@ -133,16 +139,20 @@ class AppLocalization extends Translations {
           'create_an_account': 'Create an Account',
           'account_verification_info':
               'We need it to verify your account and for that only: it will never appear on your profile.',
-          'email': 'Email',
           'verification_code_sent':
               "We've sent a code to your email address. Please enter it below.",
           'resend_code': 'Resend Code',
           'continue': 'Continue',
           'whats_your_name': "What's your name?",
           'first_name': 'First Name',
-          'last_name': 'Last Name',
-          'phone_verification_info':
-              'Hinge will send you a text with a verification code.',
+          'nickname': 'Nickname',
+          'email': 'Email',
+          'phone_number': 'Phone Number',
+          'country': 'Country',
+          'gender': 'Gender',
+          'address': 'Address',
+          'edit_profile': 'Edit Profile',
+          'save': 'Save',
           'whats_your_age': "What's Your Age?",
           'date_of_birth': 'Date of Birth',
           'set_your_password': 'Set your password',
@@ -203,7 +213,6 @@ class AppLocalization extends Translations {
           'state': "State",
           "city": "City",
           "postal_code": "Postal code",
-          "save": "Save",
           "payment_methods": "Payment Methods",
           "is_required": "is_required",
           "required": "required",
@@ -217,6 +226,8 @@ class AppLocalization extends Translations {
           'duration_of_use': 'Duration of Use',
           'levels_passed': 'Levels Passed',
           'levels_failed': 'Levels Failed',
+          "submit": "Submit",
+          'remove': "Remove"
         },
       };
 }

@@ -27,7 +27,13 @@ class CustomAppBar extends StatelessWidget {
                   )
                 : SizedBox.shrink(),
             Spacer(),
-            ...actions ?? [],
+            ...actions ??
+                [
+                  Padding(
+                    padding: const EdgeInsets.all(16.0),
+                    child: SizedBox(),
+                  )
+                ],
           ],
         ),
       ],

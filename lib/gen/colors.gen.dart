@@ -22,6 +22,12 @@ class ColorName {
   /// Color: #FDF8F7
   static const Color containerSecondary = Color(0xFFFDF8F7);
 
+  /// Color: #6F7478
+  static const Color darkGrey = Color(0xFF6F7478);
+
+  /// Color: #E4E4E4
+  static const Color dividerLight = Color(0xFFE4E4E4);
+
   /// Color: #ff544a
   static const Color error = Color(0xFFFF544A);
 
@@ -30,6 +36,9 @@ class ColorName {
 
   /// Color: #3C3C43
   static const Color labelsTeretiary = Color(0xFF3C3C43);
+
+  /// Color: #ECFFF2
+  static const Color mintCream = Color(0xFFECFFF2);
 
   /// Color: #99908b
   static const Color neutral = Color(0xFF99908B);

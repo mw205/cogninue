@@ -34,29 +34,31 @@ class CogninueApp extends StatelessWidget {
         providers: [
           BlocProvider(create: (context) => LocalizationCubit()..onInit())
         ],
-        child: Builder(builder: (context) {
-          return GetMaterialApp(
-            translations: AppLocalization(),
-            locale: BlocProvider.of<LocalizationCubit>(context)
-                .currentLocaleOption
-                ?.locale,
-            fallbackLocale: Locale("en"),
-            defaultTransition: kTransition,
-            debugShowCheckedModeBanner: false,
-            theme: ThemeData(
-              colorScheme: ColorScheme.light(
-                primary: ColorName.primary,
+        child: Builder(
+          builder: (context) {
+            return GetMaterialApp(
+              translations: AppLocalization(),
+              locale: BlocProvider.of<LocalizationCubit>(context)
+                  .currentLocaleOption
+                  ?.locale,
+              fallbackLocale: Locale("en"),
+              defaultTransition: kTransition,
+              debugShowCheckedModeBanner: false,
+              theme: ThemeData(
+                colorScheme: ColorScheme.light(
+                  primary: ColorName.primary,
+                ),
+                scaffoldBackgroundColor: ColorName.white,
+                appBarTheme: AppBarTheme(
+                  backgroundColor: ColorName.white,
+                  elevation: 0.0,
+                  scrolledUnderElevation: 0.0,
+                ),
               ),
-              scaffoldBackgroundColor: ColorName.white,
-              appBarTheme: AppBarTheme(
-                backgroundColor: ColorName.white,
-                elevation: 0.0,
-                scrolledUnderElevation: 0.0,
-              ),
-            ),
-            getPages: AppRoutes.routes,
-          );
-        }),
+              getPages: AppRoutes.routes,
+            );
+          },
+        ),
       ),
     );
   }

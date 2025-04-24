@@ -53,6 +53,12 @@ class AppTextStyles {
     fontWeight: FontWeight.w400,
     fontFamily: getFontFamily(),
   );
+  static TextStyle kBlack14FontW500 = TextStyle(
+    color: Colors.black,
+    fontSize: 14.sp,
+    fontWeight: FontWeight.w500,
+    fontFamily: getFontFamily(),
+  );
   static TextStyle kBlack32FontW700 = TextStyle(
     color: Colors.black,
     fontSize: 32.sp,
@@ -99,6 +105,12 @@ class AppTextStyles {
     color: Colors.black,
     fontSize: 20.sp,
     fontWeight: FontWeight.w600,
+    fontFamily: getFontFamily(),
+  );
+  static TextStyle kBlack20FontW200 = TextStyle(
+    color: Colors.black,
+    fontSize: 20.sp,
+    fontWeight: FontWeight.w200,
     fontFamily: getFontFamily(),
   );
   static TextStyle kBlack22FontW600 = TextStyle(
@@ -179,6 +191,18 @@ class AppTextStyles {
     fontWeight: FontWeight.w400,
     fontFamily: getFontFamily(),
   );
+  static TextStyle kRed14FontW500 = TextStyle(
+    color: ColorName.error,
+    fontSize: 14.sp,
+    fontWeight: FontWeight.w500,
+    fontFamily: getFontFamily(),
+  );
+  static TextStyle kRed16FontW600 = TextStyle(
+    color: ColorName.error,
+    fontSize: 16.sp,
+    fontWeight: FontWeight.w600,
+    fontFamily: getFontFamily(),
+  );
 
   // Primary Text Styles
   static TextStyle kPrimary11FontW400 = TextStyle(
@@ -211,6 +235,12 @@ class AppTextStyles {
     fontWeight: FontWeight.w500,
     fontFamily: getFontFamily(),
   );
+  static TextStyle kPrimary48FontW500 = TextStyle(
+    color: ColorName.primary,
+    fontSize: 48.sp,
+    fontWeight: FontWeight.w500,
+    fontFamily: getFontFamily(),
+  );
   //text secondary colors
   static TextStyle kTextSecondary16FontW500 = TextStyle(
     color: ColorName.textSecondary,
@@ -218,4 +248,11 @@ class AppTextStyles {
     fontWeight: FontWeight.w500,
     fontFamily: getFontFamily(),
   );
+  static TextStyle kDarkGrey14FontW500 = TextStyle(
+    color: ColorName.darkGrey,
+    fontSize: 14.sp,
+    fontWeight: FontWeight.w500,
+    fontFamily: getFontFamily(),
+  );
+
 }

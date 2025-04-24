@@ -7,7 +7,7 @@ class SelectLanguageView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body :SelectLanguageViewBody(),
+      body : SelectLanguageViewBody(),
     );
   }
 }

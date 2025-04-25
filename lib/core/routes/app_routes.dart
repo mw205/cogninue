@@ -10,6 +10,7 @@ import 'package:cogninue/features/authentication/presentation/views/log_in_view.
 import 'package:cogninue/features/authentication/presentation/views/register_as_child_view.dart';
 import 'package:cogninue/features/authentication/presentation/views/scanner_view.dart';
 import 'package:cogninue/features/child/presentation/views/child_details_view.dart';
+import 'package:cogninue/features/home/presentation/views/child_home_view.dart';
 import 'package:cogninue/features/home/presentation/views/home_view.dart';
 import 'package:cogninue/features/language/presentation/views/select_language_view.dart';
 import 'package:cogninue/features/layout/presentation/views/layout_view.dart';
@@ -102,6 +103,10 @@ class AppRoutes {
     GetPage(
       name: EditProfileView.id,
       page: () => const EditProfileView(),
+    ),
+    GetPage(
+      name: ChildHomeView.id,
+      page: () => const ChildHomeView(),
     ),
   ];
 }

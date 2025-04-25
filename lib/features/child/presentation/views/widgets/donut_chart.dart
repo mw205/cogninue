@@ -5,8 +5,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class DonutChart extends StatelessWidget {
-  const DonutChart({super.key});
-
+  const DonutChart(
+      {super.key, required this.filledValue, required this.showTitle});
+  final double filledValue;
+  final bool showTitle;
   @override
   Widget build(BuildContext context) {
     return Stack(
@@ -19,14 +21,12 @@ class DonutChart extends StatelessWidget {
                   color: ColorName.primary,
                   width: 8.w,
                 ),
-                value: 74.0,
+                value: filledValue,
                 showTitle: false,
-                radius: 120.r,
               ),
               PieChartSectionData(
-                value: 26.0,
+                value: 100 - filledValue,
                 showTitle: false,
-                radius: 120.r,
                 color: ColorName.mintCream,
               ),
             ],
@@ -34,15 +34,21 @@ class DonutChart extends StatelessWidget {
         ),
         Center(
           child: Padding(
-            padding: EdgeInsets.all(30.w),
+            padding: EdgeInsets.all(showTitle ? 30.w : 0),
             child: Container(
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
                 color: ColorName.surfaceContainerSecondary,
               ),
-              child: Center(
-                child: Text("74%", style: AppTextStyles.kPrimary48FontW500),
-              ),
+              child: showTitle
+                  ? Center(
+                      child: Text("${filledValue.toInt()}%",
+                          style: AppTextStyles.kPrimary48FontW500),
+                    )
+                  : SizedBox(
+                      height: 48.h,
+                      width: 48.w,
+                    ),
             ),
           ),
         ),

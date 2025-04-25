@@ -241,6 +241,12 @@ class AppTextStyles {
     fontWeight: FontWeight.w500,
     fontFamily: getFontFamily(),
   );
+  static TextStyle kPrimary64FontW500 = TextStyle(
+    color: ColorName.primary,
+    fontSize: 64.sp,
+    fontWeight: FontWeight.w500,
+    fontFamily: getFontFamily(),
+  );
   //text secondary colors
   static TextStyle kTextSecondary16FontW500 = TextStyle(
     color: ColorName.textSecondary,
@@ -254,5 +260,4 @@ class AppTextStyles {
     fontWeight: FontWeight.w500,
     fontFamily: getFontFamily(),
   );
-
 }

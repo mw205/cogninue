@@ -62,7 +62,10 @@ class ChildDetailsView extends StatelessWidget {
                     SizedBox(
                       width: 165.w,
                       height: 165.w,
-                      child: DonutChart(),
+                      child: DonutChart(
+                        filledValue: 74,
+                        showTitle: true,
+                      ),
                     ),
                     Column(
                       spacing: 8.h,

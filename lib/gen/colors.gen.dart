@@ -22,6 +22,9 @@ class ColorName {
   /// Color: #FDF8F7
   static const Color containerSecondary = Color(0xFFFDF8F7);
 
+  /// Color: #E1E3E3
+  static const Color containerTertiary = Color(0xFFE1E3E3);
+
   /// Color: #6F7478
   static const Color darkGrey = Color(0xFF6F7478);
 
@@ -87,4 +90,8 @@ class ColorName {
 
   /// Color: #FFFFFF
   static const Color white = Color(0xFFFFFFFF);
+
+  /// Color: #004248
+  static const Color teal = Color(0xFF004248);
+
 }

@@ -14,6 +14,8 @@ import 'package:cogninue/features/home/presentation/views/child_home_view.dart';
 import 'package:cogninue/features/home/presentation/views/home_view.dart';
 import 'package:cogninue/features/language/presentation/views/select_language_view.dart';
 import 'package:cogninue/features/layout/presentation/views/layout_view.dart';
+import 'package:cogninue/features/levels/presentation/views/buy_levels_view.dart';
+import 'package:cogninue/features/notifications/presentation/views/notifications_view.dart';
 import 'package:cogninue/features/payment/presentation/views/add_address_view.dart';
 import 'package:cogninue/features/payment/presentation/views/choose_payment_method.dart';
 import 'package:cogninue/features/profile/presentation/views/edit_profile_view.dart';
@@ -107,6 +109,14 @@ class AppRoutes {
     GetPage(
       name: ChildHomeView.id,
       page: () => const ChildHomeView(),
+    ),
+    GetPage(
+      name: NotificationsView.id,
+      page: () => const NotificationsView(),
+    ),
+    GetPage(
+      name: BuyLevelsView.id,
+      page: () => const BuyLevelsView(),
     ),
   ];
 }

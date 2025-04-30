@@ -1,5 +1,6 @@
 import 'package:cogninue/core/utils/constants/app_text_styles.dart';
 import 'package:cogninue/features/home/presentation/views/home_view.dart';
+import 'package:cogninue/features/notifications/presentation/views/notifications_view.dart';
 import 'package:cogninue/gen/assets.gen.dart';
 import 'package:cogninue/gen/colors.gen.dart';
 import 'package:flutter/material.dart';
@@ -26,9 +27,7 @@ class _LayoutViewState extends State<LayoutView> {
           Center(
             child: Text("children"),
           ),
-          Center(
-            child: Text("Notifications"),
-          ),
+          NotificationsView(),
         ],
       ),
       bottomNavigationBar: SizedBox(

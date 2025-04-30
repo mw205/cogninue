@@ -169,6 +169,18 @@ class $AssetsImagesGen {
   /// File path: assets/images/visa.svg
   SvgGenImage get visa => const SvgGenImage('assets/images/visa.svg');
 
+  /// File path: assets/images/Ellipse 44.svg
+  SvgGenImage get notificationBg1 => const SvgGenImage('assets/images/Ellipse 44.svg');
+
+  /// File path: assets/images/Ellipse 45.svg
+  SvgGenImage get notificationBg2 => const SvgGenImage('assets/images/Ellipse 45.svg');
+
+  /// File path: assets/images/star_topper_fill.svg
+  SvgGenImage get star => const SvgGenImage('assets/images/star_topper_fill.svg');
+
+  /// File path: assets/images/lock_fill.svg
+  SvgGenImage get lock => const SvgGenImage('assets/images/lock_fill.svg');
+
   /// List of all assets
   List<dynamic> get values => [
         familyIllustration,

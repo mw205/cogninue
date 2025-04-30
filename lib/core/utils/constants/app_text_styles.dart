@@ -27,6 +27,12 @@ class AppTextStyles {
     fontWeight: FontWeight.w700,
     fontFamily: getFontFamily(),
   );
+  static TextStyle kWhite10FontW700 = TextStyle(
+    color: Colors.white,
+    fontSize: 10.sp,
+    fontWeight: FontWeight.w700,
+    fontFamily: getFontFamily(),
+  );
   static TextStyle kWhite16FontW500 = TextStyle(
     color: ColorName.white,
     fontSize: 16.sp,
@@ -47,6 +53,12 @@ class AppTextStyles {
     fontWeight: FontWeight.w400,
     fontFamily: getFontFamily(),
   );
+  static TextStyle kBlack10FontW200 = TextStyle(
+    color: Colors.black,
+    fontSize: 10.sp,
+    fontWeight: FontWeight.w200,
+    fontFamily: getFontFamily(),
+  );
   static TextStyle kBlack13FontW400 = TextStyle(
     color: Colors.black,
     fontSize: 13.sp,
@@ -57,6 +69,12 @@ class AppTextStyles {
     color: Colors.black,
     fontSize: 14.sp,
     fontWeight: FontWeight.w500,
+    fontFamily: getFontFamily(),
+  );
+  static TextStyle kBlack14FontW600 = TextStyle(
+    color: Colors.black,
+    fontSize: 14.sp,
+    fontWeight: FontWeight.w600,
     fontFamily: getFontFamily(),
   );
   static TextStyle kBlack32FontW700 = TextStyle(
@@ -98,6 +116,12 @@ class AppTextStyles {
   static TextStyle kBlack16FontW600 = TextStyle(
     color: Colors.black,
     fontSize: 16.sp,
+    fontWeight: FontWeight.w600,
+    fontFamily: getFontFamily(),
+  );
+  static TextStyle kBlack15FontW600 = TextStyle(
+    color: Colors.black,
+    fontSize: 15.sp,
     fontWeight: FontWeight.w600,
     fontFamily: getFontFamily(),
   );
@@ -155,6 +179,12 @@ class AppTextStyles {
     color: ColorName.textTeretiary,
     fontSize: 16.sp,
     fontWeight: FontWeight.w500,
+    fontFamily: getFontFamily(),
+  );
+  static TextStyle kTextTeretiary16FontW600 = TextStyle(
+    color: ColorName.textTeretiary,
+    fontSize: 16.sp,
+    fontWeight: FontWeight.w600,
     fontFamily: getFontFamily(),
   );
   static TextStyle kTextTeretiary16FontW400 = TextStyle(
@@ -255,6 +285,12 @@ class AppTextStyles {
     fontFamily: getFontFamily(),
   );
   static TextStyle kDarkGrey14FontW500 = TextStyle(
+    color: ColorName.darkGrey,
+    fontSize: 14.sp,
+    fontWeight: FontWeight.w500,
+    fontFamily: getFontFamily(),
+  );
+  static TextStyle kDarkGrey12FontW500 = TextStyle(
     color: ColorName.darkGrey,
     fontSize: 14.sp,
     fontWeight: FontWeight.w500,

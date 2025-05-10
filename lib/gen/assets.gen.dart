@@ -114,6 +114,9 @@ class $AssetsImagesGen {
   /// File path: assets/images/lock.svg
   SvgGenImage get lock => const SvgGenImage('assets/images/lock.svg');
 
+  /// File path: assets/images/lock_fill.svg
+  SvgGenImage get lockFill => const SvgGenImage('assets/images/lock_fill.svg');
+
   /// File path: assets/images/mail_fill.svg
   SvgGenImage get mailFill => const SvgGenImage('assets/images/mail_fill.svg');
 
@@ -223,6 +226,7 @@ class $AssetsImagesGen {
         illustration1,
         illustration2,
         lock,
+        lockFill,
         mailFill,
         maleLineCopy,
         maleLine,

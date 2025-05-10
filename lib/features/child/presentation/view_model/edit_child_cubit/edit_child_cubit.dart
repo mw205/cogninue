@@ -8,8 +8,8 @@ import 'package:image_picker/image_picker.dart';
 
 import '../../../../home/data/models/child.dart';
 
-part 'edit_child_state.dart';
 part 'edit_child_cubit.freezed.dart';
+part 'edit_child_state.dart';
 
 class EditChildCubit extends Cubit<EditChildState> {
   EditChildCubit({required Child child}) : super(EditChildInitial()) {
@@ -55,7 +55,6 @@ class EditChildCubit extends Cubit<EditChildState> {
       emit(StepChanged(activeStep: --steps));
     }
   }
-
 
   Future<void> pickImage() async {
     final ImagePicker picker = ImagePicker();

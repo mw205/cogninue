@@ -1,9 +1,10 @@
+import 'package:cogninue/features/child/presentation/view_model/cubit/child_details_cubit.dart';
 import 'package:cogninue/features/child/presentation/views/widgets/chlid_details_view_body.dart';
 import 'package:cogninue/features/home/data/models/child.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-import '../view_model/cubit/edit_child_cubit.dart';
+import '../view_model/edit_child_cubit/edit_child_cubit.dart';
 
 class ChildDetailsView extends StatelessWidget {
   const ChildDetailsView({super.key, required this.child});
@@ -17,6 +18,9 @@ class ChildDetailsView extends StatelessWidget {
           BlocProvider(
             create: (context) => EditChildCubit(child: child),
           ),
+          BlocProvider(
+            create: (context) => ChildDetailsCubit(),
+          )
         ],
         child: ChlidDetailsViewBody(child: child),
       ),

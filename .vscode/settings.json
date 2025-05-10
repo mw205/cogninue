@@ -4,5 +4,9 @@
         "plaintext": false,
         "markdown": false,
         "scminput": false
-    }
+    },
+    "flutterTools.displayGetxContextMenu": true,
+    "flutterTools.displayMobxContextMenu": false,
+    "flutterTools.displayRiverpodContextMenu": false,
+    "flutterTools.displayModularContextMenu": false
 }

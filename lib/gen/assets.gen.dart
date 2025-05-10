@@ -15,6 +15,14 @@ import 'package:vector_graphics/vector_graphics.dart' as _vg;
 class $AssetsImagesGen {
   const $AssetsImagesGen();
 
+  /// File path: assets/images/Ellipse 44.svg
+  SvgGenImage get ellipse44 =>
+      const SvgGenImage('assets/images/Ellipse 44.svg');
+
+  /// File path: assets/images/Ellipse 45.svg
+  SvgGenImage get ellipse45 =>
+      const SvgGenImage('assets/images/Ellipse 45.svg');
+
   /// File path: assets/images/Family_illustration.svg
   SvgGenImage get familyIllustration =>
       const SvgGenImage('assets/images/Family_illustration.svg');
@@ -103,6 +111,9 @@ class $AssetsImagesGen {
   SvgGenImage get illustration2 =>
       const SvgGenImage('assets/images/illustration 2.svg');
 
+  /// File path: assets/images/lock.svg
+  SvgGenImage get lock => const SvgGenImage('assets/images/lock.svg');
+
   /// File path: assets/images/mail_fill.svg
   SvgGenImage get mailFill => const SvgGenImage('assets/images/mail_fill.svg');
 
@@ -116,6 +127,14 @@ class $AssetsImagesGen {
   /// File path: assets/images/mastercard.svg
   SvgGenImage get mastercard =>
       const SvgGenImage('assets/images/mastercard.svg');
+
+  /// File path: assets/images/notificationBg1.svg
+  SvgGenImage get notificationBg1 =>
+      const SvgGenImage('assets/images/notificationBg1.svg');
+
+  /// File path: assets/images/notificationBg2.svg
+  SvgGenImage get notificationBg2 =>
+      const SvgGenImage('assets/images/notificationBg2.svg');
 
   /// File path: assets/images/notification_fill.svg
   SvgGenImage get notificationFill =>
@@ -158,6 +177,13 @@ class $AssetsImagesGen {
   /// File path: assets/images/splash.svg
   SvgGenImage get splash => const SvgGenImage('assets/images/splash.svg');
 
+  /// File path: assets/images/star.svg
+  SvgGenImage get star => const SvgGenImage('assets/images/star.svg');
+
+  /// File path: assets/images/star_topper_fill.svg
+  SvgGenImage get starTopperFill =>
+      const SvgGenImage('assets/images/star_topper_fill.svg');
+
   /// File path: assets/images/user_follow.svg
   SvgGenImage get userFollow =>
       const SvgGenImage('assets/images/user_follow.svg');
@@ -169,20 +195,10 @@ class $AssetsImagesGen {
   /// File path: assets/images/visa.svg
   SvgGenImage get visa => const SvgGenImage('assets/images/visa.svg');
 
-  /// File path: assets/images/Ellipse 44.svg
-  SvgGenImage get notificationBg1 => const SvgGenImage('assets/images/Ellipse 44.svg');
-
-  /// File path: assets/images/Ellipse 45.svg
-  SvgGenImage get notificationBg2 => const SvgGenImage('assets/images/Ellipse 45.svg');
-
-  /// File path: assets/images/star_topper_fill.svg
-  SvgGenImage get star => const SvgGenImage('assets/images/star_topper_fill.svg');
-
-  /// File path: assets/images/lock_fill.svg
-  SvgGenImage get lock => const SvgGenImage('assets/images/lock_fill.svg');
-
   /// List of all assets
   List<dynamic> get values => [
+        ellipse44,
+        ellipse45,
         familyIllustration,
         logo,
         logoOrange,
@@ -206,10 +222,13 @@ class $AssetsImagesGen {
         homeFill,
         illustration1,
         illustration2,
+        lock,
         mailFill,
         maleLineCopy,
         maleLine,
         mastercard,
+        notificationBg1,
+        notificationBg2,
         notificationFill,
         notificationLine,
         paypal,
@@ -221,6 +240,8 @@ class $AssetsImagesGen {
         radioboxLine,
         shieldShapeFill,
         splash,
+        star,
+        starTopperFill,
         userFollow,
         userHeart,
         visa

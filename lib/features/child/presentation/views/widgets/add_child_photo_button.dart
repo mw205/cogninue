@@ -1,5 +1,5 @@
 import 'package:cogninue/core/utils/dialogs_utils.dart';
-import 'package:cogninue/features/child/presentation/view_model/cubit/add_child_step_cubit.dart';
+import 'package:cogninue/features/child/presentation/view_model/add_child_cubit/add_child_step_cubit.dart';
 import 'package:cogninue/gen/assets.gen.dart';
 import 'package:cogninue/gen/colors.gen.dart';
 import 'package:flutter/material.dart';

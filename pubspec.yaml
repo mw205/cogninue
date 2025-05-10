@@ -113,7 +113,6 @@ flutter_gen:
   output: lib/gen
   integrations:
     flutter_svg: true
-    flare_flutter: true
     rive: true
     lottie: true
   colors:

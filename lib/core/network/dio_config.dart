@@ -3,9 +3,14 @@ import 'package:dio/dio.dart';
 import 'package:dio_cache_interceptor/dio_cache_interceptor.dart';
 
 class DioConfig {
-  DioConfig._();
+  DioConfig._() {
+    _dio = getDio();
+  }
   static DioConfig instance = DioConfig._();
   static const Duration _timeOut = Duration(seconds: 10000);
+
+  late final Dio _dio;
+  Dio get dio => _dio;
 
   Dio getDio() {
     final cacheOptions = CacheOptions(

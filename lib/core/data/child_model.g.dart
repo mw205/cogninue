@@ -6,24 +6,39 @@ part of 'child_model.dart';
 // JsonSerializableGenerator
 // **************************************************************************
 
-Child _$ChildFromJson(Map<String, dynamic> json) => Child(
-      id: (json['id'] as num).toInt(),
-      name: json['name'] as String,
+ChildModel _$ChildModelFromJson(Map<String, dynamic> json) => ChildModel(
+      id: (json['id'] as num?)?.toInt(),
+      name: json['name'] as String?,
+      bio: json['bio'],
+      username: json['username'] as String?,
+      gender: json['gender'] as String?,
+      genderLocaled: json['gender_localed'] as String?,
       birthdate: json['birthdate'] == null
           ? null
           : DateTime.parse(json['birthdate'] as String),
-      username: json['username'] as String,
-      parentId: (json['parentId'] as num).toInt(),
-      createdAt: DateTime.parse(json['createdAt'] as String),
-      updatedAt: DateTime.parse(json['updatedAt'] as String),
+      age: (json['age'] as num?)?.toInt(),
+      image: json['image'] as String?,
+      type: json['type'] as String?,
+      typeLocaled: json['type_localed'] as String?,
+      lastActivityAt: json['last_activity_at'],
+      createdAt: json['created_at'] as String?,
+      createdAtFormatted: json['created_at_formatted'] as String?,
     );
 
-Map<String, dynamic> _$ChildToJson(Child instance) => <String, dynamic>{
+Map<String, dynamic> _$ChildModelToJson(ChildModel instance) =>
+    <String, dynamic>{
       'id': instance.id,
       'name': instance.name,
-      'birthdate': instance.birthdate?.toIso8601String(),
+      'bio': instance.bio,
       'username': instance.username,
-      'parentId': instance.parentId,
-      'createdAt': instance.createdAt.toIso8601String(),
-      'updatedAt': instance.updatedAt.toIso8601String(),
+      'gender': instance.gender,
+      'gender_localed': instance.genderLocaled,
+      'birthdate': instance.birthdate?.toIso8601String(),
+      'age': instance.age,
+      'image': instance.image,
+      'type': instance.type,
+      'type_localed': instance.typeLocaled,
+      'last_activity_at': instance.lastActivityAt,
+      'created_at': instance.createdAt,
+      'created_at_formatted': instance.createdAtFormatted,
     };

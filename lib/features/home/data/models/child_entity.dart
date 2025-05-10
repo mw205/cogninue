@@ -1,4 +1,4 @@
-class Child {
+class ChildEntity {
   final String name;
   final int age;
   final String mood;
@@ -6,7 +6,7 @@ class Child {
   final String imageUrl;
   final List<double> moodHistory;
 
-  Child({
+  ChildEntity({
     required this.name,
     required this.age,
     required this.mood,

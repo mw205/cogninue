@@ -1,23 +1,54 @@
 import 'package:cogninue/core/widgets/custom_app_bar.dart';
+import 'package:cogninue/features/child/data/menu_item_model.dart';
+import 'package:cogninue/features/child/presentation/view_model/cubit/child_details_cubit.dart';
+import 'package:cogninue/features/child/presentation/view_model/edit_child_cubit/edit_child_cubit.dart';
 import 'package:cogninue/features/child/presentation/views/widgets/child_info_section.dart';
 import 'package:cogninue/features/child/presentation/views/widgets/custom_menu_button.dart';
 import 'package:cogninue/features/child/presentation/views/widgets/donut_chart.dart';
 import 'package:cogninue/features/child/presentation/views/widgets/statistics_tile.dart';
-import 'package:cogninue/features/home/data/models/child.dart';
+import 'package:cogninue/features/home/data/models/child_entity.dart';
+import 'package:cogninue/gen/assets.gen.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 
-class ChlidDetailsViewBody extends StatelessWidget {
+class ChlidDetailsViewBody extends StatefulWidget {
   const ChlidDetailsViewBody({
     super.key,
     required this.child,
   });
 
-  final Child child;
+  final ChildEntity child;
+
+  @override
+  State<ChlidDetailsViewBody> createState() => _ChlidDetailsViewBodyState();
+}
+
+class _ChlidDetailsViewBodyState extends State<ChlidDetailsViewBody> {
+  late EditChildCubit editCubit;
+  late ChildDetailsCubit detailsCubit;
+  @override
+  void initState() {
+    editCubit = BlocProvider.of<EditChildCubit>(context);
+    detailsCubit = BlocProvider.of<ChildDetailsCubit>(context);
+    super.initState();
+  }
 
   @override
   Widget build(BuildContext context) {
+    void showEditChildModalBottomSheet(EditChildCubit cubit) {
+      showModalBottomSheet(
+        showDragHandle: true,
+        useSafeArea: true,
+        context: context,
+        isScrollControlled: true,
+        builder: (context) {
+          return Container();
+        },
+      );
+    }
+
     return DefaultTabController(
       length: 2,
       child: CustomScrollView(
@@ -27,28 +58,45 @@ class ChlidDetailsViewBody extends StatelessWidget {
               children: [
                 Hero(
                   transitionOnUserGestures: true,
-                  tag: child.imageUrl,
+                  tag: widget.child.imageUrl,
                   child: Container(
                     height: 400.h,
                     width: double.maxFinite,
                     decoration: BoxDecoration(
                       image: DecorationImage(
                         fit: BoxFit.cover,
-                        image: AssetImage(child.imageUrl),
+                        image: AssetImage(widget.child.imageUrl),
                       ),
                     ),
                   ),
                 ),
                 CustomAppBar(
                   actions: [
-                    CustomMenuButton(),
+                    CustomMenuButton(
+                      menuItems: [
+                        MenuItemModel(
+                          icon: Assets.images.qrcodeFill.svg(),
+                          title: "edit_child".tr,
+                          onTap: () {
+                            showEditChildModalBottomSheet(editCubit);
+                          },
+                        ),
+                        MenuItemModel(
+                          icon: Assets.images.deleteFill.svg(),
+                          title: "delete_child".tr,
+                          onTap: () {
+                            detailsCubit.deleteChild(1);
+                          },
+                        ),
+                      ],
+                    ),
                   ],
                 ),
               ],
             ),
           ),
           SliverToBoxAdapter(
-            child: ChildInfoSection(child: child),
+            child: ChildInfoSection(child: widget.child),
           ),
           SliverPadding(
             padding: EdgeInsets.symmetric(

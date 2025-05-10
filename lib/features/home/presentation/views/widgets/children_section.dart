@@ -1,4 +1,4 @@
-import 'package:cogninue/features/home/data/models/child.dart';
+import 'package:cogninue/features/home/data/models/child_entity.dart';
 import 'package:cogninue/features/home/presentation/views/widgets/children_list_view.dart';
 import 'package:cogninue/features/home/presentation/views/widgets/section_title.dart';
 import 'package:cogninue/gen/assets.gen.dart';
@@ -10,8 +10,8 @@ class ChildrenSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    List<Child> children = [
-      Child(
+    List<ChildEntity> children = [
+      ChildEntity(
         name: "Ali Ahmed",
         age: 5,
         mood: "happy".tr,

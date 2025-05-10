@@ -6,13 +6,13 @@ import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
 
-import '../../../../home/data/models/child.dart';
+import '../../../../home/data/models/child_entity.dart';
 
 part 'edit_child_cubit.freezed.dart';
 part 'edit_child_state.dart';
 
 class EditChildCubit extends Cubit<EditChildState> {
-  EditChildCubit({required Child child}) : super(EditChildInitial()) {
+  EditChildCubit({required ChildEntity child}) : super(EditChildInitial()) {
     _initFields(child);
   }
   int steps = 1;
@@ -26,7 +26,7 @@ class EditChildCubit extends Cubit<EditChildState> {
   File? photoToCrop;
   File? selectedImage;
 
-  void _initFields(Child child) {
+  void _initFields(ChildEntity child) {
     firstNameController = TextEditingController(text: child.name.split(' ')[0]);
     lastNameController = TextEditingController(text: child.name.split(' ')[1]);
     birthDate = DateTime.now();

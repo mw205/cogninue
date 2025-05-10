@@ -1,7 +1,7 @@
 import 'package:cogninue/core/utils/constants/app_text_styles.dart';
 import 'package:cogninue/core/utils/helpers/helpers.dart';
 import 'package:cogninue/features/child/presentation/views/child_details_view.dart';
-import 'package:cogninue/features/home/data/models/child.dart';
+import 'package:cogninue/features/home/data/models/child_entity.dart';
 import 'package:cogninue/features/home/presentation/views/widgets/custom_line_chart.dart';
 import 'package:cogninue/gen/colors.gen.dart';
 import 'package:flutter/material.dart';
@@ -14,7 +14,7 @@ class ChildCard extends StatelessWidget {
     super.key,
     required this.child,
   });
-  final Child child;
+  final ChildEntity child;
   @override
   Widget build(BuildContext context) {
     return GestureDetector(

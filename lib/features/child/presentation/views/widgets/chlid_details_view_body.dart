@@ -6,7 +6,7 @@ import 'package:cogninue/features/child/presentation/views/widgets/child_info_se
 import 'package:cogninue/features/child/presentation/views/widgets/custom_menu_button.dart';
 import 'package:cogninue/features/child/presentation/views/widgets/donut_chart.dart';
 import 'package:cogninue/features/child/presentation/views/widgets/statistics_tile.dart';
-import 'package:cogninue/features/home/data/models/child.dart';
+import 'package:cogninue/features/home/data/models/child_entity.dart';
 import 'package:cogninue/gen/assets.gen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -19,7 +19,7 @@ class ChlidDetailsViewBody extends StatefulWidget {
     required this.child,
   });
 
-  final Child child;
+  final ChildEntity child;
 
   @override
   State<ChlidDetailsViewBody> createState() => _ChlidDetailsViewBodyState();

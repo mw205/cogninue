@@ -1,4 +1,4 @@
-import 'package:bloc/bloc.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 
 part 'child_details_cubit.freezed.dart';
@@ -9,7 +9,5 @@ class ChildDetailsCubit extends Cubit<ChildDetailsState> {
 
   void fetchDetails() {}
 
-  void deleteChild(int id) {
-    print("child Deleted");
-  }
+  void deleteChild(int id) {}
 }

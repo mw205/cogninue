@@ -1,13 +1,13 @@
 import 'package:cogninue/core/utils/constants/app_text_styles.dart';
 import 'package:cogninue/core/utils/helpers/helpers.dart';
-import 'package:cogninue/features/home/data/models/child.dart';
+import 'package:cogninue/features/home/data/models/child_entity.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 
 class ChildInfoSection extends StatelessWidget {
   const ChildInfoSection({super.key, required this.child});
-  final Child child;
+  final ChildEntity child;
   @override
   Widget build(BuildContext context) {
     return Column(

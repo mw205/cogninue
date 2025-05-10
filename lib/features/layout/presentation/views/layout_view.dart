@@ -24,10 +24,10 @@ class _LayoutViewState extends State<LayoutView> {
         index: currentIndex,
         children: [
           HomeView(),
-          Center(
-            child: Text("children"),
-          ),
           NotificationsView(),
+          Center(
+            child: Text("Profile"),
+          ),
         ],
       ),
       bottomNavigationBar: SizedBox(
@@ -51,14 +51,14 @@ class _LayoutViewState extends State<LayoutView> {
               label: "home".tr,
             ),
             BottomNavigationBarItem(
-              icon: Assets.images.groupLine.svg(width: 24.w),
-              activeIcon: Assets.images.groupFill.svg(width: 24.w),
-              label: "children".tr,
-            ),
-            BottomNavigationBarItem(
               icon: Assets.images.notificationLine.svg(width: 24.w),
               activeIcon: Assets.images.notificationFill.svg(width: 24.w),
               label: "notifications".tr,
+            ),
+            BottomNavigationBarItem(
+              icon: Assets.images.groupLine.svg(width: 24.w),
+              activeIcon: Assets.images.groupFill.svg(width: 24.w),
+              label: "Profile".tr,
             ),
           ],
         ),

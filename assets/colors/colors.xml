@@ -46,4 +46,6 @@
     <color name="mintCream">#ECFFF2</color>
 
     <color name="darkGrey">#6F7478</color>
+    <color name="containerTertiary">#E1E3E3</color>
+    <color name="teal">#004248</color>
 </resources>

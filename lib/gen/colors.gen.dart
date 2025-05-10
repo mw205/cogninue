@@ -79,6 +79,9 @@ class ColorName {
   /// Color: #F8FAFA
   static const Color surfaceContainerSecondary = Color(0xFFF8FAFA);
 
+  /// Color: #004248
+  static const Color teal = Color(0xFF004248);
+
   /// Color: #9e933a
   static const Color teritiary = Color(0xFF9E933A);
 
@@ -90,8 +93,4 @@ class ColorName {
 
   /// Color: #FFFFFF
   static const Color white = Color(0xFFFFFFFF);
-
-  /// Color: #004248
-  static const Color teal = Color(0xFF004248);
-
 }

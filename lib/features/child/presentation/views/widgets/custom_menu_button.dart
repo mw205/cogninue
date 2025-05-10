@@ -1,7 +1,9 @@
 import 'package:cogninue/core/utils/constants/app_text_styles.dart';
+import 'package:cogninue/features/child/presentation/view_model/cubit/edit_child_cubit.dart';
 import 'package:cogninue/gen/assets.gen.dart';
 import 'package:cogninue/gen/colors.gen.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:gap/gap.dart';
 import 'package:get/get.dart';
@@ -11,6 +13,19 @@ class CustomMenuButton extends StatelessWidget {
     super.key,
   });
 
+
+void showEditChildBottomSheet(BuildContext context) {
+    // showModalBottomSheet(
+      // showDragHandle: true,
+      // useSafeArea: true,
+      // context: context,
+      // isScrollControlled: true,
+      // builder: (context) => BlocProvider(
+      //   create: (context) => EditChildCubit() ,
+       
+      // ),
+    // );
+  }
   @override
   Widget build(BuildContext context) {
     return Padding(
@@ -36,8 +51,8 @@ class CustomMenuButton extends StatelessWidget {
                     ],
                   ),
                   onTap: () {
-                    // Handle edit action
-                  },
+                    showEditChildBottomSheet(context);
+                 },
                 ),
                 PopupMenuItem(
                   child: Row(
@@ -55,8 +70,7 @@ class CustomMenuButton extends StatelessWidget {
               ];
             },
             borderRadius: BorderRadius.circular(12.r),
-            surfaceTintColor:
-                ColorName.surfaceContainerSecondary,
+            surfaceTintColor: ColorName.surfaceContainerSecondary,
           ),
         ),
       ),

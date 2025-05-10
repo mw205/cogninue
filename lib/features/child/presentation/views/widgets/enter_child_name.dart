@@ -1,6 +1,6 @@
 import 'package:cogninue/core/widgets/custom_button.dart';
 import 'package:cogninue/core/widgets/custom_textfield.dart';
-import 'package:cogninue/features/child/presentation/view_model/cubit/add_child_step_cubit.dart';
+import 'package:cogninue/features/child/presentation/view_model/add_child_cubit/add_child_step_cubit.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';

@@ -2,7 +2,7 @@ import 'package:cogninue/core/utils/constants/app_text_styles.dart';
 import 'package:cogninue/core/widgets/custom_button.dart';
 import 'package:cogninue/core/widgets/custom_textfield.dart';
 import 'package:cogninue/features/authentication/presentation/views/scanner_view.dart';
-import 'package:cogninue/features/child/presentation/view_model/cubit/add_child_step_cubit.dart';
+import 'package:cogninue/features/child/presentation/view_model/add_child_cubit/add_child_step_cubit.dart';
 import 'package:cogninue/gen/assets.gen.dart';
 import 'package:cogninue/gen/colors.gen.dart';
 import 'package:flutter/material.dart';

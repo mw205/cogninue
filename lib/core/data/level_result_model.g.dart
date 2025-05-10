@@ -6,23 +6,18 @@ part of 'level_result_model.dart';
 // JsonSerializableGenerator
 // **************************************************************************
 
-LevelResult _$LevelResultFromJson(Map<String, dynamic> json) => LevelResult(
-      id: (json['id'] as num).toInt(),
-      levelId: (json['levelId'] as num).toInt(),
-      childId: (json['childId'] as num).toInt(),
-      totalDegree: (json['totalDegree'] as num).toInt(),
-      numQuestions: (json['numQuestions'] as num).toInt(),
-      createdAt: DateTime.parse(json['createdAt'] as String),
-      updatedAt: DateTime.parse(json['updatedAt'] as String),
+LevelResultModel _$LevelResultModelFromJson(Map<String, dynamic> json) =>
+    LevelResultModel(
+      questionsCount: (json['questions_count'] as num).toInt(),
+      answeredCount: (json['answered_count'] as num).toInt(),
+      correctAnsweredCount: (json['correct_answered_count'] as num).toInt(),
+      incorrectAnsweredCount: (json['incorrect_answered_count'] as num).toInt(),
     );
 
-Map<String, dynamic> _$LevelResultToJson(LevelResult instance) =>
+Map<String, dynamic> _$LevelResultModelToJson(LevelResultModel instance) =>
     <String, dynamic>{
-      'id': instance.id,
-      'levelId': instance.levelId,
-      'childId': instance.childId,
-      'totalDegree': instance.totalDegree,
-      'numQuestions': instance.numQuestions,
-      'createdAt': instance.createdAt.toIso8601String(),
-      'updatedAt': instance.updatedAt.toIso8601String(),
+      'questions_count': instance.questionsCount,
+      'answered_count': instance.answeredCount,
+      'correct_answered_count': instance.correctAnsweredCount,
+      'incorrect_answered_count': instance.incorrectAnsweredCount,
     };

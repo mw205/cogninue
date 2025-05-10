@@ -9,27 +9,42 @@ part of 'user_model.dart';
 User _$UserFromJson(Map<String, dynamic> json) => User(
       id: (json['id'] as num).toInt(),
       name: json['name'] as String,
-      email: json['email'] as String,
-      image: json['image'] as String?,
-      parentId: (json['parentId'] as num?)?.toInt(),
-      emailVerifiedAt: json['emailVerifiedAt'] == null
-          ? null
-          : DateTime.parse(json['emailVerifiedAt'] as String),
-      lastActivityAt: json['lastActivityAt'] == null
-          ? null
-          : DateTime.parse(json['lastActivityAt'] as String),
-      createdAt: DateTime.parse(json['createdAt'] as String),
-      updatedAt: DateTime.parse(json['updatedAt'] as String),
+      email: json['email'] as String?,
+      emailVerifiedAt: json['emailVerifiedAt'] as String?,
+      gender: json['gender'] as String?,
+      genderLocaled: json['genderLocaled'] as String,
+      birthdate: json['birthdate'] as String?,
+      unreadNotificationsCount:
+          (json['unreadNotificationsCount'] as num?)?.toInt(),
+      image: json['image'] as String,
+      type: json['type'] as String,
+      typeLocaled: json['typeLocaled'] as String,
+      completedProfile: json['completedProfile'] as bool?,
+      lastActivityAt: json['lastActivityAt'] as String?,
+      createdAt: json['createdAt'] as String,
+      createdAtFormatted: json['createdAtFormatted'] as String,
+      bio: json['bio'] as String?,
+      username: json['username'] as String?,
+      age: (json['age'] as num?)?.toInt(),
     );
 
 Map<String, dynamic> _$UserToJson(User instance) => <String, dynamic>{
       'id': instance.id,
       'name': instance.name,
       'email': instance.email,
+      'emailVerifiedAt': instance.emailVerifiedAt,
+      'gender': instance.gender,
+      'genderLocaled': instance.genderLocaled,
+      'birthdate': instance.birthdate,
+      'unreadNotificationsCount': instance.unreadNotificationsCount,
       'image': instance.image,
-      'parentId': instance.parentId,
-      'emailVerifiedAt': instance.emailVerifiedAt?.toIso8601String(),
-      'lastActivityAt': instance.lastActivityAt?.toIso8601String(),
-      'createdAt': instance.createdAt.toIso8601String(),
-      'updatedAt': instance.updatedAt.toIso8601String(),
+      'type': instance.type,
+      'typeLocaled': instance.typeLocaled,
+      'completedProfile': instance.completedProfile,
+      'lastActivityAt': instance.lastActivityAt,
+      'createdAt': instance.createdAt,
+      'createdAtFormatted': instance.createdAtFormatted,
+      'bio': instance.bio,
+      'username': instance.username,
+      'age': instance.age,
     };

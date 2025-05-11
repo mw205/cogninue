@@ -17,7 +17,7 @@ class ApiCallHandler {
       } else {
         return ApiResult.failure(
           ApiErrorHandler(
-            message: response.statusMessage ?? "",
+            message: response.data["message"] ?? "",
             statusCode: response.statusCode!,
           ),
         );

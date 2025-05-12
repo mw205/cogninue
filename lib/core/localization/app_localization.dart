@@ -115,6 +115,9 @@ class AppLocalization extends Translations {
           "submit": "إكمال",
           'remove': "حذف",
           "need_help": "تحتاج إلى مساعدة؟",
+          "phone_verification_info":
+              "سوف يرسل لك Cogninue رسالة نصية تحتوي على رمز التحقق.",
+          "profile": "الملف الشخصي",
         },
         "en": {
           'no_internet_connection': 'No internet connection',
@@ -230,7 +233,10 @@ class AppLocalization extends Translations {
           'levels_failed': 'Levels Failed',
           "submit": "Submit",
           'remove': "Remove",
-          "need_help": "Do you need help?"
+          "need_help": "Do you need help?",
+          "phone_verification_info":
+              "Cogninue will send you a text with a verification code.",
+          "profile": "Profile",
         },
       };
 }

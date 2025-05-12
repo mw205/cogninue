@@ -1,6 +1,7 @@
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 
+import '../../models/parent_model.dart';
 import '../constants/app_strings.dart';
 
 class LocalStorageHelper {
@@ -9,7 +10,9 @@ class LocalStorageHelper {
   static Future<void> initLocalStorage() async {
     _storage = const FlutterSecureStorage();
     await Hive.initFlutter();
+    Hive.registerAdapter(ParentModelAdapter());
     await Hive.openBox(AppStrings.kSettingsBox);
+    await Hive.openBox<ParentModel>(AppStrings.kParentBox);
   }
 
   static void saveDataSecurely(String key, String value) {

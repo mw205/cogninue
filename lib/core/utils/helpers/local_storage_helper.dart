@@ -7,7 +7,6 @@ class LocalStorageHelper {
   static late FlutterSecureStorage _storage;
 
   static Future<void> initLocalStorage() async {
-    print("init local storage");
     _storage = const FlutterSecureStorage();
     await Hive.initFlutter();
     await Hive.openBox(AppStrings.kSettingsBox);

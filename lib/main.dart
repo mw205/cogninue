@@ -13,7 +13,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 
-import 'features/authentication/data/repos/login_repository_impl.dart';
+import 'features/authentication/data/repos/login_repository.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -40,7 +40,7 @@ class CogninueApp extends StatelessWidget {
           ),
           BlocProvider(
             create: (context) => LoginCubit(
-              serviceLocator.get<LoginRepositoryImpl>(),
+              serviceLocator.get<LoginRepository>(),
             ),
           ),
         ],

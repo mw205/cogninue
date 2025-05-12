@@ -94,11 +94,13 @@ class _LoginViewBodyState extends State<LoginViewBody> {
               return CustomButton(
                 enabeled: isButtonEnabled,
                 onTap: () {
-                  LoginAsParentRequestBody requestBody =
-                      LoginAsParentRequestBody(
-                    username: userNameController.text,
-                  );
-                  loginCubit.loginAsParentWithUserName(requestBody);
+                  if (state is LoginLoading == false) {
+                    LoginAsParentRequestBody requestBody =
+                        LoginAsParentRequestBody(
+                      username: userNameController.text,
+                    );
+                    loginCubit.loginAsParentWithUserName(requestBody);
+                  }
                 },
                 isLoading: state is LoginLoading,
                 title: "login".tr,

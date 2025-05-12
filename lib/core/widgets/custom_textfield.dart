@@ -1,3 +1,4 @@
+import 'package:cogninue/core/utils/helpers/helpers.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -60,14 +61,17 @@ class CustomTextFormField extends StatefulWidget {
 class _CustomTextFormFieldState extends State<CustomTextFormField> {
   late bool isObsecured;
   final FocusNode _focusNode = FocusNode();
+  bool isTextArabic = false;
   bool _hasValidationError = false;
   String? _errorMessage;
+
   @override
   void initState() {
     isObsecured = widget.obscureText ?? false;
     _focusNode.addListener(() {
       setState(() {});
     });
+    widget.textEditingController!.addListener(checkIfTextisArabic);
     super.initState();
   }
 
@@ -75,6 +79,16 @@ class _CustomTextFormFieldState extends State<CustomTextFormField> {
     setState(() {
       isObsecured = !isObsecured;
     });
+  }
+
+  void checkIfTextisArabic() {
+    bool newTextIsArabic =
+        Helpers.textIsArabic(text: widget.textEditingController!.text);
+    if (newTextIsArabic != isTextArabic) {
+      setState(() {
+        isTextArabic = newTextIsArabic;
+      });
+    }
   }
 
   @override
@@ -102,6 +116,8 @@ class _CustomTextFormFieldState extends State<CustomTextFormField> {
           ),
           child: Center(
             child: TextFormField(
+              textDirection:
+                  isTextArabic ? TextDirection.rtl : TextDirection.ltr,
               readOnly: widget.isReadOnly ?? false,
               onTap: () {
                 setState(() {

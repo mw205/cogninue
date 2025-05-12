@@ -5,21 +5,21 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../../gen/colors.gen.dart';
 
 class CustomButton extends StatelessWidget {
-  const CustomButton({
-    super.key,
-    required this.onTap,
-    this.title,
-    this.color = ColorName.primary,
-    this.width,
-    this.height,
-    this.image,
-    this.enabeled = true,
-    this.isCircle = false,
-    this.borderRadius,
-    this.child,
-    this.radius,
-    this.titleTextStyle,
-  });
+  const CustomButton(
+      {super.key,
+      required this.onTap,
+      this.title,
+      this.color = ColorName.primary,
+      this.width,
+      this.height,
+      this.image,
+      this.enabeled = true,
+      this.isCircle = false,
+      this.borderRadius,
+      this.child,
+      this.radius,
+      this.titleTextStyle,
+      this.isLoading = false});
   final void Function()? onTap;
   final String? title;
   final Color color;
@@ -32,6 +32,7 @@ class CustomButton extends StatelessWidget {
   final bool isCircle;
   final Widget? child;
   final TextStyle? titleTextStyle;
+  final bool isLoading;
   @override
   Widget build(BuildContext context) {
     return GestureDetector(
@@ -41,7 +42,7 @@ class CustomButton extends StatelessWidget {
         decoration: BoxDecoration(
           shape: isCircle ? BoxShape.circle : BoxShape.rectangle,
           color: enabeled ? color : ColorName.neutral80,
-          borderRadius: BorderRadius.circular(borderRadius ?? 0),
+          borderRadius: BorderRadius.circular(borderRadius ?? 21.r),
           image: image == null
               ? null
               : DecorationImage(
@@ -51,21 +52,30 @@ class CustomButton extends StatelessWidget {
         ),
         height: radius ?? height,
         width: radius ?? width,
-        child: child ??
-            Padding(
-              padding: EdgeInsets.symmetric(vertical: 18.5.h),
-              child: Text(
-                title ?? "",
-                style: titleTextStyle ??
-                    (enabeled
-                        ? AppTextStyles.kWhite16FontW500.copyWith(
-                            fontFamily: AppTextStyles.getFontFamily(),
-                          )
-                        : AppTextStyles.kNeutrual6016FontW500.copyWith(
-                            fontFamily: AppTextStyles.getFontFamily(),
-                          )),
-              ),
-            ),
+        child: isLoading
+            ? Padding(
+                padding: EdgeInsets.symmetric(vertical: 16.h),
+                child: Center(
+                  child: CircularProgressIndicator(
+                    color: Colors.white,
+                  ),
+                ),
+              )
+            : child ??
+                Padding(
+                  padding: EdgeInsets.symmetric(vertical: 18.5.h),
+                  child: Text(
+                    title ?? "",
+                    style: titleTextStyle ??
+                        (enabeled
+                            ? AppTextStyles.kWhite16FontW500.copyWith(
+                                fontFamily: AppTextStyles.getFontFamily(),
+                              )
+                            : AppTextStyles.kNeutrual6016FontW500.copyWith(
+                                fontFamily: AppTextStyles.getFontFamily(),
+                              )),
+                  ),
+                ),
       ),
     );
   }

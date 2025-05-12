@@ -19,32 +19,62 @@ mixin _$LoginState {
   @optionalTypeArgs
   TResult when<TResult extends Object?>({
     required TResult Function() initial,
+    required TResult Function() userAuthenticated,
+    required TResult Function() userUnAuthenticated,
+    required TResult Function() loginSucess,
+    required TResult Function() loginLoading,
+    required TResult Function(String message) loginFailure,
   }) =>
       throw _privateConstructorUsedError;
   @optionalTypeArgs
   TResult? whenOrNull<TResult extends Object?>({
     TResult? Function()? initial,
+    TResult? Function()? userAuthenticated,
+    TResult? Function()? userUnAuthenticated,
+    TResult? Function()? loginSucess,
+    TResult? Function()? loginLoading,
+    TResult? Function(String message)? loginFailure,
   }) =>
       throw _privateConstructorUsedError;
   @optionalTypeArgs
   TResult maybeWhen<TResult extends Object?>({
     TResult Function()? initial,
+    TResult Function()? userAuthenticated,
+    TResult Function()? userUnAuthenticated,
+    TResult Function()? loginSucess,
+    TResult Function()? loginLoading,
+    TResult Function(String message)? loginFailure,
     required TResult orElse(),
   }) =>
       throw _privateConstructorUsedError;
   @optionalTypeArgs
   TResult map<TResult extends Object?>({
     required TResult Function(_Initial value) initial,
+    required TResult Function(UserAuthenticated value) userAuthenticated,
+    required TResult Function(UserUnAuthenticated value) userUnAuthenticated,
+    required TResult Function(LoginSuccess value) loginSucess,
+    required TResult Function(LoginLoading value) loginLoading,
+    required TResult Function(LoginFailure value) loginFailure,
   }) =>
       throw _privateConstructorUsedError;
   @optionalTypeArgs
   TResult? mapOrNull<TResult extends Object?>({
     TResult? Function(_Initial value)? initial,
+    TResult? Function(UserAuthenticated value)? userAuthenticated,
+    TResult? Function(UserUnAuthenticated value)? userUnAuthenticated,
+    TResult? Function(LoginSuccess value)? loginSucess,
+    TResult? Function(LoginLoading value)? loginLoading,
+    TResult? Function(LoginFailure value)? loginFailure,
   }) =>
       throw _privateConstructorUsedError;
   @optionalTypeArgs
   TResult maybeMap<TResult extends Object?>({
     TResult Function(_Initial value)? initial,
+    TResult Function(UserAuthenticated value)? userAuthenticated,
+    TResult Function(UserUnAuthenticated value)? userUnAuthenticated,
+    TResult Function(LoginSuccess value)? loginSucess,
+    TResult Function(LoginLoading value)? loginLoading,
+    TResult Function(LoginFailure value)? loginFailure,
     required TResult orElse(),
   }) =>
       throw _privateConstructorUsedError;
@@ -113,6 +143,11 @@ class _$InitialImpl implements _Initial {
   @optionalTypeArgs
   TResult when<TResult extends Object?>({
     required TResult Function() initial,
+    required TResult Function() userAuthenticated,
+    required TResult Function() userUnAuthenticated,
+    required TResult Function() loginSucess,
+    required TResult Function() loginLoading,
+    required TResult Function(String message) loginFailure,
   }) {
     return initial();
   }
@@ -121,6 +156,11 @@ class _$InitialImpl implements _Initial {
   @optionalTypeArgs
   TResult? whenOrNull<TResult extends Object?>({
     TResult? Function()? initial,
+    TResult? Function()? userAuthenticated,
+    TResult? Function()? userUnAuthenticated,
+    TResult? Function()? loginSucess,
+    TResult? Function()? loginLoading,
+    TResult? Function(String message)? loginFailure,
   }) {
     return initial?.call();
   }
@@ -129,6 +169,11 @@ class _$InitialImpl implements _Initial {
   @optionalTypeArgs
   TResult maybeWhen<TResult extends Object?>({
     TResult Function()? initial,
+    TResult Function()? userAuthenticated,
+    TResult Function()? userUnAuthenticated,
+    TResult Function()? loginSucess,
+    TResult Function()? loginLoading,
+    TResult Function(String message)? loginFailure,
     required TResult orElse(),
   }) {
     if (initial != null) {
@@ -141,6 +186,11 @@ class _$InitialImpl implements _Initial {
   @optionalTypeArgs
   TResult map<TResult extends Object?>({
     required TResult Function(_Initial value) initial,
+    required TResult Function(UserAuthenticated value) userAuthenticated,
+    required TResult Function(UserUnAuthenticated value) userUnAuthenticated,
+    required TResult Function(LoginSuccess value) loginSucess,
+    required TResult Function(LoginLoading value) loginLoading,
+    required TResult Function(LoginFailure value) loginFailure,
   }) {
     return initial(this);
   }
@@ -149,6 +199,11 @@ class _$InitialImpl implements _Initial {
   @optionalTypeArgs
   TResult? mapOrNull<TResult extends Object?>({
     TResult? Function(_Initial value)? initial,
+    TResult? Function(UserAuthenticated value)? userAuthenticated,
+    TResult? Function(UserUnAuthenticated value)? userUnAuthenticated,
+    TResult? Function(LoginSuccess value)? loginSucess,
+    TResult? Function(LoginLoading value)? loginLoading,
+    TResult? Function(LoginFailure value)? loginFailure,
   }) {
     return initial?.call(this);
   }
@@ -157,6 +212,11 @@ class _$InitialImpl implements _Initial {
   @optionalTypeArgs
   TResult maybeMap<TResult extends Object?>({
     TResult Function(_Initial value)? initial,
+    TResult Function(UserAuthenticated value)? userAuthenticated,
+    TResult Function(UserUnAuthenticated value)? userUnAuthenticated,
+    TResult Function(LoginSuccess value)? loginSucess,
+    TResult Function(LoginLoading value)? loginLoading,
+    TResult Function(LoginFailure value)? loginFailure,
     required TResult orElse(),
   }) {
     if (initial != null) {
@@ -168,4 +228,685 @@ class _$InitialImpl implements _Initial {
 
 abstract class _Initial implements LoginState {
   const factory _Initial() = _$InitialImpl;
+}
+
+/// @nodoc
+abstract class _$$UserAuthenticatedImplCopyWith<$Res> {
+  factory _$$UserAuthenticatedImplCopyWith(_$UserAuthenticatedImpl value,
+          $Res Function(_$UserAuthenticatedImpl) then) =
+      __$$UserAuthenticatedImplCopyWithImpl<$Res>;
+}
+
+/// @nodoc
+class __$$UserAuthenticatedImplCopyWithImpl<$Res>
+    extends _$LoginStateCopyWithImpl<$Res, _$UserAuthenticatedImpl>
+    implements _$$UserAuthenticatedImplCopyWith<$Res> {
+  __$$UserAuthenticatedImplCopyWithImpl(_$UserAuthenticatedImpl _value,
+      $Res Function(_$UserAuthenticatedImpl) _then)
+      : super(_value, _then);
+
+  /// Create a copy of LoginState
+  /// with the given fields replaced by the non-null parameter values.
+}
+
+/// @nodoc
+
+class _$UserAuthenticatedImpl implements UserAuthenticated {
+  const _$UserAuthenticatedImpl();
+
+  @override
+  String toString() {
+    return 'LoginState.userAuthenticated()';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType && other is _$UserAuthenticatedImpl);
+  }
+
+  @override
+  int get hashCode => runtimeType.hashCode;
+
+  @override
+  @optionalTypeArgs
+  TResult when<TResult extends Object?>({
+    required TResult Function() initial,
+    required TResult Function() userAuthenticated,
+    required TResult Function() userUnAuthenticated,
+    required TResult Function() loginSucess,
+    required TResult Function() loginLoading,
+    required TResult Function(String message) loginFailure,
+  }) {
+    return userAuthenticated();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? whenOrNull<TResult extends Object?>({
+    TResult? Function()? initial,
+    TResult? Function()? userAuthenticated,
+    TResult? Function()? userUnAuthenticated,
+    TResult? Function()? loginSucess,
+    TResult? Function()? loginLoading,
+    TResult? Function(String message)? loginFailure,
+  }) {
+    return userAuthenticated?.call();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeWhen<TResult extends Object?>({
+    TResult Function()? initial,
+    TResult Function()? userAuthenticated,
+    TResult Function()? userUnAuthenticated,
+    TResult Function()? loginSucess,
+    TResult Function()? loginLoading,
+    TResult Function(String message)? loginFailure,
+    required TResult orElse(),
+  }) {
+    if (userAuthenticated != null) {
+      return userAuthenticated();
+    }
+    return orElse();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult map<TResult extends Object?>({
+    required TResult Function(_Initial value) initial,
+    required TResult Function(UserAuthenticated value) userAuthenticated,
+    required TResult Function(UserUnAuthenticated value) userUnAuthenticated,
+    required TResult Function(LoginSuccess value) loginSucess,
+    required TResult Function(LoginLoading value) loginLoading,
+    required TResult Function(LoginFailure value) loginFailure,
+  }) {
+    return userAuthenticated(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? mapOrNull<TResult extends Object?>({
+    TResult? Function(_Initial value)? initial,
+    TResult? Function(UserAuthenticated value)? userAuthenticated,
+    TResult? Function(UserUnAuthenticated value)? userUnAuthenticated,
+    TResult? Function(LoginSuccess value)? loginSucess,
+    TResult? Function(LoginLoading value)? loginLoading,
+    TResult? Function(LoginFailure value)? loginFailure,
+  }) {
+    return userAuthenticated?.call(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeMap<TResult extends Object?>({
+    TResult Function(_Initial value)? initial,
+    TResult Function(UserAuthenticated value)? userAuthenticated,
+    TResult Function(UserUnAuthenticated value)? userUnAuthenticated,
+    TResult Function(LoginSuccess value)? loginSucess,
+    TResult Function(LoginLoading value)? loginLoading,
+    TResult Function(LoginFailure value)? loginFailure,
+    required TResult orElse(),
+  }) {
+    if (userAuthenticated != null) {
+      return userAuthenticated(this);
+    }
+    return orElse();
+  }
+}
+
+abstract class UserAuthenticated implements LoginState {
+  const factory UserAuthenticated() = _$UserAuthenticatedImpl;
+}
+
+/// @nodoc
+abstract class _$$UserUnAuthenticatedImplCopyWith<$Res> {
+  factory _$$UserUnAuthenticatedImplCopyWith(_$UserUnAuthenticatedImpl value,
+          $Res Function(_$UserUnAuthenticatedImpl) then) =
+      __$$UserUnAuthenticatedImplCopyWithImpl<$Res>;
+}
+
+/// @nodoc
+class __$$UserUnAuthenticatedImplCopyWithImpl<$Res>
+    extends _$LoginStateCopyWithImpl<$Res, _$UserUnAuthenticatedImpl>
+    implements _$$UserUnAuthenticatedImplCopyWith<$Res> {
+  __$$UserUnAuthenticatedImplCopyWithImpl(_$UserUnAuthenticatedImpl _value,
+      $Res Function(_$UserUnAuthenticatedImpl) _then)
+      : super(_value, _then);
+
+  /// Create a copy of LoginState
+  /// with the given fields replaced by the non-null parameter values.
+}
+
+/// @nodoc
+
+class _$UserUnAuthenticatedImpl implements UserUnAuthenticated {
+  const _$UserUnAuthenticatedImpl();
+
+  @override
+  String toString() {
+    return 'LoginState.userUnAuthenticated()';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$UserUnAuthenticatedImpl);
+  }
+
+  @override
+  int get hashCode => runtimeType.hashCode;
+
+  @override
+  @optionalTypeArgs
+  TResult when<TResult extends Object?>({
+    required TResult Function() initial,
+    required TResult Function() userAuthenticated,
+    required TResult Function() userUnAuthenticated,
+    required TResult Function() loginSucess,
+    required TResult Function() loginLoading,
+    required TResult Function(String message) loginFailure,
+  }) {
+    return userUnAuthenticated();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? whenOrNull<TResult extends Object?>({
+    TResult? Function()? initial,
+    TResult? Function()? userAuthenticated,
+    TResult? Function()? userUnAuthenticated,
+    TResult? Function()? loginSucess,
+    TResult? Function()? loginLoading,
+    TResult? Function(String message)? loginFailure,
+  }) {
+    return userUnAuthenticated?.call();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeWhen<TResult extends Object?>({
+    TResult Function()? initial,
+    TResult Function()? userAuthenticated,
+    TResult Function()? userUnAuthenticated,
+    TResult Function()? loginSucess,
+    TResult Function()? loginLoading,
+    TResult Function(String message)? loginFailure,
+    required TResult orElse(),
+  }) {
+    if (userUnAuthenticated != null) {
+      return userUnAuthenticated();
+    }
+    return orElse();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult map<TResult extends Object?>({
+    required TResult Function(_Initial value) initial,
+    required TResult Function(UserAuthenticated value) userAuthenticated,
+    required TResult Function(UserUnAuthenticated value) userUnAuthenticated,
+    required TResult Function(LoginSuccess value) loginSucess,
+    required TResult Function(LoginLoading value) loginLoading,
+    required TResult Function(LoginFailure value) loginFailure,
+  }) {
+    return userUnAuthenticated(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? mapOrNull<TResult extends Object?>({
+    TResult? Function(_Initial value)? initial,
+    TResult? Function(UserAuthenticated value)? userAuthenticated,
+    TResult? Function(UserUnAuthenticated value)? userUnAuthenticated,
+    TResult? Function(LoginSuccess value)? loginSucess,
+    TResult? Function(LoginLoading value)? loginLoading,
+    TResult? Function(LoginFailure value)? loginFailure,
+  }) {
+    return userUnAuthenticated?.call(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeMap<TResult extends Object?>({
+    TResult Function(_Initial value)? initial,
+    TResult Function(UserAuthenticated value)? userAuthenticated,
+    TResult Function(UserUnAuthenticated value)? userUnAuthenticated,
+    TResult Function(LoginSuccess value)? loginSucess,
+    TResult Function(LoginLoading value)? loginLoading,
+    TResult Function(LoginFailure value)? loginFailure,
+    required TResult orElse(),
+  }) {
+    if (userUnAuthenticated != null) {
+      return userUnAuthenticated(this);
+    }
+    return orElse();
+  }
+}
+
+abstract class UserUnAuthenticated implements LoginState {
+  const factory UserUnAuthenticated() = _$UserUnAuthenticatedImpl;
+}
+
+/// @nodoc
+abstract class _$$LoginSuccessImplCopyWith<$Res> {
+  factory _$$LoginSuccessImplCopyWith(
+          _$LoginSuccessImpl value, $Res Function(_$LoginSuccessImpl) then) =
+      __$$LoginSuccessImplCopyWithImpl<$Res>;
+}
+
+/// @nodoc
+class __$$LoginSuccessImplCopyWithImpl<$Res>
+    extends _$LoginStateCopyWithImpl<$Res, _$LoginSuccessImpl>
+    implements _$$LoginSuccessImplCopyWith<$Res> {
+  __$$LoginSuccessImplCopyWithImpl(
+      _$LoginSuccessImpl _value, $Res Function(_$LoginSuccessImpl) _then)
+      : super(_value, _then);
+
+  /// Create a copy of LoginState
+  /// with the given fields replaced by the non-null parameter values.
+}
+
+/// @nodoc
+
+class _$LoginSuccessImpl implements LoginSuccess {
+  const _$LoginSuccessImpl();
+
+  @override
+  String toString() {
+    return 'LoginState.loginSucess()';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType && other is _$LoginSuccessImpl);
+  }
+
+  @override
+  int get hashCode => runtimeType.hashCode;
+
+  @override
+  @optionalTypeArgs
+  TResult when<TResult extends Object?>({
+    required TResult Function() initial,
+    required TResult Function() userAuthenticated,
+    required TResult Function() userUnAuthenticated,
+    required TResult Function() loginSucess,
+    required TResult Function() loginLoading,
+    required TResult Function(String message) loginFailure,
+  }) {
+    return loginSucess();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? whenOrNull<TResult extends Object?>({
+    TResult? Function()? initial,
+    TResult? Function()? userAuthenticated,
+    TResult? Function()? userUnAuthenticated,
+    TResult? Function()? loginSucess,
+    TResult? Function()? loginLoading,
+    TResult? Function(String message)? loginFailure,
+  }) {
+    return loginSucess?.call();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeWhen<TResult extends Object?>({
+    TResult Function()? initial,
+    TResult Function()? userAuthenticated,
+    TResult Function()? userUnAuthenticated,
+    TResult Function()? loginSucess,
+    TResult Function()? loginLoading,
+    TResult Function(String message)? loginFailure,
+    required TResult orElse(),
+  }) {
+    if (loginSucess != null) {
+      return loginSucess();
+    }
+    return orElse();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult map<TResult extends Object?>({
+    required TResult Function(_Initial value) initial,
+    required TResult Function(UserAuthenticated value) userAuthenticated,
+    required TResult Function(UserUnAuthenticated value) userUnAuthenticated,
+    required TResult Function(LoginSuccess value) loginSucess,
+    required TResult Function(LoginLoading value) loginLoading,
+    required TResult Function(LoginFailure value) loginFailure,
+  }) {
+    return loginSucess(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? mapOrNull<TResult extends Object?>({
+    TResult? Function(_Initial value)? initial,
+    TResult? Function(UserAuthenticated value)? userAuthenticated,
+    TResult? Function(UserUnAuthenticated value)? userUnAuthenticated,
+    TResult? Function(LoginSuccess value)? loginSucess,
+    TResult? Function(LoginLoading value)? loginLoading,
+    TResult? Function(LoginFailure value)? loginFailure,
+  }) {
+    return loginSucess?.call(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeMap<TResult extends Object?>({
+    TResult Function(_Initial value)? initial,
+    TResult Function(UserAuthenticated value)? userAuthenticated,
+    TResult Function(UserUnAuthenticated value)? userUnAuthenticated,
+    TResult Function(LoginSuccess value)? loginSucess,
+    TResult Function(LoginLoading value)? loginLoading,
+    TResult Function(LoginFailure value)? loginFailure,
+    required TResult orElse(),
+  }) {
+    if (loginSucess != null) {
+      return loginSucess(this);
+    }
+    return orElse();
+  }
+}
+
+abstract class LoginSuccess implements LoginState {
+  const factory LoginSuccess() = _$LoginSuccessImpl;
+}
+
+/// @nodoc
+abstract class _$$LoginLoadingImplCopyWith<$Res> {
+  factory _$$LoginLoadingImplCopyWith(
+          _$LoginLoadingImpl value, $Res Function(_$LoginLoadingImpl) then) =
+      __$$LoginLoadingImplCopyWithImpl<$Res>;
+}
+
+/// @nodoc
+class __$$LoginLoadingImplCopyWithImpl<$Res>
+    extends _$LoginStateCopyWithImpl<$Res, _$LoginLoadingImpl>
+    implements _$$LoginLoadingImplCopyWith<$Res> {
+  __$$LoginLoadingImplCopyWithImpl(
+      _$LoginLoadingImpl _value, $Res Function(_$LoginLoadingImpl) _then)
+      : super(_value, _then);
+
+  /// Create a copy of LoginState
+  /// with the given fields replaced by the non-null parameter values.
+}
+
+/// @nodoc
+
+class _$LoginLoadingImpl implements LoginLoading {
+  const _$LoginLoadingImpl();
+
+  @override
+  String toString() {
+    return 'LoginState.loginLoading()';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType && other is _$LoginLoadingImpl);
+  }
+
+  @override
+  int get hashCode => runtimeType.hashCode;
+
+  @override
+  @optionalTypeArgs
+  TResult when<TResult extends Object?>({
+    required TResult Function() initial,
+    required TResult Function() userAuthenticated,
+    required TResult Function() userUnAuthenticated,
+    required TResult Function() loginSucess,
+    required TResult Function() loginLoading,
+    required TResult Function(String message) loginFailure,
+  }) {
+    return loginLoading();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? whenOrNull<TResult extends Object?>({
+    TResult? Function()? initial,
+    TResult? Function()? userAuthenticated,
+    TResult? Function()? userUnAuthenticated,
+    TResult? Function()? loginSucess,
+    TResult? Function()? loginLoading,
+    TResult? Function(String message)? loginFailure,
+  }) {
+    return loginLoading?.call();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeWhen<TResult extends Object?>({
+    TResult Function()? initial,
+    TResult Function()? userAuthenticated,
+    TResult Function()? userUnAuthenticated,
+    TResult Function()? loginSucess,
+    TResult Function()? loginLoading,
+    TResult Function(String message)? loginFailure,
+    required TResult orElse(),
+  }) {
+    if (loginLoading != null) {
+      return loginLoading();
+    }
+    return orElse();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult map<TResult extends Object?>({
+    required TResult Function(_Initial value) initial,
+    required TResult Function(UserAuthenticated value) userAuthenticated,
+    required TResult Function(UserUnAuthenticated value) userUnAuthenticated,
+    required TResult Function(LoginSuccess value) loginSucess,
+    required TResult Function(LoginLoading value) loginLoading,
+    required TResult Function(LoginFailure value) loginFailure,
+  }) {
+    return loginLoading(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? mapOrNull<TResult extends Object?>({
+    TResult? Function(_Initial value)? initial,
+    TResult? Function(UserAuthenticated value)? userAuthenticated,
+    TResult? Function(UserUnAuthenticated value)? userUnAuthenticated,
+    TResult? Function(LoginSuccess value)? loginSucess,
+    TResult? Function(LoginLoading value)? loginLoading,
+    TResult? Function(LoginFailure value)? loginFailure,
+  }) {
+    return loginLoading?.call(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeMap<TResult extends Object?>({
+    TResult Function(_Initial value)? initial,
+    TResult Function(UserAuthenticated value)? userAuthenticated,
+    TResult Function(UserUnAuthenticated value)? userUnAuthenticated,
+    TResult Function(LoginSuccess value)? loginSucess,
+    TResult Function(LoginLoading value)? loginLoading,
+    TResult Function(LoginFailure value)? loginFailure,
+    required TResult orElse(),
+  }) {
+    if (loginLoading != null) {
+      return loginLoading(this);
+    }
+    return orElse();
+  }
+}
+
+abstract class LoginLoading implements LoginState {
+  const factory LoginLoading() = _$LoginLoadingImpl;
+}
+
+/// @nodoc
+abstract class _$$LoginFailureImplCopyWith<$Res> {
+  factory _$$LoginFailureImplCopyWith(
+          _$LoginFailureImpl value, $Res Function(_$LoginFailureImpl) then) =
+      __$$LoginFailureImplCopyWithImpl<$Res>;
+  @useResult
+  $Res call({String message});
+}
+
+/// @nodoc
+class __$$LoginFailureImplCopyWithImpl<$Res>
+    extends _$LoginStateCopyWithImpl<$Res, _$LoginFailureImpl>
+    implements _$$LoginFailureImplCopyWith<$Res> {
+  __$$LoginFailureImplCopyWithImpl(
+      _$LoginFailureImpl _value, $Res Function(_$LoginFailureImpl) _then)
+      : super(_value, _then);
+
+  /// Create a copy of LoginState
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? message = null,
+  }) {
+    return _then(_$LoginFailureImpl(
+      null == message
+          ? _value.message
+          : message // ignore: cast_nullable_to_non_nullable
+              as String,
+    ));
+  }
+}
+
+/// @nodoc
+
+class _$LoginFailureImpl implements LoginFailure {
+  const _$LoginFailureImpl(this.message);
+
+  @override
+  final String message;
+
+  @override
+  String toString() {
+    return 'LoginState.loginFailure(message: $message)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$LoginFailureImpl &&
+            (identical(other.message, message) || other.message == message));
+  }
+
+  @override
+  int get hashCode => Object.hash(runtimeType, message);
+
+  /// Create a copy of LoginState
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$LoginFailureImplCopyWith<_$LoginFailureImpl> get copyWith =>
+      __$$LoginFailureImplCopyWithImpl<_$LoginFailureImpl>(this, _$identity);
+
+  @override
+  @optionalTypeArgs
+  TResult when<TResult extends Object?>({
+    required TResult Function() initial,
+    required TResult Function() userAuthenticated,
+    required TResult Function() userUnAuthenticated,
+    required TResult Function() loginSucess,
+    required TResult Function() loginLoading,
+    required TResult Function(String message) loginFailure,
+  }) {
+    return loginFailure(message);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? whenOrNull<TResult extends Object?>({
+    TResult? Function()? initial,
+    TResult? Function()? userAuthenticated,
+    TResult? Function()? userUnAuthenticated,
+    TResult? Function()? loginSucess,
+    TResult? Function()? loginLoading,
+    TResult? Function(String message)? loginFailure,
+  }) {
+    return loginFailure?.call(message);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeWhen<TResult extends Object?>({
+    TResult Function()? initial,
+    TResult Function()? userAuthenticated,
+    TResult Function()? userUnAuthenticated,
+    TResult Function()? loginSucess,
+    TResult Function()? loginLoading,
+    TResult Function(String message)? loginFailure,
+    required TResult orElse(),
+  }) {
+    if (loginFailure != null) {
+      return loginFailure(message);
+    }
+    return orElse();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult map<TResult extends Object?>({
+    required TResult Function(_Initial value) initial,
+    required TResult Function(UserAuthenticated value) userAuthenticated,
+    required TResult Function(UserUnAuthenticated value) userUnAuthenticated,
+    required TResult Function(LoginSuccess value) loginSucess,
+    required TResult Function(LoginLoading value) loginLoading,
+    required TResult Function(LoginFailure value) loginFailure,
+  }) {
+    return loginFailure(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? mapOrNull<TResult extends Object?>({
+    TResult? Function(_Initial value)? initial,
+    TResult? Function(UserAuthenticated value)? userAuthenticated,
+    TResult? Function(UserUnAuthenticated value)? userUnAuthenticated,
+    TResult? Function(LoginSuccess value)? loginSucess,
+    TResult? Function(LoginLoading value)? loginLoading,
+    TResult? Function(LoginFailure value)? loginFailure,
+  }) {
+    return loginFailure?.call(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeMap<TResult extends Object?>({
+    TResult Function(_Initial value)? initial,
+    TResult Function(UserAuthenticated value)? userAuthenticated,
+    TResult Function(UserUnAuthenticated value)? userUnAuthenticated,
+    TResult Function(LoginSuccess value)? loginSucess,
+    TResult Function(LoginLoading value)? loginLoading,
+    TResult Function(LoginFailure value)? loginFailure,
+    required TResult orElse(),
+  }) {
+    if (loginFailure != null) {
+      return loginFailure(this);
+    }
+    return orElse();
+  }
+}
+
+abstract class LoginFailure implements LoginState {
+  const factory LoginFailure(final String message) = _$LoginFailureImpl;
+
+  String get message;
+
+  /// Create a copy of LoginState
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$LoginFailureImplCopyWith<_$LoginFailureImpl> get copyWith =>
+      throw _privateConstructorUsedError;
 }

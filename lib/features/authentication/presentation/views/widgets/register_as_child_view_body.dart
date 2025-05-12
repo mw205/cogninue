@@ -11,8 +11,23 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:gap/gap.dart';
 import 'package:get/get.dart';
 
-class RegisterAsChildViewBody extends StatelessWidget {
+class RegisterAsChildViewBody extends StatefulWidget {
   const RegisterAsChildViewBody({super.key});
+
+  @override
+  State<RegisterAsChildViewBody> createState() =>
+      _RegisterAsChildViewBodyState();
+}
+
+class _RegisterAsChildViewBodyState extends State<RegisterAsChildViewBody> {
+  late TextEditingController childIdController;
+  late TextEditingController passwordController;
+  @override
+  void initState() {
+    super.initState();
+    childIdController = TextEditingController();
+    passwordController = TextEditingController();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -30,7 +45,15 @@ class RegisterAsChildViewBody extends StatelessWidget {
                 description: "child_description".tr,
               ),
               Gap(28.h),
-              CustomTextFormField(label: "child_id".tr),
+              CustomTextFormField(
+                label: "child_id".tr,
+                textEditingController: childIdController,
+              ),
+              CustomTextFormField(
+                label: "password".tr,
+                obscureText: true,
+                textEditingController: passwordController,
+              ),
             ],
           ),
         ),

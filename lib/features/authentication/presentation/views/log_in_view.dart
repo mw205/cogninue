@@ -1,4 +1,4 @@
-import 'package:cogninue/features/authentication/presentation/views/widgets/log_in_body.dart';
+import 'package:cogninue/features/authentication/presentation/views/widgets/login_view_body.dart';
 import 'package:flutter/material.dart';
 
 class LogInView extends StatelessWidget {
@@ -9,7 +9,7 @@ class LogInView extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       resizeToAvoidBottomInset: true,
-      body: LogInBody(),
+      body: LoginViewBody(),
     );
   }
 }

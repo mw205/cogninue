@@ -40,4 +40,34 @@ class LocalStorageHelper {
   static getAllData({required String boxName}) {
     return Hive.box(boxName).toMap();
   }
+
+  /// Reads the parent token from local storage.
+  ///
+  /// Returns null if the token doesn't exist in local storage.
+  static Future<String?> readParentToken() {
+    return LocalStorageHelper.readDataSecurely(AppStrings.kParentTokenKey);
+  }
+
+  /// Writes the given [token] as the parent token to local storage.
+  static void writeParentToken(String token) {
+    LocalStorageHelper.saveDataSecurely(AppStrings.kParentTokenKey, token);
+  }
+
+  /// Reads the child token from local storage.
+  ///
+  /// Returns null if the token doesn't exist in local storage.
+  static Future<String?> readChildToken() {
+    return LocalStorageHelper.readDataSecurely(AppStrings.kChildTokenKey);
+  }
+
+  /// Writes the given [token] as the child token to local storage.
+  static void writeChildToken(String token) {
+    LocalStorageHelper.saveDataSecurely(AppStrings.kChildTokenKey, token);
+  }
+
+  /// Deletes both parent and child tokens from local storage.
+  static void deleteAllTokens() {
+    LocalStorageHelper.deleteDataSecurely(AppStrings.kParentTokenKey);
+    LocalStorageHelper.deleteDataSecurely(AppStrings.kChildTokenKey);
+  }
 }

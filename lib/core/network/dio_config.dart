@@ -2,6 +2,8 @@ import 'package:cogninue/core/utils/constants/app_strings.dart';
 import 'package:dio/dio.dart';
 import 'package:dio_cache_interceptor/dio_cache_interceptor.dart';
 
+import 'auth_token_type.dart';
+
 class DioConfig {
   DioConfig._() {
     _dio = getDio();
@@ -43,5 +45,37 @@ class DioConfig {
         ],
       );
     return dio;
+  }
+
+  /// Returns Dio Options configured to use the Parent token.
+  static Options parentOptions([Options? options]) {
+    options ??= Options();
+    options.extra = {
+      ...options.extra ?? {},
+      "authTypeExtraKey": AuthTokenType.parent
+    };
+    return options;
+  }
+
+  /// Returns Dio Options configured to use the Child token.
+  static Options childOptions([Options? options]) {
+    options ??= Options();
+    options.extra = {
+      ...options.extra ?? {},
+      "authTypeExtraKey": AuthTokenType.child
+    };
+    return options;
+  }
+
+  /// Returns Dio Options configured for public access (no token).
+  static Options publicOptions([Options? options]) {
+    options ??= Options();
+    options.extra = {
+      ...options.extra ?? {},
+      "authTypeExtraKey": AuthTokenType.none
+    };
+    // Alternatively, if 'none' is the default, ensure the key is removed or not added
+    // options.extra?.remove(authTypeExtraKey);
+    return options;
   }
 }

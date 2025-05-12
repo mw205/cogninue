@@ -58,7 +58,7 @@ class _LayoutViewState extends State<LayoutView> {
             BottomNavigationBarItem(
               icon: Assets.images.groupLine.svg(width: 24.w),
               activeIcon: Assets.images.groupFill.svg(width: 24.w),
-              label: "Profile".tr,
+              label: "profile".tr,
             ),
           ],
         ),

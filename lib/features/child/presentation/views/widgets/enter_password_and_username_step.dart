@@ -1,16 +1,17 @@
-import 'package:cogninue/core/widgets/custom_button.dart';
 import 'package:cogninue/core/widgets/custom_textfield.dart';
 import 'package:cogninue/features/authentication/data/models/password_min_requirement.dart';
-import 'package:cogninue/features/child/presentation/view_model/add_child_cubit/add_child_step_cubit.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:gap/gap.dart';
 import 'package:get/get.dart';
 
 class EnterPasswordAndPasswordStep extends StatefulWidget {
-  const EnterPasswordAndPasswordStep({super.key});
-
+  const EnterPasswordAndPasswordStep(
+      {super.key,
+      required this.userNameController,
+      required this.passwordController});
+  final TextEditingController userNameController;
+  final TextEditingController passwordController;
   @override
   State<EnterPasswordAndPasswordStep> createState() =>
       _EnterPasswordAndPasswordStepState();
@@ -18,19 +19,16 @@ class EnterPasswordAndPasswordStep extends StatefulWidget {
 
 class _EnterPasswordAndPasswordStepState
     extends State<EnterPasswordAndPasswordStep> {
-  late AddChildStepCubit addChildStepsCubit;
-
   bool isButtonEnabled = false;
 
   @override
   void initState() {
     super.initState();
-    addChildStepsCubit = BlocProvider.of<AddChildStepCubit>(context);
-    addChildStepsCubit.passwordController.addListener(_validatePassword);
+    widget.passwordController.addListener(_validatePassword);
   }
 
   _validatePassword() {
-    String password = addChildStepsCubit.passwordController.text;
+    String password = widget.passwordController.text;
     setState(() {
       passwordRequirements[0].satisfied =
           password.length >= 10 && password.length <= 70;
@@ -76,28 +74,28 @@ class _EnterPasswordAndPasswordStepState
             children: [
               CustomTextFormField(
                 label: "user_name".tr,
-                textEditingController: addChildStepsCubit.userNameController,
+                textEditingController: widget.userNameController,
               ),
               Gap(16.h),
               CustomTextFormField(
                 label: "create_password".tr,
                 obscureText: true,
-                textEditingController: addChildStepsCubit.passwordController,
+                textEditingController: widget.passwordController,
               ),
             ],
           ),
         ),
-        Padding(
-          padding: EdgeInsets.all(16.w),
-          child: CustomButton(
-            enabeled: isButtonEnabled,
-            borderRadius: 21.r,
-            title: "continue".tr,
-            onTap: () {
-              addChildStepsCubit.increaseStep();
-            },
-          ),
-        ),
+        // Padding(
+        //   padding: EdgeInsets.all(16.w),
+        //   child: CustomButton(
+        //     enabeled: isButtonEnabled,
+        //     borderRadius: 21.r,
+        //     title: "continue".tr,
+        //     onTap: () {
+        //       widget.increaseStep();
+        //     },
+        //   ),
+        // ),
       ],
     );
   }

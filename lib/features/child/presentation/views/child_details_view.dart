@@ -1,4 +1,4 @@
-import 'package:cogninue/features/child/presentation/view_model/cubit/child_details_cubit.dart';
+import 'package:cogninue/features/child/presentation/view_model/child_details_cubit/child_details_cubit.dart';
 import 'package:cogninue/features/child/presentation/views/widgets/chlid_details_view_body.dart';
 import 'package:cogninue/features/home/data/models/child_entity.dart';
 import 'package:flutter/material.dart';

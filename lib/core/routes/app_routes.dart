@@ -1,7 +1,6 @@
 import 'package:cogninue/features/authentication/presentation/view_models/create_account_steps_cubit/create_account_steps_cubit.dart';
 import 'package:cogninue/features/authentication/presentation/view_models/create_an_account_cubit/create_an_account_cubit.dart';
 import 'package:cogninue/features/authentication/presentation/view_models/get_started_cubit/get_started_cubit.dart';
-import 'package:cogninue/features/authentication/presentation/view_models/login_cubit/login_cubit.dart';
 import 'package:cogninue/features/authentication/presentation/views/confirmation_code_view.dart';
 import 'package:cogninue/features/authentication/presentation/views/create_account_steps_view.dart';
 import 'package:cogninue/features/authentication/presentation/views/create_an_account_view.dart';
@@ -59,10 +58,7 @@ class AppRoutes {
     ),
     GetPage(
       name: LogInView.id,
-      page: () => BlocProvider(
-        create: (context) => LoginCubit(),
-        child: const LogInView(),
-      ),
+      page: () => LogInView(),
     ),
     GetPage(
       name: CreateAccountStepsView.id,

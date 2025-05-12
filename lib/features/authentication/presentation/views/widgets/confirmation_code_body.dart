@@ -1,12 +1,14 @@
 import 'package:cogninue/core/utils/constants/app_text_styles.dart';
 import 'package:cogninue/core/widgets/custom_app_bar.dart';
 import 'package:cogninue/core/widgets/custom_button.dart';
-import 'package:cogninue/features/authentication/presentation/views/create_account_steps_view.dart';
+import 'package:cogninue/features/authentication/presentation/view_models/code_verification_cubit/code_verification_cubit.dart';
 import 'package:cogninue/features/authentication/presentation/views/widgets/icon_avatar.dart';
 import 'package:cogninue/features/authentication/presentation/views/widgets/otp_form.dart';
+import 'package:cogninue/features/layout/presentation/views/layout_view.dart';
 import 'package:cogninue/gen/assets.gen.dart';
 import 'package:cogninue/gen/colors.gen.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:gap/gap.dart';
 import 'package:get/get.dart';
@@ -22,6 +24,7 @@ class ConfirmationCodeBodyState extends State<ConfirmationCodeBody> {
   final int otpLength = 6;
   bool isOtpFilled = false;
   bool? activateResendCode;
+  late String code;
   @override
   void initState() {
     super.initState();
@@ -40,6 +43,9 @@ class ConfirmationCodeBodyState extends State<ConfirmationCodeBody> {
   }
 
   void _checkOtpFields(List<TextEditingController> controllers) {
+    for (var controller in controllers) {
+      code += controller.text;
+    }
     setState(() {
       isOtpFilled =
           controllers.every((controller) => controller.text.isNotEmpty);
@@ -86,38 +92,72 @@ class ConfirmationCodeBodyState extends State<ConfirmationCodeBody> {
                 },
               ),
               Gap(16.h),
-              Center(
-                child: TextButton(
-                  style: ButtonStyle(
-                    overlayColor: WidgetStatePropertyAll(Colors.transparent),
-                  ),
-                  onPressed: () {
-                    if (activateResendCode == true) {
-                      setTimerToActivateResendCode();
-                    }
-                  },
-                  child: Text(
-                    '${"resend_code".tr} !!',
-                    style: AppTextStyles.kNeutrual6016FontW500.copyWith(
-                      color: activateResendCode!
-                          ? ColorName.primary
-                          : ColorName.neutral60,
-                      fontFamily: AppTextStyles.getFontFamily(),
+              BlocConsumer<CodeVerificationCubit, CodeVerificationState>(
+                listener: (context, state) {
+                  if (state is ResendCodeSuccess) {
+                    Get.snackbar("", state.message);
+                  } else if (state is ResendCodeFailure) {
+                    Get.snackbar("", state.message);
+                  }
+                },
+                builder: (context, state) {
+                  return Center(
+                    child: TextButton(
+                      style: ButtonStyle(
+                        overlayColor:
+                            WidgetStatePropertyAll(Colors.transparent),
+                      ),
+                      onPressed: () {
+                        if (activateResendCode == true &&
+                            state is ResendCodeLoading == false) {
+                          setTimerToActivateResendCode();
+                          BlocProvider.of<CodeVerificationCubit>(context)
+                              .resendCode();
+                        }
+                      },
+                      child: state is ResendCodeLoading
+                          ? CircularProgressIndicator(color: ColorName.primary)
+                          : Text(
+                              '${"resend_code".tr} !!',
+                              style:
+                                  AppTextStyles.kNeutrual6016FontW500.copyWith(
+                                color: activateResendCode!
+                                    ? ColorName.primary
+                                    : ColorName.neutral60,
+                                fontFamily: AppTextStyles.getFontFamily(),
+                              ),
+                            ),
                     ),
-                  ),
-                ),
+                  );
+                },
               ),
             ],
           ),
         ),
         Padding(
           padding: EdgeInsets.all(16.w),
-          child: CustomButton(
-            enabeled: isOtpFilled,
-            borderRadius: 21.r,
-            title: "continue".tr,
-            onTap: () {
-              Get.toNamed(CreateAccountStepsView.id);
+          child: BlocConsumer<CodeVerificationCubit, CodeVerificationState>(
+            listener: (context, state) {
+              if (state is CodeVerificationSuccess) {
+                Get.offAll(LayoutView.id);
+              } else if (state is CodeVerificationFailure) {
+                Get.snackbar("error".tr, state.errorMessage);
+              }
+            },
+            builder: (context, state) {
+              return CustomButton(
+                enabeled: isOtpFilled,
+                borderRadius: 21.r,
+                isLoading: state is CodeVerificationLoading,
+                title: "continue".tr,
+                onTap: () {
+                  if (isOtpFilled &&
+                      state is CodeVerificationLoading == false) {
+                    BlocProvider.of<CodeVerificationCubit>(context)
+                        .verifyCode(code);
+                  }
+                },
+              );
             },
           ),
         ),

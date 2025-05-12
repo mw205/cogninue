@@ -1,8 +1,6 @@
 import 'package:cogninue/core/utils/constants/app_text_styles.dart';
-import 'package:cogninue/features/child/presentation/view_model/add_child_cubit/add_child_step_cubit.dart';
 import 'package:cogninue/gen/colors.gen.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:gap/gap.dart';
 import 'package:get/get.dart';
@@ -20,13 +18,11 @@ enum Gender { male, female }
 
 class _EnterChildGenderStepState extends State<EnterChildGenderStep> {
   Gender? selectedGender;
-  late AddChildStepCubit addChildStepsCubit;
   bool isButtonEnabled = false;
 
   @override
   void initState() {
     super.initState();
-    addChildStepsCubit = BlocProvider.of<AddChildStepCubit>(context);
   }
 
   @override
@@ -52,7 +48,6 @@ class _EnterChildGenderStepState extends State<EnterChildGenderStep> {
             color: isButtonEnabled ? ColorName.primary : ColorName.neutral80,
             onTap: isButtonEnabled
                 ? () {
-                    addChildStepsCubit.increaseStep();
                   }
                 : null,
           ),

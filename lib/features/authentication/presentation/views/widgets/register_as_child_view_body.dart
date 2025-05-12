@@ -2,17 +2,36 @@ import 'package:cogninue/core/utils/constants/app_text_styles.dart';
 import 'package:cogninue/core/widgets/custom_app_bar.dart';
 import 'package:cogninue/core/widgets/custom_button.dart';
 import 'package:cogninue/core/widgets/custom_textfield.dart';
+import 'package:cogninue/features/authentication/data/models/login_as_child_request_body.dart';
+import 'package:cogninue/features/authentication/presentation/view_models/register_as_child_cubit/register_as_child_cubit.dart';
 import 'package:cogninue/features/authentication/presentation/views/scanner_view.dart';
 import 'package:cogninue/features/authentication/presentation/views/widgets/header_with_description.dart';
+import 'package:cogninue/features/home/presentation/views/child_home_view.dart';
 import 'package:cogninue/gen/assets.gen.dart';
 import 'package:cogninue/gen/colors.gen.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:gap/gap.dart';
 import 'package:get/get.dart';
 
-class RegisterAsChildViewBody extends StatelessWidget {
+class RegisterAsChildViewBody extends StatefulWidget {
   const RegisterAsChildViewBody({super.key});
+
+  @override
+  State<RegisterAsChildViewBody> createState() =>
+      _RegisterAsChildViewBodyState();
+}
+
+class _RegisterAsChildViewBodyState extends State<RegisterAsChildViewBody> {
+  late TextEditingController usernameController;
+  late TextEditingController passwordController;
+  @override
+  void initState() {
+    super.initState();
+    usernameController = TextEditingController();
+    passwordController = TextEditingController();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -30,16 +49,46 @@ class RegisterAsChildViewBody extends StatelessWidget {
                 description: "child_description".tr,
               ),
               Gap(28.h),
-              CustomTextFormField(label: "child_id".tr),
+              CustomTextFormField(
+                label: "user_name".tr,
+                textEditingController: usernameController,
+              ),
+              Gap(8.h),
+              CustomTextFormField(
+                label: "password".tr,
+                obscureText: true,
+                textEditingController: passwordController,
+              ),
             ],
           ),
         ),
         Padding(
           padding: EdgeInsets.all(16.h),
-          child: CustomButton(
-            borderRadius: 21.r,
-            onTap: () {},
-            title: "login".tr,
+          child: BlocConsumer<RegisterAsChildCubit, RegisterAsChildState>(
+            listener: (context, state) {
+              if (state is RegisterAsChildSuccess) {
+                Get.offNamed(ChildHomeView.id);
+              } else if (state is RegisterAsChildFailure) {
+                Get.snackbar("error".tr, state.errorMessage);
+              }
+            },
+            builder: (context, state) {
+              return CustomButton(
+                borderRadius: 21.r,
+                isLoading: state is RegisterAsChildLoading,
+                onTap: () {
+                  if (state is RegisterAsChildLoading == false) {
+                    var requestBody = LoginAsChildRequestBody(
+                      username: usernameController.text,
+                      password: passwordController.text,
+                    );
+                    BlocProvider.of<RegisterAsChildCubit>(context)
+                        .registerAsChild(requestBody);
+                  }
+                },
+                title: "login".tr,
+              );
+            },
           ),
         ),
         Padding(

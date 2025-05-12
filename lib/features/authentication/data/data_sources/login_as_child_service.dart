@@ -1,4 +1,4 @@
-import 'package:cogninue/core/data/child_model.dart';
+import 'package:cogninue/core/models/child_model.dart';
 import 'package:cogninue/core/network/api_call_handler.dart';
 import 'package:cogninue/core/utils/helpers/local_storage_helper.dart';
 import 'package:cogninue/features/authentication/data/models/login_as_child_request_body.dart';

@@ -1,10 +1,3 @@
-/*
-edited by : waleed
-edited at (28/10/2024)
-edits :
-change the otp form to be only 4 fields 
- */
-
 import 'package:flutter/material.dart';
 
 import 'otp_text_form_field.dart';
@@ -19,6 +12,7 @@ class OtpForm extends StatefulWidget {
 }
 
 class _OtpFormState extends State<OtpForm> {
+  
   List<FocusNode> focusNodes = [];
   List<TextEditingController> controllers = [];
   List<Widget> fields = [];

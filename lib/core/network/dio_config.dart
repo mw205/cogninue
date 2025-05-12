@@ -1,3 +1,4 @@
+import 'package:cogninue/core/network/auth_interceptor.dart';
 import 'package:cogninue/core/utils/constants/app_strings.dart';
 import 'package:dio/dio.dart';
 import 'package:dio_cache_interceptor/dio_cache_interceptor.dart';
@@ -33,6 +34,7 @@ class DioConfig {
     final Dio dio = Dio(options)
       ..interceptors.addAll(
         [
+          AuthInterceptor(),
           LogInterceptor(
             error: true,
             responseBody: true,

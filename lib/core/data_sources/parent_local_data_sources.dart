@@ -29,7 +29,7 @@ class ParentLocalDataSourceImpl implements ParentLocalDataSource {
 
   @override
   Future<ParentModel?> getCachedParent() async {
-    return LocalStorageHelper.getData(
+    return LocalStorageHelper.getData<ParentModel>(
       boxName: AppStrings.kParentBox,
       key: AppStrings.kParentDataKey,
     );

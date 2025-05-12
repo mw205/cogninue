@@ -4,10 +4,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:gap/gap.dart';
 
-class ChildForm extends StatefulWidget {
-  const ChildForm({
+class MultiStepForm extends StatefulWidget {
+  const MultiStepForm({
     super.key,
-    required this.title,
+    this.title,
     required this.pageController,
     this.onBackButtonPressed,
     required this.steps,
@@ -20,7 +20,7 @@ class ChildForm extends StatefulWidget {
     required this.formPages,
   });
 
-  final String title;
+  final String? title;
   final PageController pageController;
   final int steps;
   final int activeStep;
@@ -35,10 +35,10 @@ class ChildForm extends StatefulWidget {
   final List<Widget> formPages;
 
   @override
-  State<ChildForm> createState() => _ChildFormState();
+  State<MultiStepForm> createState() => _MultiStepFormState();
 }
 
-class _ChildFormState extends State<ChildForm> {
+class _MultiStepFormState extends State<MultiStepForm> {
   @override
   Widget build(BuildContext context) {
     return Column(
@@ -62,11 +62,13 @@ class _ChildFormState extends State<ChildForm> {
                 },
               ),
               Spacer(),
-              Text(
-                widget.title,
-                style: AppTextStyles.kBlack18FontW500,
-              ),
-              Spacer(),
+              widget.title != null
+                  ? Text(
+                      widget.title!,
+                      style: AppTextStyles.kBlack18FontW500,
+                    )
+                  : Spacer(),
+              Spacer()
             ],
           ),
         ),
@@ -103,7 +105,6 @@ class _ChildFormState extends State<ChildForm> {
               widget.addPhotoButtonBuilder!(context),
           ],
         ),
-
         Gap(32.h),
         Expanded(
           child: PageView(

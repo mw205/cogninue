@@ -1,4 +1,4 @@
-import 'package:cogninue/core/data/child_model.dart';
+import 'package:cogninue/core/models/child_model.dart';
 import 'package:cogninue/core/network/api_result.dart';
 
 import '../models/login_as_child_request_body.dart';

@@ -1,4 +1,4 @@
-import 'package:cogninue/features/authentication/presentation/view_models/login_cubit/login_cubit.dart';
+import 'package:cogninue/core/cubits/login_cubit/login_cubit.dart';
 import 'package:cogninue/features/language/presentation/views/select_language_view.dart';
 import 'package:cogninue/features/layout/presentation/views/layout_view.dart';
 import 'package:cogninue/features/splash/presentation/views/widgets/splash_view_body.dart';
@@ -22,22 +22,7 @@ class _SplashViewState extends State<SplashView> {
   @override
   void initState() {
     super.initState();
-    Future.delayed(
-      const Duration(seconds: 2),
-      () async {
-        bool isUserAuthenticated =
-            await BlocProvider.of<LoginCubit>(context).isUserAuthenticated();
-
-        if (UserSettings.userAlreadySetLocale() == false) {
-          Get.offNamed(SelectLanguageView.id);
-        } else if (isUserAuthenticated) {
-          Get.offNamed(LayoutView.id);
-        } else if (UserSettings.userAlreadySetLocale() &&
-            isUserAuthenticated == false) {
-          Get.offNamed(GetStartedView.id);
-        }
-      },
-    );
+    _checkAuthAndNavigate();
   }
 
   @override
@@ -46,5 +31,31 @@ class _SplashViewState extends State<SplashView> {
       backgroundColor: ColorName.primary.withValues(alpha: 0.8),
       body: SplashViewBody(),
     );
+  }
+  Future<void> _checkAuthAndNavigate() async {
+    if (!mounted) return;
+    final loginCubit = BlocProvider.of<LoginCubit>(context);
+
+    await Future.delayed(const Duration(seconds: 2));
+
+    if (!mounted) return;
+
+    final bool localeSet = UserSettings.userAlreadySetLocale();
+    final bool isAuthenticated = await loginCubit.isUserAuthenticated();
+    final bool isVerified = await loginCubit.isUserVerified();
+
+    if (!mounted) return;
+
+    if (!localeSet) {
+      Get.offNamed(SelectLanguageView.id);
+    } else if (!isAuthenticated) {
+      Get.offNamed(GetStartedView.id);
+    } else {
+      if (isVerified) {
+        Get.offNamed(LayoutView.id);
+      } else {
+        Get.offNamed(LayoutView.id);
+      }
+    }
   }
 }

@@ -27,8 +27,8 @@ class LocalStorageHelper {
     return await _storage.read(key: key);
   }
 
-  static getData({required String boxName, required String key}) {
-    return Hive.box(boxName).get(key);
+  static T? getData<T>({required String boxName, required String key}) {
+    return Hive.box<T>(boxName).get(key);
   }
 
   static saveData(

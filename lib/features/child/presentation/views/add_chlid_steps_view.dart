@@ -1,6 +1,6 @@
 import 'dart:io';
 
-import 'package:cogninue/core/widgets/child_form.dart';
+import 'package:cogninue/core/widgets/multi_step_form.dart';
 import 'package:cogninue/features/child/presentation/views/widgets/enter_child_age_step.dart';
 import 'package:cogninue/features/child/presentation/views/widgets/enter_child_gender_step.dart';
 import 'package:cogninue/features/child/presentation/views/widgets/enter_child_name.dart';
@@ -76,7 +76,7 @@ class _AddChlidStepsViewState extends State<AddChlidStepsView> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: ChildForm(
+      body: MultiStepForm(
         title: "add_new_child".tr,
         pageController: pageController,
         steps: steps,

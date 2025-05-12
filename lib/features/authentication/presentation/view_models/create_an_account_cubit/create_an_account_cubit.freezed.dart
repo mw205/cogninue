@@ -19,48 +19,53 @@ mixin _$CreateAnAccountState {
   @optionalTypeArgs
   TResult when<TResult extends Object?>({
     required TResult Function() initial,
-    required TResult Function() userEnteredDataCorrectly,
-    required TResult Function() userEnteredDataIncorrectly,
+    required TResult Function() registerUserNameLoading,
+    required TResult Function(ParentModel parentModel) registerUserNameSuccess,
+    required TResult Function(String message) registerUserNameFailure,
   }) =>
       throw _privateConstructorUsedError;
   @optionalTypeArgs
   TResult? whenOrNull<TResult extends Object?>({
     TResult? Function()? initial,
-    TResult? Function()? userEnteredDataCorrectly,
-    TResult? Function()? userEnteredDataIncorrectly,
+    TResult? Function()? registerUserNameLoading,
+    TResult? Function(ParentModel parentModel)? registerUserNameSuccess,
+    TResult? Function(String message)? registerUserNameFailure,
   }) =>
       throw _privateConstructorUsedError;
   @optionalTypeArgs
   TResult maybeWhen<TResult extends Object?>({
     TResult Function()? initial,
-    TResult Function()? userEnteredDataCorrectly,
-    TResult Function()? userEnteredDataIncorrectly,
+    TResult Function()? registerUserNameLoading,
+    TResult Function(ParentModel parentModel)? registerUserNameSuccess,
+    TResult Function(String message)? registerUserNameFailure,
     required TResult orElse(),
   }) =>
       throw _privateConstructorUsedError;
   @optionalTypeArgs
   TResult map<TResult extends Object?>({
     required TResult Function(_Initial value) initial,
-    required TResult Function(UserEnteredDataCorrectly value)
-        userEnteredDataCorrectly,
-    required TResult Function(UserEnteredDataIncorrectly value)
-        userEnteredDataIncorrectly,
+    required TResult Function(RegisterUserNameLoading value)
+        registerUserNameLoading,
+    required TResult Function(RegisterUserNameSucess value)
+        registerUserNameSuccess,
+    required TResult Function(RegisterUserNameFailure value)
+        registerUserNameFailure,
   }) =>
       throw _privateConstructorUsedError;
   @optionalTypeArgs
   TResult? mapOrNull<TResult extends Object?>({
     TResult? Function(_Initial value)? initial,
-    TResult? Function(UserEnteredDataCorrectly value)? userEnteredDataCorrectly,
-    TResult? Function(UserEnteredDataIncorrectly value)?
-        userEnteredDataIncorrectly,
+    TResult? Function(RegisterUserNameLoading value)? registerUserNameLoading,
+    TResult? Function(RegisterUserNameSucess value)? registerUserNameSuccess,
+    TResult? Function(RegisterUserNameFailure value)? registerUserNameFailure,
   }) =>
       throw _privateConstructorUsedError;
   @optionalTypeArgs
   TResult maybeMap<TResult extends Object?>({
     TResult Function(_Initial value)? initial,
-    TResult Function(UserEnteredDataCorrectly value)? userEnteredDataCorrectly,
-    TResult Function(UserEnteredDataIncorrectly value)?
-        userEnteredDataIncorrectly,
+    TResult Function(RegisterUserNameLoading value)? registerUserNameLoading,
+    TResult Function(RegisterUserNameSucess value)? registerUserNameSuccess,
+    TResult Function(RegisterUserNameFailure value)? registerUserNameFailure,
     required TResult orElse(),
   }) =>
       throw _privateConstructorUsedError;
@@ -130,8 +135,9 @@ class _$InitialImpl implements _Initial {
   @optionalTypeArgs
   TResult when<TResult extends Object?>({
     required TResult Function() initial,
-    required TResult Function() userEnteredDataCorrectly,
-    required TResult Function() userEnteredDataIncorrectly,
+    required TResult Function() registerUserNameLoading,
+    required TResult Function(ParentModel parentModel) registerUserNameSuccess,
+    required TResult Function(String message) registerUserNameFailure,
   }) {
     return initial();
   }
@@ -140,8 +146,9 @@ class _$InitialImpl implements _Initial {
   @optionalTypeArgs
   TResult? whenOrNull<TResult extends Object?>({
     TResult? Function()? initial,
-    TResult? Function()? userEnteredDataCorrectly,
-    TResult? Function()? userEnteredDataIncorrectly,
+    TResult? Function()? registerUserNameLoading,
+    TResult? Function(ParentModel parentModel)? registerUserNameSuccess,
+    TResult? Function(String message)? registerUserNameFailure,
   }) {
     return initial?.call();
   }
@@ -150,8 +157,9 @@ class _$InitialImpl implements _Initial {
   @optionalTypeArgs
   TResult maybeWhen<TResult extends Object?>({
     TResult Function()? initial,
-    TResult Function()? userEnteredDataCorrectly,
-    TResult Function()? userEnteredDataIncorrectly,
+    TResult Function()? registerUserNameLoading,
+    TResult Function(ParentModel parentModel)? registerUserNameSuccess,
+    TResult Function(String message)? registerUserNameFailure,
     required TResult orElse(),
   }) {
     if (initial != null) {
@@ -164,10 +172,12 @@ class _$InitialImpl implements _Initial {
   @optionalTypeArgs
   TResult map<TResult extends Object?>({
     required TResult Function(_Initial value) initial,
-    required TResult Function(UserEnteredDataCorrectly value)
-        userEnteredDataCorrectly,
-    required TResult Function(UserEnteredDataIncorrectly value)
-        userEnteredDataIncorrectly,
+    required TResult Function(RegisterUserNameLoading value)
+        registerUserNameLoading,
+    required TResult Function(RegisterUserNameSucess value)
+        registerUserNameSuccess,
+    required TResult Function(RegisterUserNameFailure value)
+        registerUserNameFailure,
   }) {
     return initial(this);
   }
@@ -176,9 +186,9 @@ class _$InitialImpl implements _Initial {
   @optionalTypeArgs
   TResult? mapOrNull<TResult extends Object?>({
     TResult? Function(_Initial value)? initial,
-    TResult? Function(UserEnteredDataCorrectly value)? userEnteredDataCorrectly,
-    TResult? Function(UserEnteredDataIncorrectly value)?
-        userEnteredDataIncorrectly,
+    TResult? Function(RegisterUserNameLoading value)? registerUserNameLoading,
+    TResult? Function(RegisterUserNameSucess value)? registerUserNameSuccess,
+    TResult? Function(RegisterUserNameFailure value)? registerUserNameFailure,
   }) {
     return initial?.call(this);
   }
@@ -187,9 +197,9 @@ class _$InitialImpl implements _Initial {
   @optionalTypeArgs
   TResult maybeMap<TResult extends Object?>({
     TResult Function(_Initial value)? initial,
-    TResult Function(UserEnteredDataCorrectly value)? userEnteredDataCorrectly,
-    TResult Function(UserEnteredDataIncorrectly value)?
-        userEnteredDataIncorrectly,
+    TResult Function(RegisterUserNameLoading value)? registerUserNameLoading,
+    TResult Function(RegisterUserNameSucess value)? registerUserNameSuccess,
+    TResult Function(RegisterUserNameFailure value)? registerUserNameFailure,
     required TResult orElse(),
   }) {
     if (initial != null) {
@@ -204,21 +214,21 @@ abstract class _Initial implements CreateAnAccountState {
 }
 
 /// @nodoc
-abstract class _$$UserEnteredDataCorrectlyImplCopyWith<$Res> {
-  factory _$$UserEnteredDataCorrectlyImplCopyWith(
-          _$UserEnteredDataCorrectlyImpl value,
-          $Res Function(_$UserEnteredDataCorrectlyImpl) then) =
-      __$$UserEnteredDataCorrectlyImplCopyWithImpl<$Res>;
+abstract class _$$RegisterUserNameLoadingImplCopyWith<$Res> {
+  factory _$$RegisterUserNameLoadingImplCopyWith(
+          _$RegisterUserNameLoadingImpl value,
+          $Res Function(_$RegisterUserNameLoadingImpl) then) =
+      __$$RegisterUserNameLoadingImplCopyWithImpl<$Res>;
 }
 
 /// @nodoc
-class __$$UserEnteredDataCorrectlyImplCopyWithImpl<$Res>
+class __$$RegisterUserNameLoadingImplCopyWithImpl<$Res>
     extends _$CreateAnAccountStateCopyWithImpl<$Res,
-        _$UserEnteredDataCorrectlyImpl>
-    implements _$$UserEnteredDataCorrectlyImplCopyWith<$Res> {
-  __$$UserEnteredDataCorrectlyImplCopyWithImpl(
-      _$UserEnteredDataCorrectlyImpl _value,
-      $Res Function(_$UserEnteredDataCorrectlyImpl) _then)
+        _$RegisterUserNameLoadingImpl>
+    implements _$$RegisterUserNameLoadingImplCopyWith<$Res> {
+  __$$RegisterUserNameLoadingImplCopyWithImpl(
+      _$RegisterUserNameLoadingImpl _value,
+      $Res Function(_$RegisterUserNameLoadingImpl) _then)
       : super(_value, _then);
 
   /// Create a copy of CreateAnAccountState
@@ -227,19 +237,19 @@ class __$$UserEnteredDataCorrectlyImplCopyWithImpl<$Res>
 
 /// @nodoc
 
-class _$UserEnteredDataCorrectlyImpl implements UserEnteredDataCorrectly {
-  const _$UserEnteredDataCorrectlyImpl();
+class _$RegisterUserNameLoadingImpl implements RegisterUserNameLoading {
+  const _$RegisterUserNameLoadingImpl();
 
   @override
   String toString() {
-    return 'CreateAnAccountState.userEnteredDataCorrectly()';
+    return 'CreateAnAccountState.registerUserNameLoading()';
   }
 
   @override
   bool operator ==(Object other) {
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
-            other is _$UserEnteredDataCorrectlyImpl);
+            other is _$RegisterUserNameLoadingImpl);
   }
 
   @override
@@ -249,32 +259,35 @@ class _$UserEnteredDataCorrectlyImpl implements UserEnteredDataCorrectly {
   @optionalTypeArgs
   TResult when<TResult extends Object?>({
     required TResult Function() initial,
-    required TResult Function() userEnteredDataCorrectly,
-    required TResult Function() userEnteredDataIncorrectly,
+    required TResult Function() registerUserNameLoading,
+    required TResult Function(ParentModel parentModel) registerUserNameSuccess,
+    required TResult Function(String message) registerUserNameFailure,
   }) {
-    return userEnteredDataCorrectly();
+    return registerUserNameLoading();
   }
 
   @override
   @optionalTypeArgs
   TResult? whenOrNull<TResult extends Object?>({
     TResult? Function()? initial,
-    TResult? Function()? userEnteredDataCorrectly,
-    TResult? Function()? userEnteredDataIncorrectly,
+    TResult? Function()? registerUserNameLoading,
+    TResult? Function(ParentModel parentModel)? registerUserNameSuccess,
+    TResult? Function(String message)? registerUserNameFailure,
   }) {
-    return userEnteredDataCorrectly?.call();
+    return registerUserNameLoading?.call();
   }
 
   @override
   @optionalTypeArgs
   TResult maybeWhen<TResult extends Object?>({
     TResult Function()? initial,
-    TResult Function()? userEnteredDataCorrectly,
-    TResult Function()? userEnteredDataIncorrectly,
+    TResult Function()? registerUserNameLoading,
+    TResult Function(ParentModel parentModel)? registerUserNameSuccess,
+    TResult Function(String message)? registerUserNameFailure,
     required TResult orElse(),
   }) {
-    if (userEnteredDataCorrectly != null) {
-      return userEnteredDataCorrectly();
+    if (registerUserNameLoading != null) {
+      return registerUserNameLoading();
     }
     return orElse();
   }
@@ -283,117 +296,150 @@ class _$UserEnteredDataCorrectlyImpl implements UserEnteredDataCorrectly {
   @optionalTypeArgs
   TResult map<TResult extends Object?>({
     required TResult Function(_Initial value) initial,
-    required TResult Function(UserEnteredDataCorrectly value)
-        userEnteredDataCorrectly,
-    required TResult Function(UserEnteredDataIncorrectly value)
-        userEnteredDataIncorrectly,
+    required TResult Function(RegisterUserNameLoading value)
+        registerUserNameLoading,
+    required TResult Function(RegisterUserNameSucess value)
+        registerUserNameSuccess,
+    required TResult Function(RegisterUserNameFailure value)
+        registerUserNameFailure,
   }) {
-    return userEnteredDataCorrectly(this);
+    return registerUserNameLoading(this);
   }
 
   @override
   @optionalTypeArgs
   TResult? mapOrNull<TResult extends Object?>({
     TResult? Function(_Initial value)? initial,
-    TResult? Function(UserEnteredDataCorrectly value)? userEnteredDataCorrectly,
-    TResult? Function(UserEnteredDataIncorrectly value)?
-        userEnteredDataIncorrectly,
+    TResult? Function(RegisterUserNameLoading value)? registerUserNameLoading,
+    TResult? Function(RegisterUserNameSucess value)? registerUserNameSuccess,
+    TResult? Function(RegisterUserNameFailure value)? registerUserNameFailure,
   }) {
-    return userEnteredDataCorrectly?.call(this);
+    return registerUserNameLoading?.call(this);
   }
 
   @override
   @optionalTypeArgs
   TResult maybeMap<TResult extends Object?>({
     TResult Function(_Initial value)? initial,
-    TResult Function(UserEnteredDataCorrectly value)? userEnteredDataCorrectly,
-    TResult Function(UserEnteredDataIncorrectly value)?
-        userEnteredDataIncorrectly,
+    TResult Function(RegisterUserNameLoading value)? registerUserNameLoading,
+    TResult Function(RegisterUserNameSucess value)? registerUserNameSuccess,
+    TResult Function(RegisterUserNameFailure value)? registerUserNameFailure,
     required TResult orElse(),
   }) {
-    if (userEnteredDataCorrectly != null) {
-      return userEnteredDataCorrectly(this);
+    if (registerUserNameLoading != null) {
+      return registerUserNameLoading(this);
     }
     return orElse();
   }
 }
 
-abstract class UserEnteredDataCorrectly implements CreateAnAccountState {
-  const factory UserEnteredDataCorrectly() = _$UserEnteredDataCorrectlyImpl;
+abstract class RegisterUserNameLoading implements CreateAnAccountState {
+  const factory RegisterUserNameLoading() = _$RegisterUserNameLoadingImpl;
 }
 
 /// @nodoc
-abstract class _$$UserEnteredDataIncorrectlyImplCopyWith<$Res> {
-  factory _$$UserEnteredDataIncorrectlyImplCopyWith(
-          _$UserEnteredDataIncorrectlyImpl value,
-          $Res Function(_$UserEnteredDataIncorrectlyImpl) then) =
-      __$$UserEnteredDataIncorrectlyImplCopyWithImpl<$Res>;
+abstract class _$$RegisterUserNameSucessImplCopyWith<$Res> {
+  factory _$$RegisterUserNameSucessImplCopyWith(
+          _$RegisterUserNameSucessImpl value,
+          $Res Function(_$RegisterUserNameSucessImpl) then) =
+      __$$RegisterUserNameSucessImplCopyWithImpl<$Res>;
+  @useResult
+  $Res call({ParentModel parentModel});
 }
 
 /// @nodoc
-class __$$UserEnteredDataIncorrectlyImplCopyWithImpl<$Res>
+class __$$RegisterUserNameSucessImplCopyWithImpl<$Res>
     extends _$CreateAnAccountStateCopyWithImpl<$Res,
-        _$UserEnteredDataIncorrectlyImpl>
-    implements _$$UserEnteredDataIncorrectlyImplCopyWith<$Res> {
-  __$$UserEnteredDataIncorrectlyImplCopyWithImpl(
-      _$UserEnteredDataIncorrectlyImpl _value,
-      $Res Function(_$UserEnteredDataIncorrectlyImpl) _then)
+        _$RegisterUserNameSucessImpl>
+    implements _$$RegisterUserNameSucessImplCopyWith<$Res> {
+  __$$RegisterUserNameSucessImplCopyWithImpl(
+      _$RegisterUserNameSucessImpl _value,
+      $Res Function(_$RegisterUserNameSucessImpl) _then)
       : super(_value, _then);
 
   /// Create a copy of CreateAnAccountState
   /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? parentModel = null,
+  }) {
+    return _then(_$RegisterUserNameSucessImpl(
+      null == parentModel
+          ? _value.parentModel
+          : parentModel // ignore: cast_nullable_to_non_nullable
+              as ParentModel,
+    ));
+  }
 }
 
 /// @nodoc
 
-class _$UserEnteredDataIncorrectlyImpl implements UserEnteredDataIncorrectly {
-  const _$UserEnteredDataIncorrectlyImpl();
+class _$RegisterUserNameSucessImpl implements RegisterUserNameSucess {
+  const _$RegisterUserNameSucessImpl(this.parentModel);
+
+  @override
+  final ParentModel parentModel;
 
   @override
   String toString() {
-    return 'CreateAnAccountState.userEnteredDataIncorrectly()';
+    return 'CreateAnAccountState.registerUserNameSuccess(parentModel: $parentModel)';
   }
 
   @override
   bool operator ==(Object other) {
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
-            other is _$UserEnteredDataIncorrectlyImpl);
+            other is _$RegisterUserNameSucessImpl &&
+            (identical(other.parentModel, parentModel) ||
+                other.parentModel == parentModel));
   }
 
   @override
-  int get hashCode => runtimeType.hashCode;
+  int get hashCode => Object.hash(runtimeType, parentModel);
+
+  /// Create a copy of CreateAnAccountState
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$RegisterUserNameSucessImplCopyWith<_$RegisterUserNameSucessImpl>
+      get copyWith => __$$RegisterUserNameSucessImplCopyWithImpl<
+          _$RegisterUserNameSucessImpl>(this, _$identity);
 
   @override
   @optionalTypeArgs
   TResult when<TResult extends Object?>({
     required TResult Function() initial,
-    required TResult Function() userEnteredDataCorrectly,
-    required TResult Function() userEnteredDataIncorrectly,
+    required TResult Function() registerUserNameLoading,
+    required TResult Function(ParentModel parentModel) registerUserNameSuccess,
+    required TResult Function(String message) registerUserNameFailure,
   }) {
-    return userEnteredDataIncorrectly();
+    return registerUserNameSuccess(parentModel);
   }
 
   @override
   @optionalTypeArgs
   TResult? whenOrNull<TResult extends Object?>({
     TResult? Function()? initial,
-    TResult? Function()? userEnteredDataCorrectly,
-    TResult? Function()? userEnteredDataIncorrectly,
+    TResult? Function()? registerUserNameLoading,
+    TResult? Function(ParentModel parentModel)? registerUserNameSuccess,
+    TResult? Function(String message)? registerUserNameFailure,
   }) {
-    return userEnteredDataIncorrectly?.call();
+    return registerUserNameSuccess?.call(parentModel);
   }
 
   @override
   @optionalTypeArgs
   TResult maybeWhen<TResult extends Object?>({
     TResult Function()? initial,
-    TResult Function()? userEnteredDataCorrectly,
-    TResult Function()? userEnteredDataIncorrectly,
+    TResult Function()? registerUserNameLoading,
+    TResult Function(ParentModel parentModel)? registerUserNameSuccess,
+    TResult Function(String message)? registerUserNameFailure,
     required TResult orElse(),
   }) {
-    if (userEnteredDataIncorrectly != null) {
-      return userEnteredDataIncorrectly();
+    if (registerUserNameSuccess != null) {
+      return registerUserNameSuccess(parentModel);
     }
     return orElse();
   }
@@ -402,41 +448,212 @@ class _$UserEnteredDataIncorrectlyImpl implements UserEnteredDataIncorrectly {
   @optionalTypeArgs
   TResult map<TResult extends Object?>({
     required TResult Function(_Initial value) initial,
-    required TResult Function(UserEnteredDataCorrectly value)
-        userEnteredDataCorrectly,
-    required TResult Function(UserEnteredDataIncorrectly value)
-        userEnteredDataIncorrectly,
+    required TResult Function(RegisterUserNameLoading value)
+        registerUserNameLoading,
+    required TResult Function(RegisterUserNameSucess value)
+        registerUserNameSuccess,
+    required TResult Function(RegisterUserNameFailure value)
+        registerUserNameFailure,
   }) {
-    return userEnteredDataIncorrectly(this);
+    return registerUserNameSuccess(this);
   }
 
   @override
   @optionalTypeArgs
   TResult? mapOrNull<TResult extends Object?>({
     TResult? Function(_Initial value)? initial,
-    TResult? Function(UserEnteredDataCorrectly value)? userEnteredDataCorrectly,
-    TResult? Function(UserEnteredDataIncorrectly value)?
-        userEnteredDataIncorrectly,
+    TResult? Function(RegisterUserNameLoading value)? registerUserNameLoading,
+    TResult? Function(RegisterUserNameSucess value)? registerUserNameSuccess,
+    TResult? Function(RegisterUserNameFailure value)? registerUserNameFailure,
   }) {
-    return userEnteredDataIncorrectly?.call(this);
+    return registerUserNameSuccess?.call(this);
   }
 
   @override
   @optionalTypeArgs
   TResult maybeMap<TResult extends Object?>({
     TResult Function(_Initial value)? initial,
-    TResult Function(UserEnteredDataCorrectly value)? userEnteredDataCorrectly,
-    TResult Function(UserEnteredDataIncorrectly value)?
-        userEnteredDataIncorrectly,
+    TResult Function(RegisterUserNameLoading value)? registerUserNameLoading,
+    TResult Function(RegisterUserNameSucess value)? registerUserNameSuccess,
+    TResult Function(RegisterUserNameFailure value)? registerUserNameFailure,
     required TResult orElse(),
   }) {
-    if (userEnteredDataIncorrectly != null) {
-      return userEnteredDataIncorrectly(this);
+    if (registerUserNameSuccess != null) {
+      return registerUserNameSuccess(this);
     }
     return orElse();
   }
 }
 
-abstract class UserEnteredDataIncorrectly implements CreateAnAccountState {
-  const factory UserEnteredDataIncorrectly() = _$UserEnteredDataIncorrectlyImpl;
+abstract class RegisterUserNameSucess implements CreateAnAccountState {
+  const factory RegisterUserNameSucess(final ParentModel parentModel) =
+      _$RegisterUserNameSucessImpl;
+
+  ParentModel get parentModel;
+
+  /// Create a copy of CreateAnAccountState
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$RegisterUserNameSucessImplCopyWith<_$RegisterUserNameSucessImpl>
+      get copyWith => throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class _$$RegisterUserNameFailureImplCopyWith<$Res> {
+  factory _$$RegisterUserNameFailureImplCopyWith(
+          _$RegisterUserNameFailureImpl value,
+          $Res Function(_$RegisterUserNameFailureImpl) then) =
+      __$$RegisterUserNameFailureImplCopyWithImpl<$Res>;
+  @useResult
+  $Res call({String message});
+}
+
+/// @nodoc
+class __$$RegisterUserNameFailureImplCopyWithImpl<$Res>
+    extends _$CreateAnAccountStateCopyWithImpl<$Res,
+        _$RegisterUserNameFailureImpl>
+    implements _$$RegisterUserNameFailureImplCopyWith<$Res> {
+  __$$RegisterUserNameFailureImplCopyWithImpl(
+      _$RegisterUserNameFailureImpl _value,
+      $Res Function(_$RegisterUserNameFailureImpl) _then)
+      : super(_value, _then);
+
+  /// Create a copy of CreateAnAccountState
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? message = null,
+  }) {
+    return _then(_$RegisterUserNameFailureImpl(
+      null == message
+          ? _value.message
+          : message // ignore: cast_nullable_to_non_nullable
+              as String,
+    ));
+  }
+}
+
+/// @nodoc
+
+class _$RegisterUserNameFailureImpl implements RegisterUserNameFailure {
+  const _$RegisterUserNameFailureImpl(this.message);
+
+  @override
+  final String message;
+
+  @override
+  String toString() {
+    return 'CreateAnAccountState.registerUserNameFailure(message: $message)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$RegisterUserNameFailureImpl &&
+            (identical(other.message, message) || other.message == message));
+  }
+
+  @override
+  int get hashCode => Object.hash(runtimeType, message);
+
+  /// Create a copy of CreateAnAccountState
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$RegisterUserNameFailureImplCopyWith<_$RegisterUserNameFailureImpl>
+      get copyWith => __$$RegisterUserNameFailureImplCopyWithImpl<
+          _$RegisterUserNameFailureImpl>(this, _$identity);
+
+  @override
+  @optionalTypeArgs
+  TResult when<TResult extends Object?>({
+    required TResult Function() initial,
+    required TResult Function() registerUserNameLoading,
+    required TResult Function(ParentModel parentModel) registerUserNameSuccess,
+    required TResult Function(String message) registerUserNameFailure,
+  }) {
+    return registerUserNameFailure(message);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? whenOrNull<TResult extends Object?>({
+    TResult? Function()? initial,
+    TResult? Function()? registerUserNameLoading,
+    TResult? Function(ParentModel parentModel)? registerUserNameSuccess,
+    TResult? Function(String message)? registerUserNameFailure,
+  }) {
+    return registerUserNameFailure?.call(message);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeWhen<TResult extends Object?>({
+    TResult Function()? initial,
+    TResult Function()? registerUserNameLoading,
+    TResult Function(ParentModel parentModel)? registerUserNameSuccess,
+    TResult Function(String message)? registerUserNameFailure,
+    required TResult orElse(),
+  }) {
+    if (registerUserNameFailure != null) {
+      return registerUserNameFailure(message);
+    }
+    return orElse();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult map<TResult extends Object?>({
+    required TResult Function(_Initial value) initial,
+    required TResult Function(RegisterUserNameLoading value)
+        registerUserNameLoading,
+    required TResult Function(RegisterUserNameSucess value)
+        registerUserNameSuccess,
+    required TResult Function(RegisterUserNameFailure value)
+        registerUserNameFailure,
+  }) {
+    return registerUserNameFailure(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? mapOrNull<TResult extends Object?>({
+    TResult? Function(_Initial value)? initial,
+    TResult? Function(RegisterUserNameLoading value)? registerUserNameLoading,
+    TResult? Function(RegisterUserNameSucess value)? registerUserNameSuccess,
+    TResult? Function(RegisterUserNameFailure value)? registerUserNameFailure,
+  }) {
+    return registerUserNameFailure?.call(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeMap<TResult extends Object?>({
+    TResult Function(_Initial value)? initial,
+    TResult Function(RegisterUserNameLoading value)? registerUserNameLoading,
+    TResult Function(RegisterUserNameSucess value)? registerUserNameSuccess,
+    TResult Function(RegisterUserNameFailure value)? registerUserNameFailure,
+    required TResult orElse(),
+  }) {
+    if (registerUserNameFailure != null) {
+      return registerUserNameFailure(this);
+    }
+    return orElse();
+  }
+}
+
+abstract class RegisterUserNameFailure implements CreateAnAccountState {
+  const factory RegisterUserNameFailure(final String message) =
+      _$RegisterUserNameFailureImpl;
+
+  String get message;
+
+  /// Create a copy of CreateAnAccountState
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$RegisterUserNameFailureImplCopyWith<_$RegisterUserNameFailureImpl>
+      get copyWith => throw _privateConstructorUsedError;
 }

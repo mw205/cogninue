@@ -24,10 +24,11 @@ class ConfirmationCodeBodyState extends State<ConfirmationCodeBody> {
   final int otpLength = 6;
   bool isOtpFilled = false;
   bool? activateResendCode;
-  late String code;
+  late List<TextEditingController> _controllers;
   @override
   void initState() {
     super.initState();
+    _controllers = [];
     setTimerToActivateResendCode();
   }
 
@@ -43,13 +44,19 @@ class ConfirmationCodeBodyState extends State<ConfirmationCodeBody> {
   }
 
   void _checkOtpFields(List<TextEditingController> controllers) {
-    for (var controller in controllers) {
-      code += controller.text;
-    }
     setState(() {
       isOtpFilled =
           controllers.every((controller) => controller.text.isNotEmpty);
     });
+  }
+
+  String setOtpCodeFromFields(List<TextEditingController> controllers) {
+    String code = "";
+    for (var controller in controllers) {
+      code += controller.text;
+    }
+
+    return code;
   }
 
   @override
@@ -86,6 +93,7 @@ class ConfirmationCodeBodyState extends State<ConfirmationCodeBody> {
               Gap(24.h),
               OtpForm(
                 onGenerateFields: (controllers, focusNodes) {
+                  _controllers = controllers;
                   for (var controller in controllers) {
                     controller.addListener(() => _checkOtpFields(controllers));
                   }
@@ -153,8 +161,9 @@ class ConfirmationCodeBodyState extends State<ConfirmationCodeBody> {
                 onTap: () {
                   if (isOtpFilled &&
                       state is CodeVerificationLoading == false) {
-                    BlocProvider.of<CodeVerificationCubit>(context)
-                        .verifyCode(code);
+                    BlocProvider.of<CodeVerificationCubit>(context).verifyCode(
+                      setOtpCodeFromFields(_controllers),
+                    );
                   }
                 },
               );

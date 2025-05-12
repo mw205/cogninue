@@ -21,8 +21,10 @@ import 'package:cogninue/features/profile/presentation/views/edit_profile_view.d
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:get/get.dart';
 
+import '../../features/authentication/data/repos/login_repository.dart';
 import '../../features/payment/presentation/views/purchasing_view.dart';
 import '../../features/splash/presentation/views/splash_view.dart';
+import '../di/di.dart';
 
 class AppRoutes {
   static List<GetPage> routes = [
@@ -48,7 +50,8 @@ class AppRoutes {
     GetPage(
       name: CreateAnAccountView.id,
       page: () => BlocProvider(
-        create: (context) => CreateAnAccountCubit()..checkUserInput(),
+        create: (context) =>
+            CreateAnAccountCubit(serviceLocator.get<LoginRepository>()),
         child: const CreateAnAccountView(),
       ),
     ),

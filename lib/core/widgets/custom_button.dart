@@ -54,7 +54,7 @@ class CustomButton extends StatelessWidget {
         width: radius ?? width,
         child: isLoading
             ? Padding(
-                padding: EdgeInsets.symmetric(vertical: 16.h),
+                padding: EdgeInsets.symmetric(vertical: 12.h),
                 child: Center(
                   child: CircularProgressIndicator(
                     color: Colors.white,

@@ -5,6 +5,37 @@ part 'media_model.g.dart';
 @JsonSerializable()
 class MediaModel {
   MediaModel({
+    required this.data,
+    required this.token,
+  });
+
+  final List<Datum>? data;
+  final String? token;
+
+  MediaModel copyWith({
+    List<Datum>? data,
+    String? token,
+  }) {
+    return MediaModel(
+      data: data ?? this.data,
+      token: token ?? this.token,
+    );
+  }
+
+  factory MediaModel.fromJson(Map<String, dynamic> json) =>
+      _$MediaModelFromJson(json);
+
+  Map<String, dynamic> toJson() => _$MediaModelToJson(this);
+
+  @override
+  String toString() {
+    return "$data, $token, ";
+  }
+}
+
+@JsonSerializable()
+class Datum {
+  Datum({
     required this.id,
     required this.url,
     required this.preview,
@@ -40,7 +71,7 @@ class MediaModel {
   final Conversions? conversions;
   final Links? links;
 
-  MediaModel copyWith({
+  Datum copyWith({
     int? id,
     String? url,
     String? preview,
@@ -55,7 +86,7 @@ class MediaModel {
     Conversions? conversions,
     Links? links,
   }) {
-    return MediaModel(
+    return Datum(
       id: id ?? this.id,
       url: url ?? this.url,
       preview: preview ?? this.preview,
@@ -72,10 +103,9 @@ class MediaModel {
     );
   }
 
-  factory MediaModel.fromJson(Map<String, dynamic> json) =>
-      _$MediaModelFromJson(json);
+  factory Datum.fromJson(Map<String, dynamic> json) => _$DatumFromJson(json);
 
-  Map<String, dynamic> toJson() => _$MediaModelToJson(this);
+  Map<String, dynamic> toJson() => _$DatumToJson(this);
 
   @override
   String toString() {

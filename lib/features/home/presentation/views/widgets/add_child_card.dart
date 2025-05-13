@@ -22,7 +22,7 @@ class AddChildCard extends StatelessWidget {
       isScrollControlled: true,
       builder: (context) => BlocProvider(
         create: (context) => AddChildStepCubit(),
-        child: const AddChlidStepsView(),
+        child: const AddChildStepsView(),
       ),
     );
   }

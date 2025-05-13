@@ -1,4 +1,4 @@
-import 'package:cogninue/features/authentication/presentation/view_models/create_account_steps_cubit/create_account_steps_cubit.dart';
+import 'package:cogninue/core/repos/media_repository.dart';
 import 'package:cogninue/features/authentication/presentation/view_models/create_an_account_cubit/create_an_account_cubit.dart';
 import 'package:cogninue/features/authentication/presentation/view_models/get_started_cubit/get_started_cubit.dart';
 import 'package:cogninue/features/authentication/presentation/views/confirmation_code_view.dart';
@@ -21,8 +21,11 @@ import 'package:cogninue/features/profile/presentation/views/edit_profile_view.d
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:get/get.dart';
 
+import '../../features/authentication/data/repos/auth_repository.dart';
 import '../../features/payment/presentation/views/purchasing_view.dart';
 import '../../features/splash/presentation/views/splash_view.dart';
+import '../di/di.dart';
+import '../repos/profile_repository.dart';
 
 class AppRoutes {
   static List<GetPage> routes = [
@@ -48,7 +51,11 @@ class AppRoutes {
     GetPage(
       name: CreateAnAccountView.id,
       page: () => BlocProvider(
-        create: (context) => CreateAnAccountCubit()..checkUserInput(),
+        create: (context) => CreateAnAccountCubit(
+          serviceLocator.get<AuthRepository>(),
+          serviceLocator.get<MediaRepository>(),
+          serviceLocator.get<ProfileRepository>(),
+        ),
         child: const CreateAnAccountView(),
       ),
     ),
@@ -61,12 +68,8 @@ class AppRoutes {
       page: () => LogInView(),
     ),
     GetPage(
-      name: CreateAccountStepsView.id,
-      page: () => BlocProvider(
-        create: (context) => CreateAccountStepsCubit(),
-        child: const CreateAccountStepsView(),
-      ),
-    ),
+        name: CreateAccountStepsView.id,
+        page: () => const CreateAccountStepsView()),
     GetPage(
       name: LayoutView.id,
       page: () => const LayoutView(),

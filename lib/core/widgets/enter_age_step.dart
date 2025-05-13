@@ -1,28 +1,35 @@
 import 'package:cogninue/core/widgets/custom_button.dart';
 import 'package:cogninue/core/widgets/custom_textfield.dart';
-import 'package:cogninue/features/authentication/presentation/view_models/create_account_steps_cubit/create_account_steps_cubit.dart';
 import 'package:cogninue/features/authentication/presentation/views/widgets/step_title.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 
 class EnterAgeStep extends StatefulWidget {
-  const EnterAgeStep({super.key});
+  const EnterAgeStep({
+    super.key,
+    this.onContinue,
+    required this.onSelectDate,
+    required this.controller,
+    this.title,
+  });
+  final VoidCallback? onContinue;
 
+  final TextEditingController controller;
+  final String? title;
+
+  final void Function(DateTime newDate) onSelectDate;
   @override
   EnterAgeStepState createState() => EnterAgeStepState();
 }
 
 class EnterAgeStepState extends State<EnterAgeStep> {
   DateTime? selectedDate;
-  late CreateAccountStepsCubit createAccountStepsCubit;
 
   @override
   void initState() {
     super.initState();
-    createAccountStepsCubit = BlocProvider.of<CreateAccountStepsCubit>(context);
   }
 
   void _showDatePicker(BuildContext context) {
@@ -44,6 +51,7 @@ class EnterAgeStepState extends State<EnterAgeStep> {
                       setState(() {
                         selectedDate = newDate;
                       });
+                      widget.onSelectDate(selectedDate!);
                     },
                   ),
                 ),
@@ -59,9 +67,11 @@ class EnterAgeStepState extends State<EnterAgeStep> {
   Widget build(BuildContext context) {
     return Column(
       children: [
-        StepTitle(
-          title: "whats_your_age".tr,
-        ),
+        widget.title != null
+            ? StepTitle(
+                title: "whats_your_age".tr,
+              )
+            : SizedBox(),
         Expanded(
           child: Padding(
             padding: EdgeInsets.symmetric(horizontal: 16.w),
@@ -72,6 +82,7 @@ class EnterAgeStepState extends State<EnterAgeStep> {
                   onTap: () => _showDatePicker(context),
                   child: AbsorbPointer(
                     child: CustomTextFormField(
+                      textEditingController: widget.controller,
                       label: selectedDate == null
                           ? "date_of_birth".tr
                           : "${selectedDate!.month}/${selectedDate!.day}/${selectedDate!.year}",
@@ -90,7 +101,7 @@ class EnterAgeStepState extends State<EnterAgeStep> {
             title: "continue".tr,
             onTap: () {
               if (selectedDate != null) {
-                createAccountStepsCubit.increaseStep();
+                widget.onContinue!();
               }
             },
           ),

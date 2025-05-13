@@ -2,36 +2,38 @@ import 'package:cogninue/core/utils/constants/app_text_styles.dart';
 import 'package:cogninue/core/widgets/custom_button.dart';
 import 'package:cogninue/core/widgets/custom_textfield.dart';
 import 'package:cogninue/features/authentication/data/models/password_min_requirement.dart';
-import 'package:cogninue/features/authentication/presentation/view_models/create_account_steps_cubit/create_account_steps_cubit.dart';
 import 'package:cogninue/features/authentication/presentation/views/widgets/password_requirement.dart';
 import 'package:cogninue/features/authentication/presentation/views/widgets/step_title.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:gap/gap.dart';
 import 'package:get/get.dart';
 
 class EnterPasswordStep extends StatefulWidget {
-  const EnterPasswordStep({super.key});
+  const EnterPasswordStep(
+      {super.key,
+      required this.passwordController,
+      required this.onContinue,
+      this.title});
+  final TextEditingController passwordController;
+  final VoidCallback onContinue;
 
+  final String? title;
   @override
   State<EnterPasswordStep> createState() => _EnterPasswordStepState();
 }
 
 class _EnterPasswordStepState extends State<EnterPasswordStep> {
-  late CreateAccountStepsCubit createAccountStepsCubit;
-
   bool isButtonEnabled = false;
 
   @override
   void initState() {
     super.initState();
-    createAccountStepsCubit = BlocProvider.of<CreateAccountStepsCubit>(context);
-    createAccountStepsCubit.passwordController.addListener(_validatePassword);
+    widget.passwordController.addListener(_validatePassword);
   }
 
   _validatePassword() {
-    String password = createAccountStepsCubit.passwordController.text;
+    String password = widget.passwordController.text;
     setState(() {
       passwordRequirements[0].satisfied =
           password.length >= 10 && password.length <= 70;
@@ -71,7 +73,7 @@ class _EnterPasswordStepState extends State<EnterPasswordStep> {
   Widget build(BuildContext context) {
     return Column(
       children: [
-        StepTitle(title: "set_your_password".tr),
+        widget.title != null ? StepTitle(title: widget.title!) : SizedBox(),
         Expanded(
           child: ListView(
             padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 16.h),
@@ -79,8 +81,7 @@ class _EnterPasswordStepState extends State<EnterPasswordStep> {
               CustomTextFormField(
                 label: "create_password".tr,
                 obscureText: true,
-                textEditingController:
-                    createAccountStepsCubit.passwordController,
+                textEditingController: widget.passwordController,
               ),
               Gap(8.h),
               Row(
@@ -109,7 +110,9 @@ class _EnterPasswordStepState extends State<EnterPasswordStep> {
             borderRadius: 21.r,
             title: "continue".tr,
             onTap: () {
-              createAccountStepsCubit.increaseStep();
+              if (isButtonEnabled) {
+                widget.onContinue();
+              }
             },
           ),
         ),

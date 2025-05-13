@@ -1,14 +1,18 @@
 import "package:cogninue/core/data_sources/parent_local_data_sources.dart";
 import "package:cogninue/core/network/dio_config.dart";
-import "package:cogninue/features/authentication/data/data_sources/login_service.dart";
+import "package:cogninue/core/repos/media_repository.dart";
+import "package:cogninue/core/repos/profile_repository.dart";
+import "package:cogninue/core/service/media_service.dart";
+import "package:cogninue/core/service/profile_service.dart";
+import "package:cogninue/features/authentication/data/data_sources/auth_service.dart";
 import "package:cogninue/features/authentication/data/data_sources/verify_code_service.dart";
-import "package:cogninue/features/authentication/data/repos/login_repository_impl.dart";
+import "package:cogninue/features/authentication/data/repos/auth_repository_impl.dart";
 import "package:cogninue/features/authentication/data/repos/register_child_repository.dart";
 import "package:cogninue/features/authentication/data/repos/register_child_repository_impl.dart";
 import "package:get_it/get_it.dart";
 
 import "../../features/authentication/data/data_sources/login_as_child_service.dart";
-import "../../features/authentication/data/repos/login_repository.dart";
+import "../../features/authentication/data/repos/auth_repository.dart";
 
 late GetIt serviceLocator;
 void initServiceLocators() {
@@ -17,18 +21,32 @@ void initServiceLocators() {
   serviceLocator.registerLazySingleton<ParentLocalDataSource>(
     () => ParentLocalDataSourceImpl(),
   );
-  serviceLocator.registerLazySingleton<LoginService>(
-    () => LoginService(
+  serviceLocator.registerLazySingleton<AuthService>(
+    () => AuthService(
       dio: DioConfig.instance.dio,
       dataSource: serviceLocator.get<ParentLocalDataSource>(),
+    ),
+  );
+  serviceLocator.registerLazySingleton<MediaService>(
+    () => MediaService(DioConfig.instance.dio),
+  );
+
+  serviceLocator.registerLazySingleton<MediaRepository>(
+    () => MediaRepositoryImpl(
+      serviceLocator.get<MediaService>(),
+    ),
+  );
+  serviceLocator.registerLazySingleton<ProfileRepository>(
+    () => ProfileRepositoryImpl(
+      profileService: serviceLocator.get<ProfileService>(),
     ),
   );
   serviceLocator.registerLazySingleton<VerifyCodeService>(
     () => VerifyCodeService(DioConfig.instance.dio),
   );
-  serviceLocator.registerLazySingleton<LoginRepository>(
-    () => LoginRepositoryImpl(
-      loginService: serviceLocator.get<LoginService>(),
+  serviceLocator.registerLazySingleton<AuthRepository>(
+    () => AuthRepositoryImpl(
+      loginService: serviceLocator.get<AuthService>(),
       verifyCodeService: serviceLocator.get<VerifyCodeService>(),
     ),
   );

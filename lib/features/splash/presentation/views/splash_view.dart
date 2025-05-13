@@ -1,4 +1,4 @@
-import 'package:cogninue/core/cubits/login_cubit/login_cubit.dart';
+import 'package:cogninue/core/cubits/auth_cubit/auth_cubit.dart';
 import 'package:cogninue/features/language/presentation/views/select_language_view.dart';
 import 'package:cogninue/features/layout/presentation/views/layout_view.dart';
 import 'package:cogninue/features/splash/presentation/views/widgets/splash_view_body.dart';
@@ -32,9 +32,10 @@ class _SplashViewState extends State<SplashView> {
       body: SplashViewBody(),
     );
   }
+
   Future<void> _checkAuthAndNavigate() async {
     if (!mounted) return;
-    final loginCubit = BlocProvider.of<LoginCubit>(context);
+    final loginCubit = BlocProvider.of<AuthCubit>(context);
 
     await Future.delayed(const Duration(seconds: 2));
 

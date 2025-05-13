@@ -1,11 +1,12 @@
+import 'package:cogninue/core/cubits/auth_cubit/auth_cubit.dart';
 import 'package:cogninue/core/cubits/localization_cubit/localization_cubit.dart';
 import 'package:cogninue/core/di/di.dart';
 import 'package:cogninue/core/localization/app_localization.dart';
 import 'package:cogninue/core/routes/app_routes.dart';
 import 'package:cogninue/core/utils/app_utils.dart';
 import 'package:cogninue/core/utils/constants/constants.dart';
-import 'package:cogninue/features/authentication/data/repos/login_repository.dart';
-import 'package:cogninue/core/cubits/login_cubit/login_cubit.dart';
+import 'package:cogninue/features/authentication/data/repos/auth_repository.dart';
+import 'package:cogninue/features/authentication/presentation/views/create_account_steps_view.dart';
 import 'package:cogninue/gen/colors.gen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -27,14 +28,15 @@ class CogninueApp extends StatelessWidget {
             create: (context) => LocalizationCubit()..onInit(),
           ),
           BlocProvider(
-            create: (context) => LoginCubit(
-              serviceLocator.get<LoginRepository>(),
+            create: (context) => AuthCubit(
+              serviceLocator.get<AuthRepository>(),
             ),
           ),
         ],
         child: Builder(
           builder: (context) {
             return GetMaterialApp(
+              initialRoute: CreateAccountStepsView.id,
               translations: AppLocalization(),
               locale: BlocProvider.of<LocalizationCubit>(context)
                   .currentLocaleOption

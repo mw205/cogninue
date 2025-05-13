@@ -1,29 +1,29 @@
 import 'package:cogninue/core/models/parent_model.dart';
 import 'package:cogninue/core/utils/helpers/local_storage_helper.dart';
 import 'package:cogninue/features/authentication/data/models/login_as_parent_request_body.dart';
-import 'package:cogninue/features/authentication/data/repos/login_repository.dart';
+import 'package:cogninue/features/authentication/data/repos/auth_repository.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 
 import '../../utils/constants/app_strings.dart';
 
-part 'login_cubit.freezed.dart';
-part 'login_state.dart';
+part 'auth_cubit.freezed.dart';
+part 'auth_state.dart';
 
-class LoginCubit extends Cubit<LoginState> {
-  LoginCubit(this.repository) : super(LoginState.initial());
+class AuthCubit extends Cubit<AuthState> {
+  AuthCubit(this.repository) : super(AuthState.initial());
 
-  LoginRepository repository;
+  AuthRepository repository;
 
   void loginAsParentWithUserName(LoginAsParentRequestBody requestBody) {
-    emit(LoginState.loginLoading());
+    emit(AuthState.loginLoading());
 
     repository.loginAsParent(requestBody).then(
       (value) {
         value.when(
-          success: (parent) => emit(LoginState.loginSucess(parent)),
+          success: (parent) => emit(AuthState.loginSucess(parent)),
           failure: (failure) => emit(
-            LoginState.loginFailure(
+            AuthState.loginFailure(
               failure.message,
             ),
           ),
@@ -34,7 +34,7 @@ class LoginCubit extends Cubit<LoginState> {
 
   void logout() {
     LocalStorageHelper.deleteDataSecurely(AppStrings.kParentTokenKey);
-    emit(LoginState.initial());
+    emit(AuthState.initial());
   }
 
   void loginAsParentWithGoogle() {

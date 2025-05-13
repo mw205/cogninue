@@ -7,6 +7,19 @@ part of 'media_model.dart';
 // **************************************************************************
 
 MediaModel _$MediaModelFromJson(Map<String, dynamic> json) => MediaModel(
+      data: (json['data'] as List<dynamic>?)
+          ?.map((e) => Datum.fromJson(e as Map<String, dynamic>))
+          .toList(),
+      token: json['token'] as String?,
+    );
+
+Map<String, dynamic> _$MediaModelToJson(MediaModel instance) =>
+    <String, dynamic>{
+      'data': instance.data,
+      'token': instance.token,
+    };
+
+Datum _$DatumFromJson(Map<String, dynamic> json) => Datum(
       id: (json['id'] as num?)?.toInt(),
       url: json['url'] as String?,
       preview: json['preview'] as String?,
@@ -28,8 +41,7 @@ MediaModel _$MediaModelFromJson(Map<String, dynamic> json) => MediaModel(
           : Links.fromJson(json['links'] as Map<String, dynamic>),
     );
 
-Map<String, dynamic> _$MediaModelToJson(MediaModel instance) =>
-    <String, dynamic>{
+Map<String, dynamic> _$DatumToJson(Datum instance) => <String, dynamic>{
       'id': instance.id,
       'url': instance.url,
       'preview': instance.preview,

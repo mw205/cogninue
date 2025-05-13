@@ -12,6 +12,12 @@ class AppStrings {
   static const kLoginEndPoint = 'login';
   static const kVerficationEndPoint = 'verification';
   static const kVerifyEndPoint = 'verify';
+  static const kUploaderEndPoint = 'uploader';
+  static const kMediaEndPoint = 'media';
+  static const kUploadeEndPoint = 'upload';
+  static const kProfileEndPoint = 'profile';
+  static const kDeleteEndPoint = 'delete';
+  static const kPermanentEndPoint = 'permanent';
 
   //--keys--
   static const kParentTokenKey = 'parent_access_token';

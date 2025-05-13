@@ -1,9 +1,9 @@
 import 'dart:io';
 
+import 'package:cogninue/core/models/gender_enum.dart';
+import 'package:cogninue/core/widgets/enter_age_step.dart';
+import 'package:cogninue/core/widgets/enter_name_step.dart';
 import 'package:cogninue/core/widgets/multi_step_form.dart';
-import 'package:cogninue/features/child/presentation/views/widgets/enter_child_age_step.dart';
-import 'package:cogninue/features/child/presentation/views/widgets/enter_child_gender_step.dart';
-import 'package:cogninue/features/child/presentation/views/widgets/enter_child_name.dart';
 import 'package:cogninue/features/child/presentation/views/widgets/enter_password_and_username_step.dart';
 import 'package:cogninue/features/child/presentation/views/widgets/enter_serial_number_step.dart';
 import 'package:flutter/material.dart';
@@ -11,18 +11,21 @@ import 'package:flutter_animate/flutter_animate.dart';
 import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
 
+import '../../../../core/utils/dialogs_utils.dart';
 import '../../../../core/widgets/edit_photo_button.dart';
+import '../../../../core/widgets/gender_selection_step.dart';
 
-class AddChlidStepsView extends StatefulWidget {
-  const AddChlidStepsView({
+class AddChildStepsView extends StatefulWidget {
+  const AddChildStepsView({
     super.key,
   });
 
   @override
-  State<AddChlidStepsView> createState() => _AddChlidStepsViewState();
+  State<AddChildStepsView> createState() => _AddChildStepsViewState();
 }
 
-class _AddChlidStepsViewState extends State<AddChlidStepsView> {
+class _AddChildStepsViewState extends State<AddChildStepsView> {
+  GlobalKey cropperKey = GlobalKey();
   int steps = 5;
   int activeStep = 1;
   late TextEditingController firstNameController;
@@ -34,6 +37,10 @@ class _AddChlidStepsViewState extends State<AddChlidStepsView> {
   File? photoToCrop;
   File? selectedImage;
 
+  Gender? selectedGender;
+  DateTime? birthDate;
+
+  File? photo;
   @override
   void initState() {
     firstNameController = TextEditingController();
@@ -69,7 +76,7 @@ class _AddChlidStepsViewState extends State<AddChlidStepsView> {
   void setSelectedImage(File image) {
     selectedImage = image;
     setState(() {
-      // photo = selectedImage!;
+      photo = selectedImage!;
     });
   }
 
@@ -84,18 +91,31 @@ class _AddChlidStepsViewState extends State<AddChlidStepsView> {
         onStepBackPressed: () {},
         addPhotoButtonBuilder: (context) {
           return EditPhotoButton(
-            onPickImage: () {
-              return Future(() => null);
+            onPickImage: () async {
+              ImagePicker picker = ImagePicker();
+              Future<XFile?> imageXFile =
+                  picker.pickImage(source: ImageSource.gallery);
+              return imageXFile
+                  .then((value) => value != null ? File(value.path) : null);
             },
-            onImageSelected: (selectedImage) {},
             currentImage: selectedImage,
+            onImageSelected: setSelectedImage,
             onCropImage: (imageToCrop) {
+              DialogsUtils.openCropperDialog(
+                image: imageToCrop,
+                cropperKey: cropperKey,
+                onSetPhoto: (selectedImage) {
+                  setState(() {
+                    this.selectedImage = selectedImage;
+                  });
+                },
+              );
               return Future(() => null);
             },
           );
         },
         formPages: [
-          EnterChildNameStep(
+          EnterNameStep(
             firstNameController: firstNameController,
             lastNameController: lastNameController,
           ).animate().fadeIn(
@@ -115,11 +135,23 @@ class _AddChlidStepsViewState extends State<AddChlidStepsView> {
                 duration: Duration(milliseconds: 500),
                 curve: Curves.easeIn,
               ),
-          EnterChildGenderStep().animate().fadeIn(
+          GenderSelectionStep(
+            onContinue: () {
+              increaseStep();
+            },
+            onGenderSelected: (gender) {
+              selectedGender = gender;
+            },
+          ).animate().fadeIn(
                 duration: Duration(milliseconds: 500),
                 curve: Curves.easeIn,
               ),
-          EnterChildAgeStep().animate().fadeIn(
+          EnterAgeStep(
+            onSelectDate: (newDate) {
+              birthDate = newDate;
+            },
+            controller: TextEditingController(),
+          ).animate().fadeIn(
                 duration: Duration(milliseconds: 500),
                 curve: Curves.easeIn,
               ),

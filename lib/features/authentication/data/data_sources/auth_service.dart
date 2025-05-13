@@ -9,11 +9,11 @@ import 'package:dio/dio.dart';
 
 import '../../../../core/network/api_result.dart';
 
-class LoginService {
+class AuthService {
   final Dio _dio;
   final ParentLocalDataSource _localdataSource;
 
-  LoginService({required Dio dio, required ParentLocalDataSource dataSource})
+  AuthService({required Dio dio, required ParentLocalDataSource dataSource})
       : _dio = dio,
         _localdataSource = dataSource;
 

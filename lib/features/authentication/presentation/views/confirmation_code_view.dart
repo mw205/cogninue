@@ -1,5 +1,5 @@
 import 'package:cogninue/core/di/di.dart';
-import 'package:cogninue/features/authentication/data/repos/login_repository.dart';
+import 'package:cogninue/features/authentication/data/repos/auth_repository.dart';
 import 'package:cogninue/features/authentication/presentation/view_models/code_verification_cubit/code_verification_cubit.dart';
 import 'package:cogninue/features/authentication/presentation/views/widgets/confirmation_code_body.dart';
 import 'package:flutter/material.dart';
@@ -14,7 +14,7 @@ class ConfirmationCodeView extends StatelessWidget {
     return Scaffold(
       body: BlocProvider(
         create: (context) => CodeVerificationCubit(
-          serviceLocator.get<LoginRepository>(),
+          serviceLocator.get<AuthRepository>(),
         ),
         child: ConfirmationCodeBody(),
       ),

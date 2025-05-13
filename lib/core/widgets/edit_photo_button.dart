@@ -11,11 +11,15 @@ class EditPhotoButton extends StatefulWidget {
       this.currentImage,
       required this.onPickImage,
       this.onCropImage,
-      required this.onImageSelected});
+      required this.onImageSelected,
+      this.height,
+      this.width});
   final File? currentImage;
   final Future<File?> Function() onPickImage;
   final Future<File?> Function(File imageToCrop)? onCropImage;
   final void Function(File selectedImage) onImageSelected;
+  final double? height;
+  final double? width;
 
   @override
   State<EditPhotoButton> createState() => _EditPhotoButtonState();
@@ -49,8 +53,8 @@ class _EditPhotoButtonState extends State<EditPhotoButton> {
         }
       },
       child: Container(
-        width: 150.r,
-        height: 150.r,
+        width: widget.width ?? 150.r,
+        height: widget.height ?? 150.r,
         decoration: BoxDecoration(
           shape: BoxShape.circle,
           color: ColorName.surfaceContainerPrimary,

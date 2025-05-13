@@ -3,7 +3,7 @@
 // ignore_for_file: type=lint
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
-part of 'login_cubit.dart';
+part of 'auth_cubit.dart';
 
 // **************************************************************************
 // FreezedGenerator
@@ -15,7 +15,7 @@ final _privateConstructorUsedError = UnsupportedError(
     'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#adding-getters-and-methods-to-our-models');
 
 /// @nodoc
-mixin _$LoginState {
+mixin _$AuthState {
   @optionalTypeArgs
   TResult when<TResult extends Object?>({
     required TResult Function() initial,
@@ -81,23 +81,22 @@ mixin _$LoginState {
 }
 
 /// @nodoc
-abstract class $LoginStateCopyWith<$Res> {
-  factory $LoginStateCopyWith(
-          LoginState value, $Res Function(LoginState) then) =
-      _$LoginStateCopyWithImpl<$Res, LoginState>;
+abstract class $AuthStateCopyWith<$Res> {
+  factory $AuthStateCopyWith(AuthState value, $Res Function(AuthState) then) =
+      _$AuthStateCopyWithImpl<$Res, AuthState>;
 }
 
 /// @nodoc
-class _$LoginStateCopyWithImpl<$Res, $Val extends LoginState>
-    implements $LoginStateCopyWith<$Res> {
-  _$LoginStateCopyWithImpl(this._value, this._then);
+class _$AuthStateCopyWithImpl<$Res, $Val extends AuthState>
+    implements $AuthStateCopyWith<$Res> {
+  _$AuthStateCopyWithImpl(this._value, this._then);
 
   // ignore: unused_field
   final $Val _value;
   // ignore: unused_field
   final $Res Function($Val) _then;
 
-  /// Create a copy of LoginState
+  /// Create a copy of AuthState
   /// with the given fields replaced by the non-null parameter values.
 }
 
@@ -110,13 +109,13 @@ abstract class _$$InitialImplCopyWith<$Res> {
 
 /// @nodoc
 class __$$InitialImplCopyWithImpl<$Res>
-    extends _$LoginStateCopyWithImpl<$Res, _$InitialImpl>
+    extends _$AuthStateCopyWithImpl<$Res, _$InitialImpl>
     implements _$$InitialImplCopyWith<$Res> {
   __$$InitialImplCopyWithImpl(
       _$InitialImpl _value, $Res Function(_$InitialImpl) _then)
       : super(_value, _then);
 
-  /// Create a copy of LoginState
+  /// Create a copy of AuthState
   /// with the given fields replaced by the non-null parameter values.
 }
 
@@ -127,7 +126,7 @@ class _$InitialImpl implements _Initial {
 
   @override
   String toString() {
-    return 'LoginState.initial()';
+    return 'AuthState.initial()';
   }
 
   @override
@@ -226,7 +225,7 @@ class _$InitialImpl implements _Initial {
   }
 }
 
-abstract class _Initial implements LoginState {
+abstract class _Initial implements AuthState {
   const factory _Initial() = _$InitialImpl;
 }
 
@@ -239,13 +238,13 @@ abstract class _$$UserAuthenticatedImplCopyWith<$Res> {
 
 /// @nodoc
 class __$$UserAuthenticatedImplCopyWithImpl<$Res>
-    extends _$LoginStateCopyWithImpl<$Res, _$UserAuthenticatedImpl>
+    extends _$AuthStateCopyWithImpl<$Res, _$UserAuthenticatedImpl>
     implements _$$UserAuthenticatedImplCopyWith<$Res> {
   __$$UserAuthenticatedImplCopyWithImpl(_$UserAuthenticatedImpl _value,
       $Res Function(_$UserAuthenticatedImpl) _then)
       : super(_value, _then);
 
-  /// Create a copy of LoginState
+  /// Create a copy of AuthState
   /// with the given fields replaced by the non-null parameter values.
 }
 
@@ -256,7 +255,7 @@ class _$UserAuthenticatedImpl implements UserAuthenticated {
 
   @override
   String toString() {
-    return 'LoginState.userAuthenticated()';
+    return 'AuthState.userAuthenticated()';
   }
 
   @override
@@ -355,7 +354,7 @@ class _$UserAuthenticatedImpl implements UserAuthenticated {
   }
 }
 
-abstract class UserAuthenticated implements LoginState {
+abstract class UserAuthenticated implements AuthState {
   const factory UserAuthenticated() = _$UserAuthenticatedImpl;
 }
 
@@ -368,13 +367,13 @@ abstract class _$$UserUnAuthenticatedImplCopyWith<$Res> {
 
 /// @nodoc
 class __$$UserUnAuthenticatedImplCopyWithImpl<$Res>
-    extends _$LoginStateCopyWithImpl<$Res, _$UserUnAuthenticatedImpl>
+    extends _$AuthStateCopyWithImpl<$Res, _$UserUnAuthenticatedImpl>
     implements _$$UserUnAuthenticatedImplCopyWith<$Res> {
   __$$UserUnAuthenticatedImplCopyWithImpl(_$UserUnAuthenticatedImpl _value,
       $Res Function(_$UserUnAuthenticatedImpl) _then)
       : super(_value, _then);
 
-  /// Create a copy of LoginState
+  /// Create a copy of AuthState
   /// with the given fields replaced by the non-null parameter values.
 }
 
@@ -385,7 +384,7 @@ class _$UserUnAuthenticatedImpl implements UserUnAuthenticated {
 
   @override
   String toString() {
-    return 'LoginState.userUnAuthenticated()';
+    return 'AuthState.userUnAuthenticated()';
   }
 
   @override
@@ -485,7 +484,7 @@ class _$UserUnAuthenticatedImpl implements UserUnAuthenticated {
   }
 }
 
-abstract class UserUnAuthenticated implements LoginState {
+abstract class UserUnAuthenticated implements AuthState {
   const factory UserUnAuthenticated() = _$UserUnAuthenticatedImpl;
 }
 
@@ -500,13 +499,13 @@ abstract class _$$LoginSuccessImplCopyWith<$Res> {
 
 /// @nodoc
 class __$$LoginSuccessImplCopyWithImpl<$Res>
-    extends _$LoginStateCopyWithImpl<$Res, _$LoginSuccessImpl>
+    extends _$AuthStateCopyWithImpl<$Res, _$LoginSuccessImpl>
     implements _$$LoginSuccessImplCopyWith<$Res> {
   __$$LoginSuccessImplCopyWithImpl(
       _$LoginSuccessImpl _value, $Res Function(_$LoginSuccessImpl) _then)
       : super(_value, _then);
 
-  /// Create a copy of LoginState
+  /// Create a copy of AuthState
   /// with the given fields replaced by the non-null parameter values.
   @pragma('vm:prefer-inline')
   @override
@@ -532,7 +531,7 @@ class _$LoginSuccessImpl implements LoginSuccess {
 
   @override
   String toString() {
-    return 'LoginState.loginSucess(parent: $parent)';
+    return 'AuthState.loginSucess(parent: $parent)';
   }
 
   @override
@@ -546,7 +545,7 @@ class _$LoginSuccessImpl implements LoginSuccess {
   @override
   int get hashCode => Object.hash(runtimeType, parent);
 
-  /// Create a copy of LoginState
+  /// Create a copy of AuthState
   /// with the given fields replaced by the non-null parameter values.
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
@@ -641,12 +640,12 @@ class _$LoginSuccessImpl implements LoginSuccess {
   }
 }
 
-abstract class LoginSuccess implements LoginState {
+abstract class LoginSuccess implements AuthState {
   const factory LoginSuccess(final ParentModel parent) = _$LoginSuccessImpl;
 
   ParentModel get parent;
 
-  /// Create a copy of LoginState
+  /// Create a copy of AuthState
   /// with the given fields replaced by the non-null parameter values.
   @JsonKey(includeFromJson: false, includeToJson: false)
   _$$LoginSuccessImplCopyWith<_$LoginSuccessImpl> get copyWith =>
@@ -662,13 +661,13 @@ abstract class _$$LoginLoadingImplCopyWith<$Res> {
 
 /// @nodoc
 class __$$LoginLoadingImplCopyWithImpl<$Res>
-    extends _$LoginStateCopyWithImpl<$Res, _$LoginLoadingImpl>
+    extends _$AuthStateCopyWithImpl<$Res, _$LoginLoadingImpl>
     implements _$$LoginLoadingImplCopyWith<$Res> {
   __$$LoginLoadingImplCopyWithImpl(
       _$LoginLoadingImpl _value, $Res Function(_$LoginLoadingImpl) _then)
       : super(_value, _then);
 
-  /// Create a copy of LoginState
+  /// Create a copy of AuthState
   /// with the given fields replaced by the non-null parameter values.
 }
 
@@ -679,7 +678,7 @@ class _$LoginLoadingImpl implements LoginLoading {
 
   @override
   String toString() {
-    return 'LoginState.loginLoading()';
+    return 'AuthState.loginLoading()';
   }
 
   @override
@@ -778,7 +777,7 @@ class _$LoginLoadingImpl implements LoginLoading {
   }
 }
 
-abstract class LoginLoading implements LoginState {
+abstract class LoginLoading implements AuthState {
   const factory LoginLoading() = _$LoginLoadingImpl;
 }
 
@@ -793,13 +792,13 @@ abstract class _$$LoginFailureImplCopyWith<$Res> {
 
 /// @nodoc
 class __$$LoginFailureImplCopyWithImpl<$Res>
-    extends _$LoginStateCopyWithImpl<$Res, _$LoginFailureImpl>
+    extends _$AuthStateCopyWithImpl<$Res, _$LoginFailureImpl>
     implements _$$LoginFailureImplCopyWith<$Res> {
   __$$LoginFailureImplCopyWithImpl(
       _$LoginFailureImpl _value, $Res Function(_$LoginFailureImpl) _then)
       : super(_value, _then);
 
-  /// Create a copy of LoginState
+  /// Create a copy of AuthState
   /// with the given fields replaced by the non-null parameter values.
   @pragma('vm:prefer-inline')
   @override
@@ -825,7 +824,7 @@ class _$LoginFailureImpl implements LoginFailure {
 
   @override
   String toString() {
-    return 'LoginState.loginFailure(message: $message)';
+    return 'AuthState.loginFailure(message: $message)';
   }
 
   @override
@@ -839,7 +838,7 @@ class _$LoginFailureImpl implements LoginFailure {
   @override
   int get hashCode => Object.hash(runtimeType, message);
 
-  /// Create a copy of LoginState
+  /// Create a copy of AuthState
   /// with the given fields replaced by the non-null parameter values.
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
@@ -934,12 +933,12 @@ class _$LoginFailureImpl implements LoginFailure {
   }
 }
 
-abstract class LoginFailure implements LoginState {
+abstract class LoginFailure implements AuthState {
   const factory LoginFailure(final String message) = _$LoginFailureImpl;
 
   String get message;
 
-  /// Create a copy of LoginState
+  /// Create a copy of AuthState
   /// with the given fields replaced by the non-null parameter values.
   @JsonKey(includeFromJson: false, includeToJson: false)
   _$$LoginFailureImplCopyWith<_$LoginFailureImpl> get copyWith =>

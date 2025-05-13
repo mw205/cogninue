@@ -118,6 +118,7 @@ class AppLocalization extends Translations {
           "phone_verification_info":
               "سوف يرسل لك Cogninue رسالة نصية تحتوي على رمز التحقق.",
           "profile": "الملف الشخصي",
+          "last_name": "اسم العائلة",
         },
         "en": {
           'no_internet_connection': 'No internet connection',
@@ -237,6 +238,7 @@ class AppLocalization extends Translations {
           "phone_verification_info":
               "Cogninue will send you a text with a verification code.",
           "profile": "Profile",
+          "last_name": "Last Name",
         },
       };
 }

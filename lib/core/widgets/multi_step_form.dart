@@ -4,34 +4,37 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:gap/gap.dart';
 
+import 'custom_stepper.dart';
+
 class MultiStepForm extends StatefulWidget {
   const MultiStepForm({
     super.key,
     this.title,
     required this.pageController,
     this.onBackButtonPressed,
-    required this.steps,
-    required this.activeStep,
+    this.steps,
+    this.activeStep,
     this.onStepBackPressed,
     this.animationDuration,
     this.animationCurve,
     this.addPhotoButtonBuilder,
-    this.stepperBuilder,
+    this.hasStepper = true,
     required this.formPages,
-  });
-
+  }) : assert(
+          !hasStepper || (steps != null && activeStep != null),
+          'If hasStepper is true, steps and activeStep must be provided',
+        );
   final String? title;
   final PageController pageController;
-  final int steps;
-  final int activeStep;
+  final int? steps;
+  final int? activeStep;
   final VoidCallback? onBackButtonPressed; // Handles overall back navigation
   final VoidCallback? onStepBackPressed;
   final Duration? animationDuration;
   final Curve? animationCurve;
   final Widget Function(BuildContext context)?
       addPhotoButtonBuilder; // Optional: build your photo button
-  final Widget Function(BuildContext context, int activeStep, int totalSteps)?
-      stepperBuilder;
+  final bool hasStepper;
   final List<Widget> formPages;
 
   @override
@@ -46,10 +49,11 @@ class _MultiStepFormState extends State<MultiStepForm> {
         Padding(
           padding: EdgeInsetsDirectional.only(start: 16.w, bottom: 24.h),
           child: Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               CustomBackButton(
                 onPressed: () {
-                  if (widget.activeStep > 1 &&
+                  if (widget.activeStep! > 1 &&
                       widget.onStepBackPressed != null) {
                     widget.onStepBackPressed!();
                   } else if (widget.onBackButtonPressed != null) {
@@ -61,45 +65,35 @@ class _MultiStepFormState extends State<MultiStepForm> {
                   }
                 },
               ),
-              Spacer(),
-              widget.title != null
-                  ? Text(
-                      widget.title!,
-                      style: AppTextStyles.kBlack18FontW500,
-                    )
-                  : Spacer(),
-              Spacer()
+              Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  widget.title != null
+                      ? Text(
+                          widget.title!,
+                          style: AppTextStyles.kBlack18FontW500,
+                        )
+                      : SizedBox(),
+                  Gap(12.h),
+                  widget.hasStepper
+                      ? CustomStepper(
+                          steps: widget.steps!,
+                          activeSteps: widget.activeStep!,
+                        )
+                      : SizedBox(),
+                ],
+              ),
+              Opacity(
+                opacity: 0,
+                child: IgnorePointer(
+                  child: CustomBackButton(),
+                ),
+              )
             ],
           ),
         ),
         Column(
           children: [
-            if (widget.stepperBuilder != null)
-              widget.stepperBuilder!(context, widget.activeStep, widget.steps)
-            else if (widget.steps > 0)
-              Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: List.generate(
-                  widget.steps,
-                  (index) {
-                    return Container(
-                      margin: const EdgeInsets.symmetric(horizontal: 4),
-                      width: 20,
-                      height: 20,
-                      decoration: BoxDecoration(
-                        color: index < widget.activeStep
-                            ? Colors.blue
-                            : Colors.grey,
-                        shape: BoxShape.circle,
-                      ),
-                      child: Center(
-                          child: Text('${index + 1}',
-                              style: TextStyle(color: Colors.white))),
-                    );
-                  },
-                ),
-              ),
-            Gap(16.h),
             // Add photo button
             if (widget.addPhotoButtonBuilder != null)
               widget.addPhotoButtonBuilder!(context),
@@ -110,9 +104,11 @@ class _MultiStepFormState extends State<MultiStepForm> {
           child: PageView(
             controller: widget.pageController,
             physics: const NeverScrollableScrollPhysics(),
-            children: widget.formPages.map((page) {
-              return page;
-            }).toList(),
+            children: widget.formPages.map(
+              (page) {
+                return page;
+              },
+            ).toList(),
           ),
         ),
       ],

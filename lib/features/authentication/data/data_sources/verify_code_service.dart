@@ -19,15 +19,21 @@ class VerifyCodeService {
         options: DioConfig.parentOptions(),
       ),
       parser: (response) {
-        LocalStorageHelper.saveDataSecurely(
-          AppStrings.kUserVerifiedKey,
-          "true",
-        );
+        if (response.statusCode! >= 200 && response.statusCode! < 300) {
+          LocalStorageHelper.saveDataSecurely(
+            AppStrings.kUserVerifiedKey,
+            "true",
+          );
+        } else {
+          LocalStorageHelper.saveDataSecurely(
+            AppStrings.kUserVerifiedKey,
+            "false",
+          );
+        }
         return ParentModel.fromJson(response.data["data"]);
       },
     );
   }
-
 
   Future<ApiResult<String>> resendCode() async {
     return ApiCallHandler.apiCall<String>(

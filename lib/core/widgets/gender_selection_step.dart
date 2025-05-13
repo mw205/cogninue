@@ -1,34 +1,37 @@
 import 'package:cogninue/core/utils/constants/app_text_styles.dart';
+import 'package:cogninue/features/authentication/presentation/views/widgets/step_title.dart';
 import 'package:cogninue/gen/colors.gen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:gap/gap.dart';
 import 'package:get/get.dart';
 
-import '../../../../../../core/widgets/custom_button.dart';
+import '../../../core/widgets/custom_button.dart';
+import '../models/gender_enum.dart';
 
-class EnterChildGenderStep extends StatefulWidget {
-  const EnterChildGenderStep({super.key});
+class GenderSelectionStep extends StatefulWidget {
+  const GenderSelectionStep(
+      {super.key,
+      required this.onContinue,
+      required this.onGenderSelected,
+      this.title});
+  final VoidCallback onContinue;
+  final void Function(Gender gender) onGenderSelected;
 
+  final String? title;
   @override
-  State<EnterChildGenderStep> createState() => _EnterChildGenderStepState();
+  State<GenderSelectionStep> createState() => _GenderSelectionStepState();
 }
 
-enum Gender { male, female }
-
-class _EnterChildGenderStepState extends State<EnterChildGenderStep> {
+class _GenderSelectionStepState extends State<GenderSelectionStep> {
   Gender? selectedGender;
   bool isButtonEnabled = false;
-
-  @override
-  void initState() {
-    super.initState();
-  }
 
   @override
   Widget build(BuildContext context) {
     return Column(
       children: [
+        widget.title == null ? SizedBox() : StepTitle(title: widget.title!),
         Expanded(
           child: ListView(
             padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 16.h),
@@ -46,10 +49,7 @@ class _EnterChildGenderStepState extends State<EnterChildGenderStep> {
             borderRadius: 21.r,
             title: "continue".tr,
             color: isButtonEnabled ? ColorName.primary : ColorName.neutral80,
-            onTap: isButtonEnabled
-                ? () {
-                  }
-                : null,
+            onTap: isButtonEnabled ? widget.onContinue : null,
           ),
         )
       ],
@@ -64,6 +64,8 @@ class _EnterChildGenderStepState extends State<EnterChildGenderStep> {
           selectedGender = gender;
           isButtonEnabled = true;
         });
+
+        widget.onGenderSelected(gender);
       },
       title: text,
       borderRadius: 20.r,

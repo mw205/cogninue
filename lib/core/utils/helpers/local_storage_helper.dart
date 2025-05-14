@@ -10,8 +10,14 @@ class LocalStorageHelper {
   static Future<void> initLocalStorage() async {
     _storage = const FlutterSecureStorage();
     await Hive.initFlutter();
-    Hive.registerAdapter(ParentModelAdapter());
-    await Hive.openBox(AppStrings.kSettingsBox);
+    if (!Hive.isAdapterRegistered(0)) {
+      Hive.registerAdapter(ParentModelAdapter());
+    }
+
+    if (!Hive.isBoxOpen(AppStrings.kSettingsBox)) {
+      await Hive.openBox(AppStrings.kSettingsBox);
+    }
+
     await Hive.openBox<ParentModel>(AppStrings.kParentBox);
   }
 
@@ -31,9 +37,9 @@ class LocalStorageHelper {
     return Hive.box<T>(boxName).get(key);
   }
 
-  static saveData(
-      {required String boxName, required String key, required value}) {
-    Hive.box(boxName).put(key, value);
+  static saveData<T>(
+      {required String boxName, required String key, required T value}) {
+    Hive.box<T>(boxName).put(key, value);
   }
 
   static deleteData({required String boxName, required String key}) {

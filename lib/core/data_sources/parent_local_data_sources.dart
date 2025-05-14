@@ -12,7 +12,7 @@ abstract class ParentLocalDataSource {
 class ParentLocalDataSourceImpl implements ParentLocalDataSource {
   @override
   Future<void> cacheParent(ParentModel parent) async {
-    LocalStorageHelper.saveData(
+    LocalStorageHelper.saveData<ParentModel>(
       boxName: AppStrings.kParentBox,
       key: AppStrings.kParentDataKey,
       value: parent,

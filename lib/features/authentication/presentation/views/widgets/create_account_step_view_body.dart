@@ -194,9 +194,7 @@ class _CreateAccountStepViewBodyState extends State<CreateAccountStepViewBody> {
                       title: "finish_setup".tr,
                       isLoading: state is UploadMediaLoading ||
                           state is ProfileUpdateLoading,
-                      color: selectedImage != null
-                          ? ColorName.primary
-                          : ColorName.neutral80,
+                      color: ColorName.primary,
                       onTap: () {
                         if (selectedImage != null) {
                           cubit.uploadProfilePhoto(selectedImage!);

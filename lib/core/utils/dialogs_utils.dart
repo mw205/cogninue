@@ -48,7 +48,7 @@ class DialogsUtils {
                 if (imagebytes != null) {
                   Directory tempDir = await getTemporaryDirectory();
                   String path = tempDir.path;
-                  String fileName = "$path${DateTime.now()}.jpg";
+                  String fileName = "$path/${DateTime.timestamp()}.jpg";
                   image = await File(fileName).writeAsBytes(imagebytes);
                   onSetPhoto!(image);
                   Get.back();

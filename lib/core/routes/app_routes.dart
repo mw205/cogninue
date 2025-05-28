@@ -1,3 +1,5 @@
+import 'package:cogninue/core/data_sources/parent_local_data_sources.dart';
+import 'package:cogninue/core/repos/profile_repository.dart';
 import 'package:cogninue/features/authentication/presentation/view_models/create_an_account_cubit/create_an_account_cubit.dart';
 import 'package:cogninue/features/authentication/presentation/view_models/get_started_cubit/get_started_cubit.dart';
 import 'package:cogninue/features/authentication/presentation/views/confirmation_code_view.dart';
@@ -8,6 +10,7 @@ import 'package:cogninue/features/authentication/presentation/views/log_in_view.
 import 'package:cogninue/features/authentication/presentation/views/register_as_child_view.dart';
 import 'package:cogninue/features/authentication/presentation/views/scanner_view.dart';
 import 'package:cogninue/features/child/presentation/views/child_details_view.dart';
+import 'package:cogninue/features/home/presentation/view_models/cubit/home_cubit.dart';
 import 'package:cogninue/features/home/presentation/views/child_home_view.dart';
 import 'package:cogninue/features/home/presentation/views/home_view.dart';
 import 'package:cogninue/features/language/presentation/views/select_language_view.dart';
@@ -69,7 +72,13 @@ class AppRoutes {
     ),
     GetPage(
       name: LayoutView.id,
-      page: () => const LayoutView(),
+      page: () => BlocProvider(
+        create: (context) => HomeCubit(
+          serviceLocator.get<ParentLocalDataSource>(),
+          serviceLocator.get<ProfileRepository>(),
+        )..fetchParentData(),
+        child: const LayoutView(),
+      ),
     ),
     GetPage(
       name: ChildDetailsView.id,

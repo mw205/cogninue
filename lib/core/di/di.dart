@@ -61,7 +61,7 @@ void initServiceLocators() {
   serviceLocator.registerLazySingleton<LoginAsChildService>(
     () => LoginAsChildService(DioConfig.instance.dio),
   );
-   // Register CreateAnAccountCubit as a singleton to share its state across views
+  // Register CreateAnAccountCubit as a singleton to share its state across views
   serviceLocator.registerLazySingleton<CreateAnAccountCubit>(
     () => CreateAnAccountCubit(
       serviceLocator.get<AuthRepository>(),

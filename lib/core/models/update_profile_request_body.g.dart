@@ -15,7 +15,7 @@ UpdateProfileRequestBody _$UpdateProfileRequestBodyFromJson(
       gender: json['gender'] as String,
       birthdate: json['birthdate'] as String,
       password: json['password'] as String,
-      passwordConfirmation: json['passwordConfirmation'] as String,
+      passwordConfirmation: json['password_confirmation'] as String,
     );
 
 Map<String, dynamic> _$UpdateProfileRequestBodyToJson(
@@ -27,5 +27,5 @@ Map<String, dynamic> _$UpdateProfileRequestBodyToJson(
       'gender': instance.gender,
       'birthdate': instance.birthdate,
       'password': instance.password,
-      'passwordConfirmation': instance.passwordConfirmation,
+      'password_confirmation': instance.passwordConfirmation,
     };

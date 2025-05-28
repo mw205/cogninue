@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:cogninue/core/utils/constants/app_text_styles.dart';
 import 'package:cogninue/core/widgets/custom_app_bar.dart';
 import 'package:cogninue/core/widgets/custom_button.dart';
@@ -13,6 +15,8 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:gap/gap.dart';
 import 'package:get/get.dart';
 
+import '../create_account_steps_view.dart';
+
 class ConfirmationCodeBody extends StatefulWidget {
   const ConfirmationCodeBody({super.key});
 
@@ -25,21 +29,25 @@ class ConfirmationCodeBodyState extends State<ConfirmationCodeBody> {
   bool isOtpFilled = false;
   bool? activateResendCode;
   late List<TextEditingController> _controllers;
+  Timer? _resendCodeTimer;
   @override
   void initState() {
     super.initState();
-    _controllers = [];
     setTimerToActivateResendCode();
+    _controllers = [];
   }
 
   void setTimerToActivateResendCode() {
     setState(() {
       activateResendCode = false;
     });
-    Future.delayed(Duration(seconds: 60), () {
-      setState(() {
-        activateResendCode = true;
-      });
+    _resendCodeTimer?.cancel();
+    _resendCodeTimer = Timer(Duration(seconds: 60), () {
+      if (mounted) {
+        setState(() {
+          activateResendCode = true;
+        });
+      }
     });
   }
 
@@ -61,6 +69,7 @@ class ConfirmationCodeBodyState extends State<ConfirmationCodeBody> {
 
   @override
   void dispose() {
+    _resendCodeTimer?.cancel();
     super.dispose();
   }
 
@@ -147,7 +156,11 @@ class ConfirmationCodeBodyState extends State<ConfirmationCodeBody> {
           child: BlocConsumer<CodeVerificationCubit, CodeVerificationState>(
             listener: (context, state) {
               if (state is CodeVerificationSuccess) {
-                Get.offAll(LayoutView.id);
+                if (state.parent.completedProfile == false) {
+                  Get.offAllNamed(CreateAccountStepsView.id);
+                } else {
+                  Get.offAllNamed(LayoutView.id);
+                }
               } else if (state is CodeVerificationFailure) {
                 Get.snackbar("error".tr, state.errorMessage);
               }

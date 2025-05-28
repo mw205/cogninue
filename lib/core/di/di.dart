@@ -13,6 +13,7 @@ import "package:get_it/get_it.dart";
 
 import "../../features/authentication/data/data_sources/login_as_child_service.dart";
 import "../../features/authentication/data/repos/auth_repository.dart";
+import "../../features/authentication/presentation/view_models/create_an_account_cubit/create_an_account_cubit.dart";
 
 late GetIt serviceLocator;
 void initServiceLocators() {
@@ -29,6 +30,9 @@ void initServiceLocators() {
   );
   serviceLocator.registerLazySingleton<MediaService>(
     () => MediaService(DioConfig.instance.dio),
+  );
+  serviceLocator.registerLazySingleton<ProfileService>(
+    () => ProfileService(DioConfig.instance.dio),
   );
 
   serviceLocator.registerLazySingleton<MediaRepository>(
@@ -56,5 +60,13 @@ void initServiceLocators() {
   );
   serviceLocator.registerLazySingleton<LoginAsChildService>(
     () => LoginAsChildService(DioConfig.instance.dio),
+  );
+  // Register CreateAnAccountCubit as a singleton to share its state across views
+  serviceLocator.registerLazySingleton<CreateAnAccountCubit>(
+    () => CreateAnAccountCubit(
+      serviceLocator.get<AuthRepository>(),
+      serviceLocator.get<MediaRepository>(),
+      serviceLocator.get<ProfileRepository>(),
+    ),
   );
 }

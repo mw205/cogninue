@@ -14,7 +14,7 @@ class ProfileService {
       UpdateProfileRequestBody requestBody) async {
     return ApiCallHandler.apiCall(
       call: () {
-        return _dio.post(AppStrings.kProfileEndPoint,
+        return _dio.put(AppStrings.kProfileEndPoint,
             data: requestBody.toJson(), options: DioConfig.parentOptions());
       },
       parser: (response) {

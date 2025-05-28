@@ -2,23 +2,31 @@ import 'dart:io';
 
 import 'package:cogninue/core/models/gender_enum.dart';
 import 'package:cogninue/core/models/update_profile_request_body.dart';
+import 'package:cogninue/core/utils/helpers/date_time_helper.dart';
 import 'package:cogninue/core/widgets/add_photo_step.dart';
 import 'package:cogninue/core/widgets/enter_age_step.dart';
 import 'package:cogninue/core/widgets/gender_selection_step.dart';
+import 'package:cogninue/features/authentication/presentation/view_models/create_an_account_cubit/create_an_account_cubit.dart';
+import 'package:cogninue/features/layout/presentation/views/layout_view.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:gap/gap.dart';
 import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
 
-import '../../../../../core/widgets/multi_step_form.dart';
+import '../../../../../core/widgets/custom_button.dart';
 import '../../../../../core/widgets/enter_name_step.dart';
+import '../../../../../core/widgets/multi_step_form.dart';
+import '../../../../../gen/colors.gen.dart';
 
 class CreateAccountStepViewBody extends StatefulWidget {
   const CreateAccountStepViewBody({
     super.key,
+    required this.email,
   });
+  final String email;
 
   @override
   State<CreateAccountStepViewBody> createState() =>
@@ -26,6 +34,7 @@ class CreateAccountStepViewBody extends StatefulWidget {
 }
 
 class _CreateAccountStepViewBodyState extends State<CreateAccountStepViewBody> {
+  late CreateAnAccountCubit cubit;
   int steps = 5;
   int activeStep = 1;
   late TextEditingController firstNameController;
@@ -37,16 +46,29 @@ class _CreateAccountStepViewBodyState extends State<CreateAccountStepViewBody> {
   File? photoToCrop;
   File? selectedImage;
   DateTime? selectedDateTime;
-
+  String emailFromPreviousStep = "";
   UpdateProfileRequestBody? requestBody;
+
+  String? avatarToken;
+  bool isButtonEnabled = false;
   @override
   void initState() {
+    cubit = context.read<CreateAnAccountCubit>();
     firstNameController = TextEditingController();
     lastNameController = TextEditingController();
     ageController = TextEditingController();
     passwordController = TextEditingController();
     pageController = PageController(initialPage: activeStep - 1);
+    emailFromPreviousStep = widget.email;
 
+    pageController.addListener(() {
+      if (pageController.page?.round() != null &&
+          (pageController.page!.round() + 1) != activeStep) {
+        setState(() {
+          activeStep = pageController.page!.round() + 1;
+        });
+      }
+    });
     super.initState();
   }
 
@@ -72,9 +94,9 @@ class _CreateAccountStepViewBodyState extends State<CreateAccountStepViewBody> {
   }
 
   void setSelectedImage(File image) {
-    selectedImage = image;
     setState(() {
-      // photo = selectedImage!;
+      selectedImage = image;
+      isButtonEnabled = true;
     });
   }
 
@@ -127,9 +149,7 @@ class _CreateAccountStepViewBodyState extends State<CreateAccountStepViewBody> {
                   ),
               AddPhotoStep(
                 title: "add_your_photo".tr,
-                onImageSelected: (selectedImage) {
-                  this.selectedImage = selectedImage;
-                },
+                onImageSelected: setSelectedImage,
                 image: selectedImage,
               ).animate().fadeIn(
                     duration: Duration(milliseconds: 500),
@@ -138,6 +158,53 @@ class _CreateAccountStepViewBodyState extends State<CreateAccountStepViewBody> {
             ],
           ),
         ),
+        activeStep == 4
+            ? Padding(
+                padding: EdgeInsets.all(16.h),
+                child: BlocConsumer<CreateAnAccountCubit, CreateAnAccountState>(
+                  listener: (context, state) {
+                    if (state is UploadMediaFailure) {
+                      Get.snackbar("error".tr, state.message);
+                    }
+                    if (state is ProfileUpdateFailure) {
+                      Get.snackbar("error".tr, state.errorMessage);
+                    }
+                    if (state is UploadMediaSucess) {
+                      requestBody = UpdateProfileRequestBody(
+                        name:
+                            "${firstNameController.text} ${lastNameController.text}",
+                        email: emailFromPreviousStep,
+                        avatar: state.mediaModel.token!,
+                        gender: selectedGender!.name,
+                        birthdate: selectedDateTime!.format('Y-m-d'),
+                        password: passwordController.text,
+                        passwordConfirmation: passwordController.text,
+                      );
+                      cubit.updateProfile(requestBody!);
+                    }
+
+                    if (state is ProfileUpdateSuccess) {
+                      Get.offAllNamed(LayoutView.id);
+                    }
+                  },
+                  builder: (context, state) {
+                    return CustomButton(
+                      enabeled: true,
+                      borderRadius: 21.r,
+                      title: "finish_setup".tr,
+                      isLoading: state is UploadMediaLoading ||
+                          state is ProfileUpdateLoading,
+                      color: ColorName.primary,
+                      onTap: () {
+                        if (selectedImage != null) {
+                          cubit.uploadProfilePhoto(selectedImage!);
+                        }
+                      },
+                    );
+                  },
+                ),
+              )
+            : SizedBox()
       ],
     );
   }

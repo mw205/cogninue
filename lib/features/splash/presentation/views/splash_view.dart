@@ -55,7 +55,7 @@ class _SplashViewState extends State<SplashView> {
       if (isVerified) {
         Get.offNamed(LayoutView.id);
       } else {
-        Get.offNamed(LayoutView.id);
+        Get.offNamed(GetStartedView.id);
       }
     }
   }

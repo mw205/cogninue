@@ -23,9 +23,9 @@ class ChildInfoSection extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Text(
-                child.name,
+                child.name ?? '',
                 style: AppTextStyles.kBlack24FontW600.copyWith(
-                  fontFamily: Helpers.textIsArabic(text: child.name)
+                  fontFamily: Helpers.textIsArabic(text: child.name ?? '')
                       ? AppTextStyles.arabicFontFamily
                       : AppTextStyles.englishFontFamily,
                 ),

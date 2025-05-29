@@ -9,7 +9,7 @@ part of 'child_model.dart';
 ChildModel _$ChildModelFromJson(Map<String, dynamic> json) => ChildModel(
       id: (json['id'] as num?)?.toInt(),
       name: json['name'] as String?,
-      bio: json['bio'],
+      bio: json['bio'] as String?,
       username: json['username'] as String?,
       gender: json['gender'] as String?,
       genderLocaled: json['gender_localed'] as String?,
@@ -30,10 +30,6 @@ Map<String, dynamic> _$ChildModelToJson(ChildModel instance) =>
       'id': instance.id,
       'name': instance.name,
       'bio': instance.bio,
-      'username': instance.username,
-      'gender': instance.gender,
-      'gender_localed': instance.genderLocaled,
-      'birthdate': instance.birthdate?.toIso8601String(),
       'age': instance.age,
       'image': instance.image,
       'type': instance.type,
@@ -41,4 +37,8 @@ Map<String, dynamic> _$ChildModelToJson(ChildModel instance) =>
       'last_activity_at': instance.lastActivityAt,
       'created_at': instance.createdAt,
       'created_at_formatted': instance.createdAtFormatted,
+      'username': instance.username,
+      'gender': instance.gender,
+      'gender_localed': instance.genderLocaled,
+      'birthdate': instance.birthdate?.toIso8601String(),
     };

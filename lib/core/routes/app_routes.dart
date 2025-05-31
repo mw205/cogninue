@@ -93,9 +93,9 @@ class AppRoutes {
     ),
     GetPage(
       name: ChildDetailsView.id,
-      arguments: ["child"],
+      arguments: ["childId"],
       page: () => ChildDetailsView(
-        child: Get.arguments["child"],
+        childId: Get.arguments["childId"],
       ),
     ),
     GetPage(

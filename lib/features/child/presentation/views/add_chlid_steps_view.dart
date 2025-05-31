@@ -5,7 +5,7 @@ import 'package:cogninue/core/utils/helpers/date_time_helper.dart';
 import 'package:cogninue/core/widgets/enter_age_step.dart';
 import 'package:cogninue/core/widgets/enter_name_step.dart';
 import 'package:cogninue/core/widgets/multi_step_form.dart';
-import 'package:cogninue/features/child/data/models/add_child_request_body.dart';
+import 'package:cogninue/features/child/data/models/child_data_request_body.dart';
 import 'package:cogninue/features/child/presentation/views/widgets/enter_password_and_username_step.dart';
 import 'package:cogninue/features/child/presentation/views/widgets/enter_serial_number_step.dart';
 import 'package:cogninue/gen/colors.gen.dart';
@@ -201,7 +201,7 @@ class _AddChildStepsViewState extends State<AddChildStepsView> {
                       duration: Duration(milliseconds: 500),
                       curve: Curves.easeIn,
                     ),
-                EnterPasswordAndPasswordStep(
+                EnterPasswordAndUsernameStep(
                   onContinue: () {
                     increaseStep();
                   },
@@ -234,7 +234,7 @@ class _AddChildStepsViewState extends State<AddChildStepsView> {
                 EnterAgeStep(
                   onContinue: () {
                     if (selectedImage != null) {}
-                    AddChildRequestBody requestBody = AddChildRequestBody(
+                    ChildDataRequestBody requestBody = ChildDataRequestBody(
                       name:
                           "${firstNameController.text} ${lastNameController.text}",
                       username: userNameController.text,

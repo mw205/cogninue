@@ -1,13 +1,14 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:cogninue/core/utils/constants/app_text_styles.dart';
 import 'package:cogninue/core/utils/helpers/helpers.dart';
-import 'package:cogninue/features/child/presentation/views/child_details_view.dart';
-import 'package:cogninue/features/home/data/models/child_entity.dart';
 import 'package:cogninue/gen/colors.gen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:gap/gap.dart';
 import 'package:get/get.dart';
+
+import '../../../../child/presentation/views/child_details_view.dart';
+import '../../../data/models/child_entity.dart';
 
 class ChildCard extends StatelessWidget {
   const ChildCard({
@@ -22,7 +23,7 @@ class ChildCard extends StatelessWidget {
         Get.toNamed(
           ChildDetailsView.id,
           arguments: {
-            'child': child,
+            'childId': child.id!.toString(),
           },
         );
       },
@@ -36,27 +37,25 @@ class ChildCard extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Hero(
-              tag: child.image!,
-              child: Container(
-                width: double.infinity,
-                height: 180.h,
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(16.r),
-                ),
-                child: ClipRRect(
-                  borderRadius: BorderRadius.circular(16.r),
-                  child: CachedNetworkImage(
-                    imageUrl: child.image!,
-                    fit: BoxFit.cover,
-                    placeholder: (context, url) =>
-                        const Center(child: CircularProgressIndicator()),
-                    errorWidget: (context, url, error) =>
-                        const Center(child: Icon(Icons.error)),
-                  ),
+            Container(
+              width: double.infinity,
+              height: 180.h,
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(16.r),
+              ),
+              child: ClipRRect(
+                borderRadius: BorderRadius.circular(16.r),
+                child: CachedNetworkImage(
+                  imageUrl: child.image!,
+                  fit: BoxFit.cover,
+                  placeholder: (context, url) =>
+                      const Center(child: CircularProgressIndicator()),
+                  errorWidget: (context, url, error) =>
+                      const Center(child: Icon(Icons.error)),
                 ),
               ),
             ),
+            Gap(9.h),
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [

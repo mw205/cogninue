@@ -45,10 +45,9 @@ class ChildInfoSection extends StatelessWidget {
             bottom: 16.h,
           ),
           child: Align(
-            alignment: AlignmentDirectional.centerStart,
+            alignment: AlignmentDirectional.center,
             child: Text(
-              "Ali, who is 5 years old at Mansoura Primary School, is good at science and loves apples"
-                  .tr,
+              child.bio ?? "",
               style: AppTextStyles.kTextSecondary16FontW500,
             ),
           ),

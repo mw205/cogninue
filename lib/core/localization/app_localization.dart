@@ -122,7 +122,9 @@ class AppLocalization extends Translations {
           "logout": "تسجيل الخروج",
           "no_children_added": "لم يتم إضافة أطفال بعد",
           "start_adding_first_child":
-              "ابدأ بإضافة طفلك الأول لبدء متابعة التقدم والأنشطة."
+              "ابدأ بإضافة طفلك الأول لبدء متابعة التقدم والأنشطة.",
+          "edit_child": "تعديل معلومات الطفل",
+          "delete_child": "مسح الطفل"
         },
         "en": {
           'no_internet_connection': 'No internet connection',
@@ -247,6 +249,8 @@ class AppLocalization extends Translations {
           "no_children_added": "No Children Added Yet",
           "start_adding_first_child":
               "Start by adding your first child to begin tracking progress and activities.",
+          "edit_child": "Edit Child",
+          "delete_child": "Delete Child"
         },
       };
 }

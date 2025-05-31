@@ -1,3 +1,4 @@
+import "package:cogninue/core/data_sources/children_local_data_source.dart";
 import "package:cogninue/core/data_sources/parent_local_data_sources.dart";
 import "package:cogninue/core/network/dio_config.dart";
 import "package:cogninue/core/repos/media_repository.dart";
@@ -9,11 +10,15 @@ import "package:cogninue/features/authentication/data/data_sources/verify_code_s
 import "package:cogninue/features/authentication/data/repos/auth_repository_impl.dart";
 import "package:cogninue/features/authentication/data/repos/register_child_repository.dart";
 import "package:cogninue/features/authentication/data/repos/register_child_repository_impl.dart";
+import "package:cogninue/features/home/data/data_sources/children_list_remote_data_source.dart";
+import "package:cogninue/features/home/data/repos/children_list_repo.dart";
 import "package:get_it/get_it.dart";
 
 import "../../features/authentication/data/data_sources/login_as_child_service.dart";
 import "../../features/authentication/data/repos/auth_repository.dart";
 import "../../features/authentication/presentation/view_models/create_an_account_cubit/create_an_account_cubit.dart";
+import "../../features/child/data/child_remote_data_source.dart";
+import "../../features/child/data/repos/child_repository.dart";
 
 late GetIt serviceLocator;
 void initServiceLocators() {
@@ -67,6 +72,27 @@ void initServiceLocators() {
       serviceLocator.get<AuthRepository>(),
       serviceLocator.get<MediaRepository>(),
       serviceLocator.get<ProfileRepository>(),
+    ),
+  );
+  serviceLocator.registerLazySingleton<ChildrenListRemoteDataSource>(
+    () => ChildrenListRemoteDataSource(DioConfig.instance.dio),
+  );
+  serviceLocator.registerLazySingleton<ChildrenLocalDataSource>(
+    () => ChildrenLocalDataSourceImpl(),
+  );
+  serviceLocator.registerLazySingleton<ChildrenListRepo>(
+    () => ChildrenListRepoImpl(
+      serviceLocator.get<ChildrenListRemoteDataSource>(),
+      serviceLocator.get<ChildrenLocalDataSource>(),
+    ),
+  );
+
+  serviceLocator.registerLazySingleton<ChildRemoteDataSource>(
+      () => ChildRemoteDataSource(DioConfig.instance.dio));
+  serviceLocator.registerLazySingleton<ChildRepository>(
+    () => ChildRepositoryImpl(
+      serviceLocator.get<ChildRemoteDataSource>(),
+      serviceLocator.get<ChildrenLocalDataSource>(),
     ),
   );
 }

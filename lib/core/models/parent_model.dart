@@ -2,10 +2,12 @@ import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 import 'package:json_annotation/json_annotation.dart';
 
+import '../utils/constants/constants.dart';
+
 part 'parent_model.g.dart';
 
 @JsonSerializable()
-@HiveType(typeId: 13) // Unique typeId
+@HiveType(typeId: kParentBoxTypeId) // Unique typeId
 class ParentModel extends HiveObject {
   @HiveField(0)
   final int? id;

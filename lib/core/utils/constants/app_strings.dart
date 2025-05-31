@@ -5,6 +5,7 @@ class AppStrings {
   //---hive box names
   static const kSettingsBox = 'Settings';
   static String kParentBox = "Parent";
+  static String kChildrenBox = "Children";
 
   //--endpoints--
   static const kParentEndPoint = 'parent';
@@ -18,7 +19,7 @@ class AppStrings {
   static const kProfileEndPoint = 'profile';
   static const kDeleteEndPoint = 'delete';
   static const kPermanentEndPoint = 'permanent';
-
+  static const kChildrenEndPoint = "children";
   //--keys--
   static const kParentTokenKey = 'parent_access_token';
   static const kChildTokenKey = 'child_access_token';

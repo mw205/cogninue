@@ -58,14 +58,14 @@ class _ChlidDetailsViewBodyState extends State<ChlidDetailsViewBody> {
               children: [
                 Hero(
                   transitionOnUserGestures: true,
-                  tag: widget.child.imageUrl,
+                  tag: widget.child.image ?? '',
                   child: Container(
                     height: 400.h,
                     width: double.maxFinite,
                     decoration: BoxDecoration(
                       image: DecorationImage(
                         fit: BoxFit.cover,
-                        image: AssetImage(widget.child.imageUrl),
+                        image: AssetImage(widget.child.image!),
                       ),
                     ),
                   ),
@@ -85,7 +85,7 @@ class _ChlidDetailsViewBodyState extends State<ChlidDetailsViewBody> {
                           icon: Assets.images.deleteFill.svg(),
                           title: "delete_child".tr,
                           onTap: () {
-                            detailsCubit.deleteChild(1);
+                            detailsCubit.deleteChild(widget.child.id!);
                           },
                         ),
                       ],

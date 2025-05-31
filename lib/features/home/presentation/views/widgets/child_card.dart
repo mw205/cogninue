@@ -37,7 +37,7 @@ class ChildCard extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             Hero(
-              tag: child.imageUrl,
+              tag: child.image!,
               child: Container(
                 width: double.infinity,
                 height: 180.h,
@@ -45,7 +45,7 @@ class ChildCard extends StatelessWidget {
                   borderRadius: BorderRadius.circular(16.r),
                   image: DecorationImage(
                     fit: BoxFit.cover,
-                    image: AssetImage(child.imageUrl),
+                    image: AssetImage(child.image!),
                   ),
                 ),
               ),
@@ -54,9 +54,9 @@ class ChildCard extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 Text(
-                  child.name,
+                  child.name!,
                   style: AppTextStyles.kBlack24FontW600.copyWith(
-                    fontFamily: Helpers.textIsArabic(text: child.name)
+                    fontFamily: Helpers.textIsArabic(text: child.name!)
                         ? AppTextStyles.arabicFontFamily
                         : AppTextStyles.englishFontFamily,
                   ),
@@ -79,7 +79,7 @@ class ChildCard extends StatelessWidget {
                     ),
                     Gap(23.w),
                     Text(
-                      child.status,
+                      "child.status",
                       style: AppTextStyles.kBlack16FontW600,
                     ),
                   ],
@@ -92,7 +92,7 @@ class ChildCard extends StatelessWidget {
                     ),
                     Gap(23.w),
                     Text(
-                      child.mood,
+                      "child.mood",
                       style: AppTextStyles.kBlack16FontW600,
                     ),
                   ],
@@ -104,7 +104,7 @@ class ChildCard extends StatelessWidget {
               width: double.infinity,
               height: 60.h,
               child: CustomLineChart(
-                data: child.moodHistory,
+                data: [1, 2, 3, 2, 3, 1, 2, 3],
               ),
             ),
           ],

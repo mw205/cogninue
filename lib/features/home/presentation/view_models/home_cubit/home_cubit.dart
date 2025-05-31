@@ -51,4 +51,10 @@ class HomeCubit extends Cubit<HomeState> {
           "Failed to fetch parent data: ${e.toString()}"));
     }
   }
+
+  void fetchChildrenList() {
+    // emit(childrenListLoading)
+    // emit(childrenListSuccess)
+    // emit(childrenListFailure)
+  }
 }

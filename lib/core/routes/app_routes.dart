@@ -10,7 +10,8 @@ import 'package:cogninue/features/authentication/presentation/views/log_in_view.
 import 'package:cogninue/features/authentication/presentation/views/register_as_child_view.dart';
 import 'package:cogninue/features/authentication/presentation/views/scanner_view.dart';
 import 'package:cogninue/features/child/presentation/views/child_details_view.dart';
-import 'package:cogninue/features/home/presentation/view_models/cubit/home_cubit.dart';
+import 'package:cogninue/features/home/presentation/view_models/children_list_cubit/children_list_cubit.dart';
+import 'package:cogninue/features/home/presentation/view_models/home_cubit/home_cubit.dart';
 import 'package:cogninue/features/home/presentation/views/child_home_view.dart';
 import 'package:cogninue/features/home/presentation/views/home_view.dart';
 import 'package:cogninue/features/language/presentation/views/select_language_view.dart';
@@ -23,6 +24,7 @@ import 'package:cogninue/features/profile/presentation/views/edit_profile_view.d
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:get/get.dart';
 
+import '../../features/home/data/repos/children_list_repo.dart';
 import '../../features/payment/presentation/views/purchasing_view.dart';
 import '../../features/splash/presentation/views/splash_view.dart';
 import '../di/di.dart';
@@ -72,11 +74,20 @@ class AppRoutes {
     ),
     GetPage(
       name: LayoutView.id,
-      page: () => BlocProvider(
-        create: (context) => HomeCubit(
-          serviceLocator.get<ParentLocalDataSource>(),
-          serviceLocator.get<ProfileRepository>(),
-        )..fetchParentData(),
+      page: () => MultiBlocProvider(
+        providers: [
+          BlocProvider(
+            create: (context) => HomeCubit(
+              serviceLocator.get<ParentLocalDataSource>(),
+              serviceLocator.get<ProfileRepository>(),
+            )..fetchParentData(),
+          ),
+          BlocProvider(
+            create: (context) => ChildrenListCubit(
+              serviceLocator.get<ChildrenListRepo>(),
+            )..fetchChildrenList(),
+          ),
+        ],
         child: const LayoutView(),
       ),
     ),

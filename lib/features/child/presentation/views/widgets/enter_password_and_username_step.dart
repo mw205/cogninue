@@ -5,13 +5,18 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:gap/gap.dart';
 import 'package:get/get.dart';
 
+import '../../../../../core/widgets/custom_button.dart';
+
 class EnterPasswordAndPasswordStep extends StatefulWidget {
-  const EnterPasswordAndPasswordStep(
-      {super.key,
-      required this.userNameController,
-      required this.passwordController});
+  const EnterPasswordAndPasswordStep({
+    super.key,
+    required this.userNameController,
+    required this.passwordController,
+    required this.onContinue,
+  });
   final TextEditingController userNameController;
   final TextEditingController passwordController;
+  final VoidCallback onContinue;
   @override
   State<EnterPasswordAndPasswordStep> createState() =>
       _EnterPasswordAndPasswordStepState();
@@ -85,17 +90,15 @@ class _EnterPasswordAndPasswordStepState
             ],
           ),
         ),
-        // Padding(
-        //   padding: EdgeInsets.all(16.w),
-        //   child: CustomButton(
-        //     enabeled: isButtonEnabled,
-        //     borderRadius: 21.r,
-        //     title: "continue".tr,
-        //     onTap: () {
-        //       widget.increaseStep();
-        //     },
-        //   ),
-        // ),
+        Padding(
+          padding: EdgeInsets.all(16.w),
+          child: CustomButton(
+            enabeled: isButtonEnabled,
+            borderRadius: 21.r,
+            title: "continue".tr,
+            onTap: widget.onContinue,
+          ),
+        ),
       ],
     );
   }

@@ -1,50 +1,34 @@
 import 'package:json_annotation/json_annotation.dart';
 
+import '../../features/home/data/models/child_entity.dart';
+
 part 'child_model.g.dart';
 
 @JsonSerializable()
-class ChildModel {
+class ChildModel extends ChildEntity {
   ChildModel({
-    required this.id,
-    required this.name,
-    required this.bio,
+    required super.id,
+    required super.name,
+    required super.bio,
     required this.username,
     required this.gender,
     required this.genderLocaled,
     required this.birthdate,
-    required this.age,
-    required this.image,
-    required this.type,
-    required this.typeLocaled,
-    required this.lastActivityAt,
-    required this.createdAt,
-    required this.createdAtFormatted,
+    required super.age,
+    required super.image,
+    required super.type,
+    required super.typeLocaled,
+    required super.lastActivityAt,
+    required super.createdAt,
+    required super.createdAtFormatted,
   });
 
-  final int? id;
-  final String? name;
-  final dynamic bio;
   final String? username;
   final String? gender;
 
   @JsonKey(name: 'gender_localed')
   final String? genderLocaled;
   final DateTime? birthdate;
-  final int? age;
-  final String? image;
-  final String? type;
-
-  @JsonKey(name: 'type_localed')
-  final String? typeLocaled;
-
-  @JsonKey(name: 'last_activity_at')
-  final dynamic lastActivityAt;
-
-  @JsonKey(name: 'created_at')
-  final String? createdAt;
-
-  @JsonKey(name: 'created_at_formatted')
-  final String? createdAtFormatted;
 
   ChildModel copyWith({
     int? id,

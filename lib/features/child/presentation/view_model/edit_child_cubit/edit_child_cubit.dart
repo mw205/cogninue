@@ -27,10 +27,11 @@ class EditChildCubit extends Cubit<EditChildState> {
   File? selectedImage;
 
   void _initFields(ChildEntity child) {
-    firstNameController = TextEditingController(text: child.name.split(' ')[0]);
-    lastNameController = TextEditingController(text: child.name.split(' ')[1]);
+    firstNameController =
+        TextEditingController(text: child.name!.split(' ')[0]);
+    lastNameController = TextEditingController(text: child.name!.split(' ')[1]);
     birthDate = DateTime.now();
-    photo = File(child.imageUrl);
+    photo = File(child.image!);
     gender = "male";
   }
 

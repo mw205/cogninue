@@ -1,3 +1,4 @@
+import 'package:cogninue/features/home/data/models/child_entity.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 
@@ -10,15 +11,15 @@ class LocalStorageHelper {
   static Future<void> initLocalStorage() async {
     _storage = const FlutterSecureStorage();
     await Hive.initFlutter();
-    if (!Hive.isAdapterRegistered(0)) {
-      Hive.registerAdapter(ParentModelAdapter());
-    }
+    Hive.registerAdapter(ParentModelAdapter());
+    Hive.registerAdapter(ChildEntityAdapter());
 
     if (!Hive.isBoxOpen(AppStrings.kSettingsBox)) {
       await Hive.openBox(AppStrings.kSettingsBox);
     }
 
     await Hive.openBox<ParentModel>(AppStrings.kParentBox);
+    await Hive.openBox<ChildEntity>(AppStrings.kChildrenBox);
   }
 
   static void saveDataSecurely(String key, String value) {
@@ -42,8 +43,8 @@ class LocalStorageHelper {
     Hive.box<T>(boxName).put(key, value);
   }
 
-  static deleteData({required String boxName, required String key}) {
-    Hive.box(boxName).delete(key);
+  static deleteData<T>({required String boxName, required String key}) {
+    Hive.box<T>(boxName).delete(key);
   }
 
   static getAllData({required String boxName}) {
@@ -78,5 +79,25 @@ class LocalStorageHelper {
   static void deleteAllTokens() {
     LocalStorageHelper.deleteDataSecurely(AppStrings.kParentTokenKey);
     LocalStorageHelper.deleteDataSecurely(AppStrings.kChildTokenKey);
+  }
+
+  static void writeChildrenList(List<ChildEntity> childrenList) {
+    for (var child in childrenList) {
+      Hive.box<ChildEntity>(AppStrings.kChildrenBox).put(child.id, child);
+    }
+  }
+
+  static List<ChildEntity> readChildrenList() {
+    return Hive.box<ChildEntity>(AppStrings.kChildrenBox).values.toList();
+  }
+
+  static void saveChild(ChildEntity child) {
+    Hive.box<ChildEntity>(AppStrings.kChildrenBox).add(child);
+  }
+
+  static void deleteChildrenList() {
+    for (var child in Hive.box<ChildEntity>(AppStrings.kChildrenBox).values) {
+      Hive.box<ChildEntity>(AppStrings.kChildrenBox).delete(child.id);
+    }
   }
 }

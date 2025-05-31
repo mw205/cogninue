@@ -107,6 +107,12 @@ class AppTextStyles {
     fontWeight: FontWeight.w500,
     fontFamily: getFontFamily(),
   );
+  static TextStyle kBlack16FontW400 = TextStyle(
+    color: Colors.black,
+    fontSize: 16.sp,
+    fontWeight: FontWeight.w400,
+    fontFamily: getFontFamily(),
+  );
   static TextStyle kBlack18FontW500 = TextStyle(
     color: Colors.black,
     fontSize: 18.sp,

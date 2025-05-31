@@ -119,6 +119,10 @@ class AppLocalization extends Translations {
               "سوف يرسل لك Cogninue رسالة نصية تحتوي على رمز التحقق.",
           "profile": "الملف الشخصي",
           "last_name": "اسم العائلة",
+          "logout": "تسجيل الخروج",
+          "no_children_added": "لم يتم إضافة أطفال بعد",
+          "start_adding_first_child":
+              "ابدأ بإضافة طفلك الأول لبدء متابعة التقدم والأنشطة."
         },
         "en": {
           'no_internet_connection': 'No internet connection',
@@ -239,6 +243,10 @@ class AppLocalization extends Translations {
               "Cogninue will send you a text with a verification code.",
           "profile": "Profile",
           "last_name": "Last Name",
+          "logout": "Logout",
+          "no_children_added": "No Children Added Yet",
+          "start_adding_first_child":
+              "Start by adding your first child to begin tracking progress and activities.",
         },
       };
 }

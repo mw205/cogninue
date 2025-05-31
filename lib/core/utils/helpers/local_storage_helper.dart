@@ -19,7 +19,7 @@ class LocalStorageHelper {
     }
 
     await Hive.openBox<ParentModel>(AppStrings.kParentBox);
-    await Hive.openBox<ChildEntity>(AppStrings.kParentBox);
+    await Hive.openBox<ChildEntity>(AppStrings.kChildrenBox);
   }
 
   static void saveDataSecurely(String key, String value) {

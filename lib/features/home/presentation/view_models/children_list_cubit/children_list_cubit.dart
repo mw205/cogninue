@@ -13,18 +13,19 @@ class ChildrenListCubit extends Cubit<ChildrenListState> {
   int _nextPage = 1;
   bool _isLoading = false;
 
-  List<ChildEntity> _children = [];
+  List<ChildEntity>? _children;
   bool _hasReachedMax = false;
-  List<ChildEntity> get children => _children;
+  List<ChildEntity>? get children => _children;
   bool get hasReachedMax => _hasReachedMax;
   bool get isLoading => _isLoading;
   void fetchChildrenList() {
+    _children = [];
     if (_isLoading || _hasReachedMax) return;
     _isLoading = true;
     if (_nextPage == 1) {
       emit(ChildrenListState.loading());
     } else {
-      emit(ChildrenListState.loadingMore(_children));
+      emit(ChildrenListState.loadingMore(_children!));
     }
 
     try {
@@ -36,11 +37,10 @@ class ChildrenListCubit extends Cubit<ChildrenListState> {
               if (newChildren.isEmpty) {
                 _hasReachedMax = true;
               }
-              _children.addAll(newChildren);
-
+              _children!.addAll(newChildren);
               emit(
                 ChildrenListState.success(
-                  children: _children,
+                  children: _children!,
                   hasReachedMax: _hasReachedMax,
                 ),
               );

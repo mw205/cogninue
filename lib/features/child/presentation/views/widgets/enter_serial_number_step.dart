@@ -10,9 +10,13 @@ import 'package:gap/gap.dart';
 import 'package:get/get.dart';
 
 class EnterSerialNumberStep extends StatefulWidget {
-  const EnterSerialNumberStep(
-      {super.key, required this.serialNumberController});
+  const EnterSerialNumberStep({
+    super.key,
+    required this.serialNumberController,
+    required this.onContinue,
+  });
   final TextEditingController serialNumberController;
+  final VoidCallback onContinue;
   @override
   State<EnterSerialNumberStep> createState() => _EnterSerialNumberStepState();
 }
@@ -66,17 +70,14 @@ class _EnterSerialNumberStepState extends State<EnterSerialNumberStep> {
             ),
           ),
         ),
-        // Padding(
-        //   padding: EdgeInsets.all(16.h),
-        //   child: CustomButton(
-        //     enabeled: true,
-        //     borderRadius: 21.r,
-        //     title: "continue".tr,
-        //     onTap: () {
-        //       widget.increaseStep();
-        //     },
-        //   ),
-        // ),
+        Padding(
+          padding: EdgeInsets.all(16.h),
+          child: CustomButton(
+              enabeled: true,
+              borderRadius: 21.r,
+              title: "continue".tr,
+              onTap: widget.onContinue),
+        ),
       ],
     );
   }

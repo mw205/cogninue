@@ -1,6 +1,7 @@
 import 'package:cogninue/core/utils/constants/app_text_styles.dart';
 import 'package:cogninue/features/home/presentation/views/home_view.dart';
 import 'package:cogninue/features/notifications/presentation/views/notifications_view.dart';
+import 'package:cogninue/features/profile/presentation/views/profile_view.dart';
 import 'package:cogninue/gen/assets.gen.dart';
 import 'package:cogninue/gen/colors.gen.dart';
 import 'package:flutter/material.dart';
@@ -22,13 +23,7 @@ class _LayoutViewState extends State<LayoutView> {
     return Scaffold(
       body: IndexedStack(
         index: currentIndex,
-        children: [
-          HomeView(),
-          NotificationsView(),
-          Center(
-            child: Text("Profile"),
-          ),
-        ],
+        children: [HomeView(), NotificationsView(), ProfileView()],
       ),
       bottomNavigationBar: SizedBox(
         height: 75.h,

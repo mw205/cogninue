@@ -43,7 +43,7 @@ class DonutChart extends StatelessWidget {
               child: showTitle
                   ? Center(
                       child: Text("${filledValue.toInt()}%",
-                          style: AppTextStyles.kPrimary48FontW500),
+                          style: AppTextStyles.kPrimary44FontW500),
                     )
                   : SizedBox(
                       height: 48.h,

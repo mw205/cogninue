@@ -271,9 +271,9 @@ class AppTextStyles {
     fontWeight: FontWeight.w500,
     fontFamily: getFontFamily(),
   );
-  static TextStyle kPrimary48FontW500 = TextStyle(
+  static TextStyle kPrimary44FontW500 = TextStyle(
     color: ColorName.primary,
-    fontSize: 48.sp,
+    fontSize: 44.sp,
     fontWeight: FontWeight.w500,
     fontFamily: getFontFamily(),
   );

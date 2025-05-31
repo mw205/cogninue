@@ -25,7 +25,8 @@ class ChildRemoteDataSource {
         return _dio.post(
           AppStrings.kChildrenEndPoint,
           data: requestBody.toJson,
-          options: DioConfig.parentOptions(),
+          options: DioConfig.parentOptions()
+            ..contentType = Headers.multipartFormDataContentType,
         );
       },
       parser: (response) {

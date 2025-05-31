@@ -1,3 +1,4 @@
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:cogninue/core/widgets/custom_app_bar.dart';
 import 'package:cogninue/features/child/data/menu_item_model.dart';
 import 'package:cogninue/features/child/presentation/view_model/child_details_cubit/child_details_cubit.dart';
@@ -59,14 +60,14 @@ class _ChlidDetailsViewBodyState extends State<ChlidDetailsViewBody> {
                 Hero(
                   transitionOnUserGestures: true,
                   tag: widget.child.image ?? '',
-                  child: Container(
+                  child: SizedBox(
                     height: 400.h,
                     width: double.maxFinite,
-                    decoration: BoxDecoration(
-                      image: DecorationImage(
-                        fit: BoxFit.cover,
-                        image: AssetImage(widget.child.image!),
-                      ),
+                    child: CachedNetworkImage(
+                      imageUrl: widget.child.image!,
+                      fit: BoxFit.cover,
+                      errorWidget: (context, url, error) =>
+                          const Center(child: Icon(Icons.error)),
                     ),
                   ),
                 ),

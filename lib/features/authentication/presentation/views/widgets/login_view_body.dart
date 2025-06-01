@@ -12,7 +12,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:gap/gap.dart';
 import 'package:get/get.dart';
 
-import '../../../../layout/presentation/views/layout_view.dart';
+import '../../../../parent/layout/presentation/views/layout_view.dart';
 import '../confirmation_code_view.dart';
 
 class LoginViewBody extends StatefulWidget {

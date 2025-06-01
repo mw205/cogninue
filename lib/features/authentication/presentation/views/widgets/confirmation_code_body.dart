@@ -6,7 +6,7 @@ import 'package:cogninue/core/widgets/custom_button.dart';
 import 'package:cogninue/features/authentication/presentation/view_models/code_verification_cubit/code_verification_cubit.dart';
 import 'package:cogninue/features/authentication/presentation/views/widgets/icon_avatar.dart';
 import 'package:cogninue/features/authentication/presentation/views/widgets/otp_form.dart';
-import 'package:cogninue/features/layout/presentation/views/layout_view.dart';
+import 'package:cogninue/features/parent/layout/presentation/views/layout_view.dart';
 import 'package:cogninue/gen/assets.gen.dart';
 import 'package:cogninue/gen/colors.gen.dart';
 import 'package:flutter/material.dart';

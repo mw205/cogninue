@@ -1,7 +1,7 @@
 import 'package:cogninue/core/utils/constants/app_text_styles.dart';
 import 'package:cogninue/features/home/data/models/child_entity.dart';
 import 'package:cogninue/features/home/presentation/views/widgets/children_list_view.dart';
-import 'package:cogninue/features/home/presentation/views/widgets/section_title.dart';
+import 'package:cogninue/core/widgets/section_title.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:gap/gap.dart';

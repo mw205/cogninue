@@ -7,7 +7,7 @@ import 'package:cogninue/core/widgets/add_photo_step.dart';
 import 'package:cogninue/core/widgets/enter_age_step.dart';
 import 'package:cogninue/core/widgets/gender_selection_step.dart';
 import 'package:cogninue/features/authentication/presentation/view_models/create_an_account_cubit/create_an_account_cubit.dart';
-import 'package:cogninue/features/layout/presentation/views/layout_view.dart';
+import 'package:cogninue/features/parent/layout/presentation/views/layout_view.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';

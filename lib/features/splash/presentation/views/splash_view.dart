@@ -1,6 +1,6 @@
 import 'package:cogninue/core/cubits/auth_cubit/auth_cubit.dart';
 import 'package:cogninue/features/language/presentation/views/select_language_view.dart';
-import 'package:cogninue/features/layout/presentation/views/layout_view.dart';
+import 'package:cogninue/features/parent/layout/presentation/views/layout_view.dart';
 import 'package:cogninue/features/splash/presentation/views/widgets/splash_view_body.dart';
 import 'package:cogninue/gen/colors.gen.dart';
 import 'package:flutter/material.dart';
@@ -11,7 +11,7 @@ import '../../../../core/data_sources/logged_in_child_local_data_source.dart';
 import '../../../../core/di/di.dart';
 import '../../../../core/utils/user_settings.dart';
 import '../../../authentication/presentation/views/get_started_view.dart';
-import '../../../home/presentation/views/child_home_view.dart';
+import '../../../child/home/presentation/views/child_home_view.dart';
 
 class SplashView extends StatefulWidget {
   static const id = '/';

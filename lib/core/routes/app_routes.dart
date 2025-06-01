@@ -9,24 +9,24 @@ import 'package:cogninue/features/authentication/presentation/views/get_started_
 import 'package:cogninue/features/authentication/presentation/views/log_in_view.dart';
 import 'package:cogninue/features/authentication/presentation/views/register_as_child_view.dart';
 import 'package:cogninue/features/authentication/presentation/views/scanner_view.dart';
-import 'package:cogninue/features/child/presentation/views/child_details_view.dart';
+import 'package:cogninue/features/parent/children/presentation/views/child_details_view.dart';
 import 'package:cogninue/features/home/presentation/view_models/children_list_cubit/children_list_cubit.dart';
 import 'package:cogninue/features/home/presentation/view_models/home_cubit/home_cubit.dart';
-import 'package:cogninue/features/home/presentation/views/child_home_view.dart';
+import 'package:cogninue/features/child/home/presentation/views/child_home_view.dart';
 import 'package:cogninue/features/home/presentation/views/home_view.dart';
 import 'package:cogninue/features/language/presentation/views/select_language_view.dart';
-import 'package:cogninue/features/layout/presentation/views/layout_view.dart';
+import 'package:cogninue/features/parent/layout/presentation/views/layout_view.dart';
 import 'package:cogninue/features/levels/presentation/views/buy_levels_view.dart';
-import 'package:cogninue/features/levels/presentation/views/user_levels_view.dart';
-import 'package:cogninue/features/notifications/presentation/views/notifications_view.dart';
-import 'package:cogninue/features/payment/presentation/views/add_address_view.dart';
-import 'package:cogninue/features/payment/presentation/views/choose_payment_method.dart';
-import 'package:cogninue/features/profile/presentation/views/edit_profile_view.dart';
+import 'package:cogninue/features/levels/presentation/views/parent_levels_view.dart';
+import 'package:cogninue/features/parent/notifications/presentation/views/notifications_view.dart';
+import 'package:cogninue/features/parent/payment/presentation/views/add_address_view.dart';
+import 'package:cogninue/features/parent/payment/presentation/views/choose_payment_method.dart';
+import 'package:cogninue/features/parent/profile/presentation/views/edit_profile_view.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:get/get.dart';
 
 import '../../features/home/data/repos/children_list_repo.dart';
-import '../../features/payment/presentation/views/purchasing_view.dart';
+import '../../features/parent/payment/presentation/views/purchasing_view.dart';
 import '../../features/splash/presentation/views/splash_view.dart';
 import '../di/di.dart';
 
@@ -136,8 +136,8 @@ class AppRoutes {
       page: () => const BuyLevelsView(),
     ),
     GetPage(
-      name: UserLevelsView.id,
-      page: () => const UserLevelsView(),
+      name: ParentsLevelsInfoView.id,
+      page: () => const ParentsLevelsInfoView(),
     ),
   ];
 }

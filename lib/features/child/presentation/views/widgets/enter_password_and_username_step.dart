@@ -7,23 +7,23 @@ import 'package:get/get.dart';
 
 import '../../../../../core/widgets/custom_button.dart';
 
-class EnterPasswordAndPasswordStep extends StatefulWidget {
-  const EnterPasswordAndPasswordStep({
+class EnterPasswordAndUsernameStep extends StatefulWidget {
+  const EnterPasswordAndUsernameStep({
     super.key,
-    required this.userNameController,
+    this.userNameController,
     required this.passwordController,
     required this.onContinue,
   });
-  final TextEditingController userNameController;
+  final TextEditingController? userNameController;
   final TextEditingController passwordController;
   final VoidCallback onContinue;
   @override
-  State<EnterPasswordAndPasswordStep> createState() =>
-      _EnterPasswordAndPasswordStepState();
+  State<EnterPasswordAndUsernameStep> createState() =>
+      _EnterPasswordAndUsernameStepState();
 }
 
-class _EnterPasswordAndPasswordStepState
-    extends State<EnterPasswordAndPasswordStep> {
+class _EnterPasswordAndUsernameStepState
+    extends State<EnterPasswordAndUsernameStep> {
   bool isButtonEnabled = false;
 
   @override
@@ -77,10 +77,12 @@ class _EnterPasswordAndPasswordStepState
           child: ListView(
             padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 16.h),
             children: [
-              CustomTextFormField(
-                label: "user_name".tr,
-                textEditingController: widget.userNameController,
-              ),
+              widget.userNameController == null
+                  ? SizedBox()
+                  : CustomTextFormField(
+                      label: "user_name".tr,
+                      textEditingController: widget.userNameController,
+                    ),
               Gap(16.h),
               CustomTextFormField(
                 label: "create_password".tr,

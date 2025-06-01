@@ -19,6 +19,7 @@ import "../../features/authentication/data/repos/auth_repository.dart";
 import "../../features/authentication/presentation/view_models/create_an_account_cubit/create_an_account_cubit.dart";
 import "../../features/child/data/child_remote_data_source.dart";
 import "../../features/child/data/repos/child_repository.dart";
+import "../data_sources/logged_in_child_local_data_source.dart";
 
 late GetIt serviceLocator;
 void initServiceLocators() {
@@ -60,8 +61,10 @@ void initServiceLocators() {
     ),
   );
   serviceLocator.registerLazySingleton<RegisterChildRepository>(
-    () =>
-        RegisterChildRepositoryImpl(serviceLocator.get<LoginAsChildService>()),
+    () => RegisterChildRepositoryImpl(
+      serviceLocator.get<LoginAsChildService>(),
+      serviceLocator.get<LoggedInChildLocalDataSource>(),
+    ),
   );
   serviceLocator.registerLazySingleton<LoginAsChildService>(
     () => LoginAsChildService(DioConfig.instance.dio),
@@ -87,12 +90,18 @@ void initServiceLocators() {
     ),
   );
 
+  serviceLocator.registerLazySingleton<LoggedInChildLocalDataSource>(
+    () => LoggedInChildLocalDataSourceImpl(),
+  );
   serviceLocator.registerLazySingleton<ChildRemoteDataSource>(
-      () => ChildRemoteDataSource(DioConfig.instance.dio));
+    () => ChildRemoteDataSource(DioConfig.instance.dio),
+  );
   serviceLocator.registerLazySingleton<ChildRepository>(
     () => ChildRepositoryImpl(
-      serviceLocator.get<ChildRemoteDataSource>(),
-      serviceLocator.get<ChildrenLocalDataSource>(),
+      childRemoteDataSource: serviceLocator.get<ChildRemoteDataSource>(),
+      loggedInChildLocalDataSource:
+          serviceLocator.get<LoggedInChildLocalDataSource>(),
+      childrenLocalDataSource: serviceLocator.get<ChildrenLocalDataSource>(),
     ),
   );
 }

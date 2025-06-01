@@ -5,7 +5,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 
 import '../../../../../core/repos/media_repository.dart';
-import '../../../data/models/add_child_request_body.dart';
+import '../../../data/models/child_data_request_body.dart';
 
 part 'add_child_step_cubit.freezed.dart';
 part 'add_child_step_state.dart';
@@ -33,7 +33,7 @@ class AddChildStepCubit extends Cubit<AddChildStepState> {
     );
   }
 
-  void addChild(AddChildRequestBody requestBody) {
+  void addChild(ChildDataRequestBody requestBody) {
     emit(AddChildStepState.addChildLoading());
     _childRepository.addChild(requestBody).then(
       (value) {

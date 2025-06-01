@@ -1,32 +1,33 @@
 import 'package:cached_network_image/cached_network_image.dart';
+import 'package:cogninue/core/models/child_model.dart';
 import 'package:cogninue/core/widgets/custom_app_bar.dart';
 import 'package:cogninue/features/child/data/menu_item_model.dart';
-import 'package:cogninue/features/child/presentation/view_model/child_details_cubit/child_details_cubit.dart';
+import 'package:cogninue/core/cubits/child_details_cubit/child_details_cubit.dart';
 import 'package:cogninue/features/child/presentation/view_model/edit_child_cubit/edit_child_cubit.dart';
 import 'package:cogninue/features/child/presentation/views/widgets/child_info_section.dart';
 import 'package:cogninue/features/child/presentation/views/widgets/custom_menu_button.dart';
 import 'package:cogninue/features/child/presentation/views/widgets/donut_chart.dart';
+import 'package:cogninue/features/child/presentation/views/widgets/edit_child_view.dart';
 import 'package:cogninue/features/child/presentation/views/widgets/statistics_tile.dart';
-import 'package:cogninue/features/home/data/models/child_entity.dart';
 import 'package:cogninue/gen/assets.gen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 
-class ChlidDetailsViewBody extends StatefulWidget {
-  const ChlidDetailsViewBody({
+class ChildDetailsViewBody extends StatefulWidget {
+  const ChildDetailsViewBody({
     super.key,
     required this.child,
   });
 
-  final ChildEntity child;
+  final ChildModel child;
 
   @override
-  State<ChlidDetailsViewBody> createState() => _ChlidDetailsViewBodyState();
+  State<ChildDetailsViewBody> createState() => _ChildDetailsViewBodyState();
 }
 
-class _ChlidDetailsViewBodyState extends State<ChlidDetailsViewBody> {
+class _ChildDetailsViewBodyState extends State<ChildDetailsViewBody> {
   late EditChildCubit editCubit;
   late ChildDetailsCubit detailsCubit;
   @override
@@ -44,9 +45,12 @@ class _ChlidDetailsViewBodyState extends State<ChlidDetailsViewBody> {
         useSafeArea: true,
         context: context,
         isScrollControlled: true,
-        builder: (context) {
-          return Container();
-        },
+        builder: (context) => BlocProvider<EditChildCubit>(
+          create: (context) => cubit,
+          child: EditChildView(
+            child: widget.child,
+          ),
+        ),
       );
     }
 
@@ -86,7 +90,9 @@ class _ChlidDetailsViewBodyState extends State<ChlidDetailsViewBody> {
                           icon: Assets.images.deleteFill.svg(),
                           title: "delete_child".tr,
                           onTap: () {
-                            detailsCubit.deleteChild(widget.child.id!);
+                            detailsCubit.deleteChild(
+                              widget.child.id!.toString(),
+                            );
                           },
                         ),
                       ],

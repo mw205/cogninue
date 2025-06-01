@@ -1,27 +1,33 @@
 import 'package:cogninue/core/data_sources/children_local_data_source.dart';
+import 'package:cogninue/core/data_sources/logged_in_child_local_data_source.dart';
 import 'package:cogninue/core/network/api_result.dart';
 import 'package:cogninue/features/child/data/child_remote_data_source.dart';
-import 'package:cogninue/features/child/data/models/add_child_request_body.dart';
+import 'package:cogninue/features/child/data/models/child_data_request_body.dart';
 
 import '../../../../core/models/child_model.dart';
 import '../../../home/data/models/child_entity.dart';
 
 abstract class ChildRepository {
-  Future<ApiResult<void>> addChild(AddChildRequestBody requestBody);
+  Future<ApiResult<void>> addChild(ChildDataRequestBody requestBody);
   Future<ApiResult<ChildModel>> showChild(String childId);
   Future<ApiResult<ChildModel>> editChild(
-      String childId, AddChildRequestBody requestBody);
+      String childId, ChildDataRequestBody requestBody);
   Future<ApiResult<void>> deleteChild(String childId);
 }
 
 class ChildRepositoryImpl implements ChildRepository {
-  final ChildRemoteDataSource _childRemoteDataSource;
-  final ChildrenLocalDataSource _childLocalDataSource;
-  ChildRepositoryImpl(this._childRemoteDataSource, this._childLocalDataSource);
+  final ChildRemoteDataSource childRemoteDataSource;
+  final ChildrenLocalDataSource childrenLocalDataSource;
+  final LoggedInChildLocalDataSource loggedInChildLocalDataSource;
+  ChildRepositoryImpl({
+    required this.childRemoteDataSource,
+    required this.childrenLocalDataSource,
+    required this.loggedInChildLocalDataSource,
+  });
   @override
-  Future<ApiResult<void>> addChild(AddChildRequestBody requestBody) {
+  Future<ApiResult<void>> addChild(ChildDataRequestBody requestBody) {
     try {
-      return _childRemoteDataSource.addChild(requestBody);
+      return childRemoteDataSource.addChild(requestBody);
     } catch (e) {
       return Future.error(e);
     }
@@ -29,11 +35,11 @@ class ChildRepositoryImpl implements ChildRepository {
 
   @override
   Future<ApiResult<void>> deleteChild(String childId) async {
-    final result = await _childRemoteDataSource.deleteChild(childId);
+    final result = await childRemoteDataSource.deleteChild(childId);
     result.when(
       success: (_) async {
         final existingChildren =
-            await _childLocalDataSource.fetchChildrenList();
+            await childrenLocalDataSource.fetchChildrenList();
         final childToDelete = existingChildren.firstWhere(
           (child) => child.id.toString() == childId,
           orElse: () => ChildEntity(
@@ -50,7 +56,7 @@ class ChildRepositoryImpl implements ChildRepository {
           ),
         );
         if (childToDelete.id != null) {
-          await _childLocalDataSource.deleteChild(childToDelete);
+          await childrenLocalDataSource.deleteChild(childToDelete);
         }
       },
       failure: (error) {
@@ -62,8 +68,8 @@ class ChildRepositoryImpl implements ChildRepository {
 
   @override
   Future<ApiResult<ChildModel>> editChild(
-      String childId, AddChildRequestBody requestBody) async {
-    final result = await _childRemoteDataSource.editChild(childId, requestBody);
+      String childId, ChildDataRequestBody requestBody) async {
+    final result = await childRemoteDataSource.editChild(childId, requestBody);
     result.when(
       success: (childModel) async {
         if (childModel.id != null) {
@@ -78,7 +84,7 @@ class ChildRepositoryImpl implements ChildRepository {
               lastActivityAt: childModel.lastActivityAt,
               createdAt: childModel.createdAt,
               createdAtFormatted: childModel.createdAtFormatted);
-          await _childLocalDataSource.updateChild(childEntity);
+          await childrenLocalDataSource.updateChild(childEntity);
         }
       },
       failure: (error) {
@@ -90,6 +96,6 @@ class ChildRepositoryImpl implements ChildRepository {
 
   @override
   Future<ApiResult<ChildModel>> showChild(String childId) {
-    return _childRemoteDataSource.showChild(childId);
+    return childRemoteDataSource.showChild(childId);
   }
 }

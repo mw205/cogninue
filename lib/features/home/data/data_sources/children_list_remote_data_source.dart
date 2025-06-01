@@ -15,13 +15,13 @@ class ChildrenListRemoteDataSource {
       call: () => _dio.get(AppStrings.kChildrenEndPoint,
           queryParameters: {'page': page},
           options: Options(
+            
             headers: {
               Headers.acceptHeader: Headers.jsonContentType,
               "Authorization":
                   "Bearer 1|wDQEK3NNFG9WKVEdNm5JDzqk8vCYMlkmVhVTWhDG1f782e76"
             },
-          )
-          // options: DioConfig.parentOptions()
+          ),
 
           ),
       parser: (response) {

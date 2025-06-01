@@ -8,6 +8,7 @@ abstract class ChildrenLocalDataSource {
   Future<void> updateChild(ChildEntity child);
   Future<void> deleteChild(ChildEntity child);
   Future<void> saveChildrenList(List<ChildEntity> childrenList);
+
 }
 
 class ChildrenLocalDataSourceImpl implements ChildrenLocalDataSource {

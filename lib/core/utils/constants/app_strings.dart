@@ -6,7 +6,7 @@ class AppStrings {
   static const kSettingsBox = 'Settings';
   static String kParentBox = "Parent";
   static String kChildrenBox = "Children";
-
+  static String kLoggedInChildBox = "LoggedInChild";
   //--endpoints--
   static const kParentEndPoint = 'parent';
   static const kChildEndPoint = 'child';
@@ -26,4 +26,5 @@ class AppStrings {
   static const kUserVerifiedKey = 'user_verified';
   static const kLanguageKey = 'language';
   static const kParentDataKey = 'parent_data';
+  static String kLoggedInChildKey = "LoggedInChildKey";
 }

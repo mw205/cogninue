@@ -1,3 +1,4 @@
+import 'package:cogninue/core/models/child_model.dart';
 import 'package:cogninue/features/home/data/models/child_entity.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:hive_flutter/hive_flutter.dart';
@@ -13,11 +14,12 @@ class LocalStorageHelper {
     await Hive.initFlutter();
     Hive.registerAdapter(ParentModelAdapter());
     Hive.registerAdapter(ChildEntityAdapter());
-
+    Hive.registerAdapter(ChildModelAdapter());
     if (!Hive.isBoxOpen(AppStrings.kSettingsBox)) {
       await Hive.openBox(AppStrings.kSettingsBox);
     }
 
+    await Hive.openBox<ChildModel>(AppStrings.kLoggedInChildBox);
     await Hive.openBox<ParentModel>(AppStrings.kParentBox);
     await Hive.openBox<ChildEntity>(AppStrings.kChildrenBox);
   }

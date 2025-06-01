@@ -1,10 +1,13 @@
+import 'package:hive/hive.dart';
 import 'package:json_annotation/json_annotation.dart';
 
 import '../../features/home/data/models/child_entity.dart';
+import '../utils/constants/constants.dart';
 
 part 'child_model.g.dart';
 
 @JsonSerializable()
+@HiveType(typeId: kChildModelBoxTypeId)
 class ChildModel extends ChildEntity {
   ChildModel({
     required super.id,
@@ -23,11 +26,17 @@ class ChildModel extends ChildEntity {
     required super.createdAtFormatted,
   });
 
+  @HiveField(10)
   final String? username;
+
+  @HiveField(11)
   final String? gender;
 
   @JsonKey(name: 'gender_localed')
+  @HiveField(12)
   final String? genderLocaled;
+
+  @HiveField(13)
   final DateTime? birthdate;
 
   ChildModel copyWith({

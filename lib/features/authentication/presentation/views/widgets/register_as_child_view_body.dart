@@ -67,7 +67,7 @@ class _RegisterAsChildViewBodyState extends State<RegisterAsChildViewBody> {
           child: BlocConsumer<RegisterAsChildCubit, RegisterAsChildState>(
             listener: (context, state) {
               if (state is RegisterAsChildSuccess) {
-                Get.offNamed(ChildHomeView.id);
+                Get.offAllNamed(ChildHomeView.id);
               } else if (state is RegisterAsChildFailure) {
                 Get.snackbar("error".tr, state.errorMessage);
               }

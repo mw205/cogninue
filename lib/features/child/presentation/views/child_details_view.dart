@@ -1,5 +1,5 @@
 import 'package:cogninue/core/di/di.dart';
-import 'package:cogninue/features/child/presentation/view_model/child_details_cubit/child_details_cubit.dart';
+import 'package:cogninue/core/cubits/child_details_cubit/child_details_cubit.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:get/get.dart';

@@ -2,7 +2,7 @@ import 'package:cogninue/core/models/child_model.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 
-import '../../../data/repos/child_repository.dart';
+import '../../../features/child/data/repos/child_repository.dart';
 
 part 'child_details_cubit.freezed.dart';
 part 'child_details_state.dart';

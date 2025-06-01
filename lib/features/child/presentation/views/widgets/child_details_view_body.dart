@@ -2,7 +2,7 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:cogninue/core/models/child_model.dart';
 import 'package:cogninue/core/widgets/custom_app_bar.dart';
 import 'package:cogninue/features/child/data/menu_item_model.dart';
-import 'package:cogninue/features/child/presentation/view_model/child_details_cubit/child_details_cubit.dart';
+import 'package:cogninue/core/cubits/child_details_cubit/child_details_cubit.dart';
 import 'package:cogninue/features/child/presentation/view_model/edit_child_cubit/edit_child_cubit.dart';
 import 'package:cogninue/features/child/presentation/views/widgets/child_info_section.dart';
 import 'package:cogninue/features/child/presentation/views/widgets/custom_menu_button.dart';

@@ -7,7 +7,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:gap/gap.dart';
 import 'package:get/get.dart';
 
-import '../../../../child/presentation/views/child_details_view.dart';
+import '../../../../parent/children/presentation/views/child_details_view.dart';
 import '../../../data/models/child_entity.dart';
 
 class ChildCard extends StatelessWidget {
